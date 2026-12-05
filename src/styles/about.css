@@ -15,42 +15,73 @@
 }
 
 .about-container {
+  position: relative;
   width: 100%;
   max-width: var(--container-max);
   margin-inline: auto;
 }
 
-/* Horizontal segmented lines — animate once from top on entry, then stay static */
+.about-content {
+  position: relative;
+  z-index: 1;
+}
+
+/* Vertical segmented lines — draw downward once on entry, then stay static */
 .about-lines {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(1.5rem, 4vw, 3rem);
+  pointer-events: none;
+}
+
+.about-line-col {
   display: flex;
   flex-direction: column;
-  gap: 0.65rem;
-  margin-bottom: clamp(2.5rem, 5vw, 4.25rem);
+  height: 100%;
 }
 
-.about-line-row {
-  display: grid;
-  gap: clamp(0.75rem, 2.5vw, 2rem);
-  align-items: center;
+.about-line-col--1 {
+  gap: 3.5rem;
 }
 
-.about-line-row--top {
-  grid-template-columns: 1.4fr 2.8fr 0.9fr;
+.about-line-col--2 {
+  gap: 5rem;
+  padding-top: 2.5rem;
 }
 
-.about-line-row--bottom {
-  grid-template-columns: 0.7fr 2fr 1.6fr;
+.about-line-col--3 {
+  gap: 4rem;
+  padding-top: 1.25rem;
+}
+
+.about-line-col--4 {
+  gap: 4.5rem;
 }
 
 .about-line-seg {
   display: block;
-  height: 1px;
-  background-color: var(--about-rule);
-  transform-origin: left center;
+  width: 1px;
+  background-color: var(--about-rule-soft);
+  transform-origin: top center;
+}
+
+.about-line-seg--short {
+  height: 14%;
+}
+
+.about-line-seg--med {
+  height: 24%;
+}
+
+.about-line-seg--tall {
+  height: 32%;
 }
 
 .about-line-seg--accent {
-  background-color: rgba(167, 139, 250, 0.45);
+  background-color: rgba(167, 139, 250, 0.24);
 }
 
 /* Shared section blocks */
@@ -266,12 +297,13 @@
     grid-template-columns: 1fr;
   }
 
-  .about-line-row--top {
-    grid-template-columns: 1fr 2fr 0.6fr;
+  .about-lines {
+    grid-template-columns: repeat(2, 1fr);
   }
 
-  .about-line-row--bottom {
-    grid-template-columns: 0.5fr 1.8fr 1fr;
+  .about-line-col--3,
+  .about-line-col--4 {
+    display: none;
   }
 }
 

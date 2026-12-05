@@ -92,21 +92,20 @@ export function AboutSection() {
       const mm = gsap.matchMedia();
 
       mm.add('(prefers-reduced-motion: no-preference)', () => {
-        // Horizontal segmented lines: play once on entry from the top, then remain static.
+        // Vertical segmented lines: draw downward once on entry, then remain static.
         gsap.fromTo(
           '.about-line-seg',
-          { y: -14, opacity: 0, scaleX: 0.9 },
+          { scaleY: 0, opacity: 0 },
           {
-            y: 0,
+            scaleY: 1,
             opacity: 1,
-            scaleX: 1,
-            duration: 0.65,
-            stagger: 0.06,
+            duration: 0.75,
+            stagger: 0.07,
             ease: 'power3.out',
             clearProps: 'transform',
             scrollTrigger: {
-              trigger: '.about-lines',
-              start: 'top 84%',
+              trigger: sectionRef.current,
+              start: 'top 78%',
               once: true,
             },
           },
@@ -152,17 +151,29 @@ export function AboutSection() {
     >
       <div className="about-container">
         <div className="about-lines" aria-hidden="true">
-          <div className="about-line-row about-line-row--top">
-            <span className="about-line-seg" />
-            <span className="about-line-seg about-line-seg--accent" />
-            <span className="about-line-seg" />
+          <div className="about-line-col about-line-col--1">
+            <span className="about-line-seg about-line-seg--med" />
+            <span className="about-line-seg about-line-seg--tall about-line-seg--accent" />
+            <span className="about-line-seg about-line-seg--short" />
           </div>
-          <div className="about-line-row about-line-row--bottom">
-            <span className="about-line-seg" />
-            <span className="about-line-seg" />
-            <span className="about-line-seg about-line-seg--accent" />
+          <div className="about-line-col about-line-col--2">
+            <span className="about-line-seg about-line-seg--short about-line-seg--accent" />
+            <span className="about-line-seg about-line-seg--med" />
+            <span className="about-line-seg about-line-seg--tall" />
+          </div>
+          <div className="about-line-col about-line-col--3">
+            <span className="about-line-seg about-line-seg--tall" />
+            <span className="about-line-seg about-line-seg--short" />
+            <span className="about-line-seg about-line-seg--med about-line-seg--accent" />
+          </div>
+          <div className="about-line-col about-line-col--4">
+            <span className="about-line-seg about-line-seg--med" />
+            <span className="about-line-seg about-line-seg--tall" />
+            <span className="about-line-seg about-line-seg--short" />
           </div>
         </div>
+
+        <div className="about-content">
 
         {/* Introduction */}
         <div className="about-block">
@@ -247,6 +258,7 @@ export function AboutSection() {
               </li>
             ))}
           </ol>
+        </div>
         </div>
       </div>
     </section>

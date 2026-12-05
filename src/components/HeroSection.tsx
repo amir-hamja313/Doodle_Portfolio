@@ -111,7 +111,7 @@ export function HeroSection() {
           <p className="hero-subtitle">{HERO_COPY.subtitle}</p>
         </div>
 
-        <DoodleAvatar />
+        <DoodleAvatar trackingContainerRef={heroRef} />
       </section>
     </main>
   );

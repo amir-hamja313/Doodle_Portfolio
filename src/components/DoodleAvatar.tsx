@@ -14,11 +14,11 @@ const HELLO_FRAMES = [
 
 const FRAME_INTERVAL_MS = 135;
 const SVG_VIEWBOX_SIZE = 1254;
-const LEFT_EYE_CENTER = { x: 490, y: 558 };
-const RIGHT_EYE_CENTER = { x: 662, y: 522 };
-const MAX_PUPIL_OFFSET_X = 10;
-const MAX_PUPIL_OFFSET_Y = 7;
-const TRACKING_RADIUS = 260;
+const LEFT_EYE_CENTER = { x: 508, y: 554 };
+const RIGHT_EYE_CENTER = { x: 672, y: 520 };
+const MAX_PUPIL_OFFSET_X = 18;
+const MAX_PUPIL_OFFSET_Y = 12;
+const TRACKING_RADIUS = 460;
 
 function clamp(value: number, min: number, max: number): number {
   return Math.min(Math.max(value, min), max);
@@ -41,9 +41,12 @@ function usePrefersReducedMotion(): boolean {
   return reduced;
 }
 
-export function DoodleAvatar() {
+interface DoodleAvatarProps {
+  trackingContainerRef: React.RefObject<HTMLElement | null>;
+}
+
+export function DoodleAvatar({ trackingContainerRef }: DoodleAvatarProps) {
   const clipPrefix = useId().replace(/:/g, '');
-  const areaRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLButtonElement>(null);
   const leftPupilRef = useRef<SVGGElement>(null);
   const rightPupilRef = useRef<SVGGElement>(null);
@@ -84,7 +87,7 @@ export function DoodleAvatar() {
         quickMoveRef.current = null;
       };
     },
-    { scope: areaRef, dependencies: [prefersReducedMotion] },
+    { scope: stageRef, dependencies: [prefersReducedMotion] },
   );
 
   useEffect(() => {
@@ -107,43 +110,53 @@ export function DoodleAvatar() {
     quickMoveRef.current.rightY(0);
   };
 
-  const handleAreaPointerMove = (event: PointerEvent<HTMLDivElement>) => {
-    if (
-      prefersReducedMotion ||
-      event.pointerType === 'touch' ||
-      !stageRef.current ||
-      !quickMoveRef.current
-    ) {
-      return;
-    }
+  useEffect(() => {
+    const container = trackingContainerRef.current;
+    if (!container || prefersReducedMotion) return;
 
-    const rect = stageRef.current.getBoundingClientRect();
-    if (rect.width === 0 || rect.height === 0) return;
+    const handleContainerPointerMove = (event: globalThis.PointerEvent) => {
+      if (event.pointerType === 'touch' || !stageRef.current || !quickMoveRef.current) {
+        return;
+      }
 
-    const svgX = ((event.clientX - rect.left) / rect.width) * SVG_VIEWBOX_SIZE;
-    const svgY = ((event.clientY - rect.top) / rect.height) * SVG_VIEWBOX_SIZE;
+      const rect = stageRef.current.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
 
-    const leftDx =
-      clamp((svgX - LEFT_EYE_CENTER.x) / TRACKING_RADIUS, -1, 1) * MAX_PUPIL_OFFSET_X;
-    const leftDy =
-      clamp((svgY - LEFT_EYE_CENTER.y) / TRACKING_RADIUS, -1, 1) * MAX_PUPIL_OFFSET_Y;
+      const svgX = ((event.clientX - rect.left) / rect.width) * SVG_VIEWBOX_SIZE;
+      const svgY = ((event.clientY - rect.top) / rect.height) * SVG_VIEWBOX_SIZE;
 
-    const rightDx =
-      clamp((svgX - RIGHT_EYE_CENTER.x) / TRACKING_RADIUS, -1, 1) * MAX_PUPIL_OFFSET_X;
-    const rightDy =
-      clamp((svgY - RIGHT_EYE_CENTER.y) / TRACKING_RADIUS, -1, 1) * MAX_PUPIL_OFFSET_Y;
+      const leftDx =
+        clamp((svgX - LEFT_EYE_CENTER.x) / TRACKING_RADIUS, -1, 1) * MAX_PUPIL_OFFSET_X;
+      const leftDy =
+        clamp((svgY - LEFT_EYE_CENTER.y) / TRACKING_RADIUS, -1, 1) * MAX_PUPIL_OFFSET_Y;
 
-    quickMoveRef.current.leftX(leftDx);
-    quickMoveRef.current.leftY(leftDy);
-    quickMoveRef.current.rightX(rightDx);
-    quickMoveRef.current.rightY(rightDy);
-  };
+      const rightDx =
+        clamp((svgX - RIGHT_EYE_CENTER.x) / TRACKING_RADIUS, -1, 1) * MAX_PUPIL_OFFSET_X;
+      const rightDy =
+        clamp((svgY - RIGHT_EYE_CENTER.y) / TRACKING_RADIUS, -1, 1) * MAX_PUPIL_OFFSET_Y;
 
-  const handleAreaPointerLeave = () => {
-    setIsGreeting(false);
-    setFrameIndex(0);
-    resetPupils();
-  };
+      quickMoveRef.current.leftX(leftDx);
+      quickMoveRef.current.leftY(leftDy);
+      quickMoveRef.current.rightX(rightDx);
+      quickMoveRef.current.rightY(rightDy);
+    };
+
+    const handleContainerPointerLeave = () => {
+      if (!quickMoveRef.current) return;
+      quickMoveRef.current.leftX(0);
+      quickMoveRef.current.leftY(0);
+      quickMoveRef.current.rightX(0);
+      quickMoveRef.current.rightY(0);
+    };
+
+    container.addEventListener('pointermove', handleContainerPointerMove);
+    container.addEventListener('pointerleave', handleContainerPointerLeave);
+
+    return () => {
+      container.removeEventListener('pointermove', handleContainerPointerMove);
+      container.removeEventListener('pointerleave', handleContainerPointerLeave);
+    };
+  }, [trackingContainerRef, prefersReducedMotion]);
 
   const handleStagePointerEnter = (event: PointerEvent<HTMLButtonElement>) => {
     if (prefersReducedMotion || event.pointerType === 'touch') return;
@@ -171,12 +184,7 @@ export function DoodleAvatar() {
   const showHelloLoop = isGreeting && !prefersReducedMotion;
 
   return (
-    <div
-      ref={areaRef}
-      className="hero-visual"
-      onPointerMove={handleAreaPointerMove}
-      onPointerLeave={handleAreaPointerLeave}
-    >
+    <div className="hero-visual">
       <button
         ref={stageRef}
         type="button"

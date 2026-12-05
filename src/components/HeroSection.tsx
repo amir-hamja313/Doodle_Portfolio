@@ -71,6 +71,18 @@ export function HeroSection() {
             '-=0.3',
           );
         }
+
+        tl.from(
+          '.hero-doodle',
+          {
+            scale: 0.75,
+            opacity: 0,
+            duration: 0.4,
+            stagger: 0.08,
+            ease: 'back.out(1.6)',
+          },
+          '-=0.25',
+        );
       });
     },
     { scope: heroRef },
@@ -80,6 +92,20 @@ export function HeroSection() {
     <main id="content" className="hero-main" ref={heroRef}>
       <section className="hero-grid" aria-labelledby="hero-heading">
         <div className="hero-copy">
+          <svg
+            className="hero-doodle hero-doodle--circle"
+            viewBox="0 0 36 36"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M18 4 C27 4, 33 10, 32 19 C31 28, 24 33, 15 32 C7 31, 3 24, 4 15 C5 8, 12 4, 20 5"
+              stroke="currentColor"
+              strokeWidth="3"
+              strokeLinecap="round"
+            />
+          </svg>
+
           <p className="hero-note">{HERO_COPY.note}</p>
 
           <h1 id="hero-heading" className="hero-title" tabIndex={-1}>

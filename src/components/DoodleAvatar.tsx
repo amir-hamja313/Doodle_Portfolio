@@ -210,6 +210,18 @@ export function DoodleAvatar({ trackingContainerRef }: DoodleAvatarProps) {
 
   return (
     <div className="hero-visual">
+      <svg
+        className="hero-doodle hero-doodle--star"
+        viewBox="0 0 32 32"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M16 3 C16.6 11, 21 15.4, 29 16 C21 16.6, 16.6 21, 16 29 C15.4 21, 11 16.6, 3 16 C11 15.4, 15.4 11, 16 3 Z"
+          fill="currentColor"
+        />
+      </svg>
+
       <button
         ref={stageRef}
         type="button"
@@ -240,9 +252,24 @@ export function DoodleAvatar({ trackingContainerRef }: DoodleAvatarProps) {
           />
         ))}
       </button>
-      <p className="avatar-caption" aria-hidden="true">
-        {showHelloLoop ? 'hello!' : 'hover to say hi'}
-      </p>
+      <div className="avatar-caption-row" aria-hidden="true">
+        <p className="avatar-caption">
+          {showHelloLoop ? 'hello!' : 'hover to say hi'}
+        </p>
+        <svg
+          className="hero-doodle hero-doodle--arrow"
+          viewBox="0 0 28 24"
+          fill="none"
+        >
+          <path
+            d="M4 20 C12 18, 18 12, 20 4 M14 7 L20 3 L23 10"
+            stroke="currentColor"
+            strokeWidth="2.4"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      </div>
     </div>
   );
 }

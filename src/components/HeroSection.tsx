@@ -136,6 +136,23 @@ export function HeroSection() {
             </span>
           </h1>
 
+          <span className="hero-doodle hero-heading-note" aria-hidden="true">
+            <svg
+              className="hero-heading-note__arrow"
+              viewBox="0 0 28 22"
+              fill="none"
+            >
+              <path
+                d="M24 18 C16 17, 10 12, 7 4 M3 9 L6 3 L12 7"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+            <span>always curious</span>
+          </span>
+
           <p className="hero-subtitle">{HERO_COPY.subtitle}</p>
         </div>
 

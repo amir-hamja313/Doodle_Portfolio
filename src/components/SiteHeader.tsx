@@ -9,7 +9,7 @@ interface NavItem {
 
 const NAV_ITEMS: NavItem[] = [
   { label: 'Home', href: '#top', isCurrent: true },
-  { label: 'About', href: '#pending-about', pending: true },
+  { label: 'About', href: '#about' },
   { label: 'Connect', href: '#pending-connect', pending: true },
   { label: 'Projects', href: '#pending-projects', pending: true },
 ];

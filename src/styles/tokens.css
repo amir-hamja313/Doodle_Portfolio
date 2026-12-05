@@ -1,5 +1,5 @@
 :root {
-  /* Light mode palette (Home) */
+  /* Light mode palette */
   --bg: #F8F7F3;
   --ink: #171717;
   --ink-muted: #55534C;
@@ -10,13 +10,14 @@
   --rule: rgba(23, 23, 23, 0.14);
   --focus-ring: #171717;
 
-  /* Dark mode palette (About) */
-  --about-bg: #0E0E10;
-  --about-ink: #F4F3EE;
-  --about-ink-muted: #A9A69E;
-  --about-ink-subtle: #78756E;
-  --about-rule: rgba(244, 243, 238, 0.16);
-  --about-rule-soft: rgba(244, 243, 238, 0.08);
+  /* Dark surface tokens (About section) */
+  --dark-bg: #111110;
+  --dark-surface: rgba(244, 243, 238, 0.03);
+  --dark-ink: #F4F3EE;
+  --dark-ink-muted: #A4A198;
+  --dark-ink-subtle: #78756E;
+  --dark-rule: rgba(244, 243, 238, 0.12);
+  --dark-line: rgba(244, 243, 238, 0.065);
 
   /* Typography */
   --font-sans: 'Space Grotesk', system-ui, -apple-system, sans-serif;

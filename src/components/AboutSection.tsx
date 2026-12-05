@@ -88,7 +88,7 @@ const PRINCIPLES: Principle[] = [
   },
 ];
 
-const VERTICAL_LINE_COUNT = 6;
+const VERTICAL_LINE_COUNT = 5;
 
 export function AboutSection() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -172,10 +172,12 @@ export function AboutSection() {
 
       <div className="about-inner">
         <div className="about-intro about-reveal">
-          <p className="about-eyebrow">about —</p>
-          <h2 id="about-heading" className="about-heading">
-            Curious about how things work.
-          </h2>
+          <div className="about-intro__heading-col">
+            <p className="about-eyebrow">about —</p>
+            <h2 id="about-heading" className="about-heading">
+              Curious about how things work.
+            </h2>
+          </div>
           <p className="about-lead">
             I&apos;m an engineer and developer interested in building software,
             exploring new technologies and solving problems. Currently focused

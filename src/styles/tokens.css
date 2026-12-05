@@ -13,9 +13,9 @@
   /* Dark aesthetic tokens (About) */
   --about-bg: #0C0C0E;
   --about-ink: #F4F2EC;
-  --about-ink-muted: #B7B3A8;
-  --about-ink-subtle: #858075;
-  --about-line: rgba(244, 242, 236, 0.08);
+  --about-ink-muted: #C6C2B7;
+  --about-ink-subtle: #9A9589;
+  --about-line: rgba(244, 242, 236, 0.055);
   --about-rule: rgba(244, 242, 236, 0.14);
 
   /* Typography */

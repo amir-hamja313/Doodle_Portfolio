@@ -3,13 +3,13 @@ import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { DoodleAvatar } from './DoodleAvatar';
 
-// Open decision: final hero headline and supporting copy can be updated here.
 const HERO_COPY = {
-  note: 'hey there —',
-  lineOne: 'Thinking in',
-  lineTwoPrefix: 'sketches & ',
-  lineTwoEmphasis: 'code.',
-  subtitle: 'A developer portfolio built like an interactive sketchbook.',
+  note: "hey, I'm Amir Hamja —",
+  lineOne: 'Engineer. Developer.',
+  lineTwoPrefix: '',
+  lineTwoEmphasis: 'Problem solver.',
+  subtitle:
+    "Building things, learning constantly and exploring what's possible with technology.",
 } as const;
 
 export function HeroSection() {

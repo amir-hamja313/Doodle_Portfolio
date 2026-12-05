@@ -16,9 +16,15 @@ const FRAME_INTERVAL_MS = 135;
 const SVG_VIEWBOX_SIZE = 1254;
 const LEFT_EYE_CENTER = { x: 508, y: 554 };
 const RIGHT_EYE_CENTER = { x: 672, y: 520 };
-const MAX_PUPIL_OFFSET_X = 18;
-const MAX_PUPIL_OFFSET_Y = 12;
-const TRACKING_RADIUS = 460;
+const MIN_PUPIL_OFFSET_X = -42;
+const MAX_PUPIL_OFFSET_X = 12;
+const MIN_PUPIL_OFFSET_Y = -12;
+const MAX_PUPIL_OFFSET_Y = 14;
+const TRACKING_RADIUS = 380;
+
+function mapOffset(norm: number, minOffset: number, maxOffset: number): number {
+  return norm < 0 ? norm * Math.abs(minOffset) : norm * maxOffset;
+}
 
 function clamp(value: number, min: number, max: number): number {
   return Math.min(Math.max(value, min), max);
@@ -125,15 +131,15 @@ export function DoodleAvatar({ trackingContainerRef }: DoodleAvatarProps) {
       const svgX = ((event.clientX - rect.left) / rect.width) * SVG_VIEWBOX_SIZE;
       const svgY = ((event.clientY - rect.top) / rect.height) * SVG_VIEWBOX_SIZE;
 
-      const leftDx =
-        clamp((svgX - LEFT_EYE_CENTER.x) / TRACKING_RADIUS, -1, 1) * MAX_PUPIL_OFFSET_X;
-      const leftDy =
-        clamp((svgY - LEFT_EYE_CENTER.y) / TRACKING_RADIUS, -1, 1) * MAX_PUPIL_OFFSET_Y;
+      const leftNormX = clamp((svgX - LEFT_EYE_CENTER.x) / TRACKING_RADIUS, -1, 1);
+      const leftNormY = clamp((svgY - LEFT_EYE_CENTER.y) / TRACKING_RADIUS, -1, 1);
+      const rightNormX = clamp((svgX - RIGHT_EYE_CENTER.x) / TRACKING_RADIUS, -1, 1);
+      const rightNormY = clamp((svgY - RIGHT_EYE_CENTER.y) / TRACKING_RADIUS, -1, 1);
 
-      const rightDx =
-        clamp((svgX - RIGHT_EYE_CENTER.x) / TRACKING_RADIUS, -1, 1) * MAX_PUPIL_OFFSET_X;
-      const rightDy =
-        clamp((svgY - RIGHT_EYE_CENTER.y) / TRACKING_RADIUS, -1, 1) * MAX_PUPIL_OFFSET_Y;
+      const leftDx = mapOffset(leftNormX, MIN_PUPIL_OFFSET_X, MAX_PUPIL_OFFSET_X);
+      const leftDy = mapOffset(leftNormY, MIN_PUPIL_OFFSET_Y, MAX_PUPIL_OFFSET_Y);
+      const rightDx = mapOffset(rightNormX, MIN_PUPIL_OFFSET_X, MAX_PUPIL_OFFSET_X);
+      const rightDy = mapOffset(rightNormY, MIN_PUPIL_OFFSET_Y, MAX_PUPIL_OFFSET_Y);
 
       quickMoveRef.current.leftX(leftDx);
       quickMoveRef.current.leftY(leftDy);

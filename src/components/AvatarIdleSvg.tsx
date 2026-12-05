@@ -31,10 +31,10 @@ export function AvatarIdleSvg({
     >
       <defs>
         <clipPath id={leftClipId}>
-          <ellipse cx="478" cy="560" rx="52" ry="48" />
+          <ellipse cx="464" cy="560" rx="64" ry="50" />
         </clipPath>
         <clipPath id={rightClipId}>
-          <ellipse cx="650" cy="522" rx="56" ry="48" />
+          <ellipse cx="643" cy="518" rx="67" ry="52" />
         </clipPath>
       </defs>
 

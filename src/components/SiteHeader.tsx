@@ -1,4 +1,5 @@
 import type { MouseEvent } from 'react';
+import gsap from 'gsap';
 
 interface NavItem {
   label: string;
@@ -17,6 +18,21 @@ const NAV_ITEMS: NavItem[] = [
 export function SiteHeader() {
   const handlePendingClick = (event: MouseEvent<HTMLAnchorElement>) => {
     event.preventDefault();
+  };
+
+  const handleNavClick = (event: MouseEvent<HTMLAnchorElement>, href: string) => {
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+    if (prefersReducedMotion) return;
+
+    event.preventDefault();
+    gsap.to(window, {
+      duration: 0.95,
+      scrollTo: { y: href === '#top' ? 0 : href, autoKill: true },
+      ease: 'power3.inOut',
+    });
   };
 
   return (
@@ -40,6 +56,7 @@ export function SiteHeader() {
                   href={item.href}
                   className="site-nav__link"
                   aria-current={item.isCurrent ? 'page' : undefined}
+                  onClick={(event) => handleNavClick(event, item.href)}
                 >
                   {item.label}
                 </a>

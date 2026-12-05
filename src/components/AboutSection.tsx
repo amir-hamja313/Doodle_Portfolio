@@ -1,10 +1,11 @@
 import { useRef } from 'react';
 import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 
 interface TechItem {
   name: string;
-  status?: 'using' | 'learning';
+  exploring?: boolean;
 }
 
 interface TechCategory {
@@ -13,6 +14,7 @@ interface TechCategory {
 }
 
 interface Principle {
+  number: string;
   title: string;
   description: string;
 }
@@ -28,7 +30,7 @@ const TECH_CATEGORIES: TechCategory[] = [
       { name: 'React' },
       { name: 'Tailwind CSS' },
       { name: 'GSAP' },
-      { name: 'Three.js', status: 'learning' },
+      { name: 'Three.js', exploring: true },
     ],
   },
   {
@@ -54,7 +56,7 @@ const TECH_CATEGORIES: TechCategory[] = [
     items: [
       { name: 'Git' },
       { name: 'GitHub' },
-      { name: 'Docker', status: 'learning' },
+      { name: 'Docker', exploring: true },
       { name: 'Vercel' },
       { name: 'Render' },
       { name: 'Postman' },
@@ -65,131 +67,144 @@ const TECH_CATEGORIES: TechCategory[] = [
 
 const PRINCIPLES: Principle[] = [
   {
+    number: '01',
     title: 'Curiosity',
     description: 'Always exploring how things work.',
   },
   {
+    number: '02',
     title: 'Building',
     description: 'Learning through actual projects.',
   },
   {
+    number: '03',
     title: 'Problem Solving',
     description: 'Understanding problems before solving them.',
   },
   {
+    number: '04',
     title: 'Growth',
     description: 'Improving one project at a time.',
   },
 ];
 
+const VERTICAL_LINE_COUNT = 6;
+
 export function AboutSection() {
-  const aboutRef = useRef<HTMLElement>(null);
-  const bgRef = useRef<HTMLDivElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
 
   useGSAP(
     () => {
+      const section = sectionRef.current;
+      if (!section) return;
+
       const mm = gsap.matchMedia();
 
       mm.add('(prefers-reduced-motion: no-preference)', () => {
-        if (bgRef.current && aboutRef.current) {
-          gsap.fromTo(
-            bgRef.current,
-            { clipPath: 'inset(0 0 100% 0)' },
-            {
-              clipPath: 'inset(0 0 0% 0)',
-              duration: 1.6,
-              ease: 'power2.out',
-              scrollTrigger: {
-                trigger: aboutRef.current,
-                start: 'top 85%',
-                once: true,
-              },
+        const lines = gsap.utils.toArray<HTMLElement>('.about-line', section);
+
+        gsap.fromTo(
+          lines,
+          { scaleY: 0 },
+          {
+            scaleY: 1,
+            duration: 1.15,
+            stagger: 0.085,
+            ease: 'power3.inOut',
+            scrollTrigger: {
+              trigger: section,
+              start: 'top 82%',
+              once: true,
             },
-          );
-        }
+          },
+        );
 
-        const revealGroups = gsap.utils.toArray<HTMLElement>('.about-reveal-group');
-        revealGroups.forEach((group) => {
-          const targets = group.querySelectorAll<HTMLElement>('.about-reveal');
-          if (targets.length === 0) return;
+        const revealBlocks = gsap.utils.toArray<HTMLElement>('.about-reveal', section);
 
+        revealBlocks.forEach((block) => {
           gsap.fromTo(
-            targets,
+            block,
             {
               opacity: 0,
-              y: 18,
+              y: 26,
               filter: 'blur(6px)',
             },
             {
               opacity: 1,
               y: 0,
               filter: 'blur(0px)',
-              duration: 0.65,
-              stagger: 0.08,
-              ease: 'power2.out',
-              clearProps: 'filter',
+              duration: 0.75,
+              ease: 'power3.out',
+              clearProps: 'filter,transform',
               scrollTrigger: {
-                trigger: group,
-                start: 'top 84%',
+                trigger: block,
+                start: 'top 86%',
                 once: true,
               },
             },
           );
         });
       });
+
+      return () => {
+        ScrollTrigger.getAll().forEach((trigger) => {
+          if (trigger.trigger && section.contains(trigger.trigger as Node)) {
+            trigger.kill();
+          }
+        });
+      };
     },
-    { scope: aboutRef },
+    { scope: sectionRef },
   );
 
   return (
     <section
       id="about"
-      ref={aboutRef}
+      ref={sectionRef}
       className="about-section"
       aria-labelledby="about-heading"
     >
-      <div ref={bgRef} className="about-bg" aria-hidden="true" />
+      <div className="about-lines" aria-hidden="true">
+        {Array.from({ length: VERTICAL_LINE_COUNT }, (_, index) => (
+          <span key={index} className="about-line" />
+        ))}
+      </div>
 
-      <div className="about-container">
-        {/* Introduction */}
-        <header className="about-intro about-reveal-group">
-          <p className="about-eyebrow about-reveal">about —</p>
-          <h2 id="about-heading" className="about-heading about-reveal">
+      <div className="about-inner">
+        <div className="about-intro about-reveal">
+          <p className="about-eyebrow">about —</p>
+          <h2 id="about-heading" className="about-heading">
             Curious about how things work.
           </h2>
-          <p className="about-description about-reveal">
+          <p className="about-lead">
             I&apos;m an engineer and developer interested in building software,
             exploring new technologies and solving problems. Currently focused
             on full-stack web development and expanding my technical skills.
           </p>
-        </header>
+        </div>
 
-        {/* Tech Stack */}
-        <div className="about-block about-reveal-group">
-          <div className="about-block__header about-reveal">
+        <div className="about-block about-reveal">
+          <div className="about-block__header">
             <h3 className="about-block__title">Tech Stack</h3>
-            <p className="about-legend" aria-label="Dashed border indicates currently learning">
-              <span className="about-legend__swatch" aria-hidden="true" />
-              <span>currently learning</span>
-            </p>
+            <p className="about-block__note">currently used &amp; exploring</p>
           </div>
 
-          <div className="tech-grid">
+          <div className="stack-grid">
             {TECH_CATEGORIES.map((category) => (
-              <div key={category.title} className="tech-category about-reveal">
-                <h4 className="tech-category__title">{category.title}</h4>
-                <ul className="tech-list">
+              <div key={category.title} className="stack-category">
+                <h4 className="stack-category__title">{category.title}</h4>
+                <ul className="stack-list">
                   {category.items.map((item) => (
                     <li
                       key={item.name}
-                      className={`tech-pill${
-                        item.status === 'learning' ? ' tech-pill--learning' : ''
+                      className={`stack-item${
+                        item.exploring ? ' stack-item--exploring' : ''
                       }`}
                     >
                       <span>{item.name}</span>
-                      {item.status === 'learning' && (
-                        <span className="visually-hidden"> (currently learning)</span>
-                      )}
+                      {item.exploring ? (
+                        <span className="stack-item__tag">exploring</span>
+                      ) : null}
                     </li>
                   ))}
                 </ul>
@@ -198,25 +213,22 @@ export function AboutSection() {
           </div>
         </div>
 
-        {/* Developer Principles */}
-        <div className="about-block about-reveal-group">
-          <div className="about-block__header about-reveal">
+        <div className="about-block about-reveal">
+          <div className="about-block__header">
             <h3 className="about-block__title">Developer Principles</h3>
           </div>
 
-          <ol className="principles-grid">
-            {PRINCIPLES.map((principle, index) => (
-              <li key={principle.title} className="principle-item about-reveal">
+          <ul className="principles-grid">
+            {PRINCIPLES.map((principle) => (
+              <li key={principle.title} className="principle-item">
                 <span className="principle-item__num" aria-hidden="true">
-                  0{index + 1}
+                  {principle.number}
                 </span>
-                <div className="principle-item__body">
-                  <h4 className="principle-item__title">{principle.title}</h4>
-                  <p className="principle-item__desc">{principle.description}</p>
-                </div>
+                <h4 className="principle-item__title">{principle.title}</h4>
+                <p className="principle-item__desc">{principle.description}</p>
               </li>
             ))}
-          </ol>
+          </ul>
         </div>
       </div>
     </section>

@@ -1,42 +1,58 @@
-/* Sticky homepage layer so About slides smoothly over it */
-.home-layer {
-  position: sticky;
-  top: 0;
-  z-index: 1;
-  min-height: 100dvh;
-  background-color: var(--bg);
-  transform-origin: center top;
-  will-change: transform, opacity;
-}
-
-/* About Section — dark identity */
+/* About section — cinematic dark aesthetic with vertical background lines */
 .about-section {
   position: relative;
   z-index: 2;
-  background-color: var(--dark-bg);
-  color: var(--dark-ink);
-  border-top: 1px solid var(--dark-rule);
-  padding-block: clamp(4.5rem, 9vw, 8rem) clamp(5rem, 10vw, 9rem);
+  background-color: var(--about-bg);
+  color: var(--about-ink);
+  padding-block: clamp(5rem, 10vw, 8.5rem) clamp(5.5rem, 11vw, 9.5rem);
   padding-inline: var(--gutter);
+  isolation: isolate;
+}
+
+/* Full-height vertical background lines */
+.about-lines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
   overflow: hidden;
 }
 
-/* Single-element horizontal line background spanning the entire section height */
-.about-bg {
+.about-line {
   position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background-image: repeating-linear-gradient(
-    to bottom,
-    var(--dark-line) 0px,
-    var(--dark-line) 1px,
-    transparent 1px,
-    transparent 44px
-  );
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background-color: var(--about-line);
+  transform-origin: top center;
 }
 
-.about-container {
+.about-line:nth-child(1) {
+  left: 10%;
+}
+
+.about-line:nth-child(2) {
+  left: 26%;
+}
+
+.about-line:nth-child(3) {
+  left: 42%;
+}
+
+.about-line:nth-child(4) {
+  left: 58%;
+}
+
+.about-line:nth-child(5) {
+  left: 74%;
+}
+
+.about-line:nth-child(6) {
+  left: 90%;
+}
+
+/* Foreground content container */
+.about-inner {
   position: relative;
   z-index: 1;
   width: 100%;
@@ -44,16 +60,15 @@
   margin-inline: auto;
   display: flex;
   flex-direction: column;
-  gap: clamp(3.5rem, 7vw, 6rem);
+  gap: clamp(4rem, 8vw, 6.5rem);
 }
 
-/* Introduction */
+/* Introduction block */
 .about-intro {
-  max-width: 46rem;
+  max-width: 52rem;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: clamp(0.9rem, 2vw, 1.35rem);
+  gap: clamp(1rem, 2vw, 1.5rem);
 }
 
 .about-eyebrow {
@@ -61,34 +76,35 @@
   font-family: var(--font-hand);
   font-size: clamp(1.35rem, 2vw, 1.65rem);
   font-weight: 600;
-  color: var(--accent-lavender);
   line-height: 1.1;
+  color: var(--accent-lavender);
 }
 
 .about-heading {
   margin: 0;
   font-family: var(--font-sans);
-  font-size: clamp(2.1rem, 4.6vw, 3.6rem);
+  font-size: clamp(2.1rem, 4.6vw, 3.75rem);
   font-weight: 700;
-  line-height: 1.04;
+  line-height: 1.05;
   letter-spacing: -0.03em;
-  color: var(--dark-ink);
+  color: var(--about-ink);
 }
 
-.about-description {
+.about-lead {
   margin: 0;
   max-width: 58ch;
   font-family: var(--font-sans);
-  font-size: clamp(1.02rem, 1.45vw, 1.2rem);
+  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+  font-weight: 400;
   line-height: 1.65;
-  color: var(--dark-ink-muted);
+  color: var(--about-ink-muted);
 }
 
-/* Section blocks */
+/* Section sub-blocks */
 .about-block {
   display: flex;
   flex-direction: column;
-  gap: clamp(1.5rem, 3vw, 2.25rem);
+  gap: clamp(1.75rem, 3.5vw, 2.5rem);
 }
 
 .about-block__header {
@@ -97,144 +113,160 @@
   align-items: baseline;
   justify-content: space-between;
   gap: 0.75rem 1.5rem;
-  padding-bottom: 0.85rem;
-  border-bottom: 1px solid var(--dark-rule);
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--about-rule);
 }
 
 .about-block__title {
   margin: 0;
   font-family: var(--font-sans);
-  font-size: clamp(1.15rem, 1.8vw, 1.35rem);
-  font-weight: 500;
-  letter-spacing: -0.015em;
-  color: var(--dark-ink);
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--about-ink);
 }
 
-.about-legend {
+.about-block__note {
   margin: 0;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
   font-family: var(--font-hand);
-  font-size: 1.15rem;
-  color: var(--dark-ink-muted);
+  font-size: clamp(1.1rem, 1.5vw, 1.28rem);
+  color: var(--about-ink-subtle);
 }
 
-.about-legend__swatch {
-  display: inline-block;
-  width: 1.1rem;
-  height: 0.65rem;
-  border: 1px dashed var(--accent-mint);
-  border-radius: 999px;
-}
-
-/* Tech Stack — 4 categories */
-.tech-grid {
+/* Tech Stack — 4 clean categories, no boxy cards */
+.stack-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(1.5rem, 3vw, 2.5rem) clamp(1.75rem, 4vw, 3.5rem);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(2rem, 4vw, 3rem);
 }
 
-.tech-category {
+.stack-category {
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
+  gap: 1rem;
 }
 
-.tech-category__title {
+.stack-category__title {
   margin: 0;
-  font-family: var(--font-hand);
-  font-size: clamp(1.35rem, 1.9vw, 1.55rem);
-  font-weight: 600;
-  color: var(--accent-yellow);
-  letter-spacing: 0.01em;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--about-ink-subtle);
 }
 
-.tech-list {
+.stack-list {
   margin: 0;
   padding: 0;
   list-style: none;
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   gap: 0.55rem;
 }
 
-.tech-pill {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.38rem 0.78rem;
-  border: 1px solid var(--dark-rule);
-  border-radius: 999px;
-  background-color: var(--dark-surface);
+.stack-item {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
   font-family: var(--font-sans);
-  font-size: 0.9rem;
+  font-size: clamp(0.98rem, 1.25vw, 1.0625rem);
   font-weight: 400;
-  color: var(--dark-ink);
-  line-height: 1.3;
+  line-height: 1.45;
+  color: var(--about-ink);
 }
 
-.tech-pill--learning {
-  border-style: dashed;
-  border-color: rgba(184, 220, 203, 0.55);
+.stack-item--exploring {
+  color: var(--about-ink-muted);
+}
+
+.stack-item__tag {
+  font-family: var(--font-hand);
+  font-size: 1.05rem;
   color: var(--accent-mint);
+  line-height: 1;
 }
 
-/* Developer Principles — 4 items */
+/* Developer Principles — 4 editorial columns */
 .principles-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1.75rem, 3.5vw, 2.75rem);
   margin: 0;
   padding: 0;
   list-style: none;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(1.25rem, 2.5vw, 2rem) clamp(1.75rem, 4vw, 3.5rem);
 }
 
 .principle-item {
   display: flex;
-  align-items: baseline;
-  gap: 1rem;
-  padding-top: 0.25rem;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--about-rule);
 }
 
 .principle-item__num {
   font-family: var(--font-hand);
-  font-size: 1.35rem;
+  font-size: 1.25rem;
   font-weight: 600;
-  color: var(--accent-lavender);
-  flex-shrink: 0;
-}
-
-.principle-item__body {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
+  line-height: 1;
+  color: var(--accent-yellow);
 }
 
 .principle-item__title {
   margin: 0;
   font-family: var(--font-sans);
-  font-size: clamp(1.05rem, 1.5vw, 1.2rem);
+  font-size: clamp(1.1rem, 1.4vw, 1.25rem);
   font-weight: 600;
-  color: var(--dark-ink);
+  letter-spacing: -0.015em;
+  color: var(--about-ink);
 }
 
 .principle-item__desc {
   margin: 0;
   font-family: var(--font-sans);
-  font-size: 0.975rem;
+  font-size: 0.96875rem;
   line-height: 1.55;
-  color: var(--dark-ink-muted);
+  color: var(--about-ink-muted);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .home-layer {
-    will-change: auto;
+.about-section :focus-visible {
+  outline-color: var(--about-ink);
+}
+
+@media (max-width: 960px) {
+  .stack-grid,
+  .principles-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem 2.5rem;
   }
 }
 
-@media (max-width: 760px) {
-  .tech-grid,
+@media (max-width: 560px) {
+  .about-line:nth-child(2),
+  .about-line:nth-child(5) {
+    display: none;
+  }
+
+  .about-line:nth-child(1) {
+    left: 12%;
+  }
+
+  .about-line:nth-child(3) {
+    left: 37%;
+  }
+
+  .about-line:nth-child(4) {
+    left: 63%;
+  }
+
+  .about-line:nth-child(6) {
+    left: 88%;
+  }
+
+  .stack-grid,
   .principles-grid {
     grid-template-columns: 1fr;
+    gap: 1.75rem;
   }
 }

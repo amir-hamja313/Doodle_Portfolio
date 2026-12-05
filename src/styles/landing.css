@@ -4,24 +4,19 @@
   flex-direction: column;
 }
 
-/* Sticky Home base layer so About slides cleanly over it */
-.home-layer {
-  position: sticky;
-  top: 0;
-  z-index: 1;
-  background-color: var(--bg);
-}
-
-.home-layer__inner {
+.hero-stage {
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  will-change: transform, opacity;
+  background-color: var(--bg);
+  position: relative;
+  z-index: 1;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .home-layer__inner {
-    will-change: auto;
+@media (min-height: 640px) {
+  .hero-stage {
+    position: sticky;
+    top: 0;
   }
 }
 

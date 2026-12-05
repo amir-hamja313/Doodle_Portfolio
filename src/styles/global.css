@@ -9,12 +9,11 @@ html {
   background-color: var(--bg);
   color: var(--ink);
   font-family: var(--font-sans);
-  scroll-behavior: smooth;
 }
 
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: no-preference) {
   html {
-    scroll-behavior: auto;
+    scroll-behavior: smooth;
   }
 }
 

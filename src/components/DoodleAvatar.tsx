@@ -16,8 +16,8 @@ const FRAME_INTERVAL_MS = 135;
 const SVG_VIEWBOX_SIZE = 1254;
 const LEFT_EYE_CENTER = { x: 490, y: 558 };
 const RIGHT_EYE_CENTER = { x: 662, y: 522 };
-const MAX_PUPIL_OFFSET_X = 7;
-const MAX_PUPIL_OFFSET_Y = 5;
+const MAX_PUPIL_OFFSET_X = 10;
+const MAX_PUPIL_OFFSET_Y = 7;
 const TRACKING_RADIUS = 260;
 
 function clamp(value: number, min: number, max: number): number {
@@ -43,6 +43,7 @@ function usePrefersReducedMotion(): boolean {
 
 export function DoodleAvatar() {
   const clipPrefix = useId().replace(/:/g, '');
+  const areaRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLButtonElement>(null);
   const leftPupilRef = useRef<SVGGElement>(null);
   const rightPupilRef = useRef<SVGGElement>(null);
@@ -83,7 +84,7 @@ export function DoodleAvatar() {
         quickMoveRef.current = null;
       };
     },
-    { scope: stageRef, dependencies: [prefersReducedMotion] },
+    { scope: areaRef, dependencies: [prefersReducedMotion] },
   );
 
   useEffect(() => {
@@ -106,7 +107,7 @@ export function DoodleAvatar() {
     quickMoveRef.current.rightY(0);
   };
 
-  const handlePointerMove = (event: PointerEvent<HTMLButtonElement>) => {
+  const handleAreaPointerMove = (event: PointerEvent<HTMLDivElement>) => {
     if (
       prefersReducedMotion ||
       event.pointerType === 'touch' ||
@@ -138,16 +139,21 @@ export function DoodleAvatar() {
     quickMoveRef.current.rightY(rightDy);
   };
 
-  const handlePointerEnter = (event: PointerEvent<HTMLButtonElement>) => {
+  const handleAreaPointerLeave = () => {
+    setIsGreeting(false);
+    setFrameIndex(0);
+    resetPupils();
+  };
+
+  const handleStagePointerEnter = (event: PointerEvent<HTMLButtonElement>) => {
     if (prefersReducedMotion || event.pointerType === 'touch') return;
     setFrameIndex(0);
     setIsGreeting(true);
   };
 
-  const handlePointerLeave = () => {
+  const handleStagePointerLeave = () => {
     setIsGreeting(false);
     setFrameIndex(0);
-    resetPupils();
   };
 
   const handleFocus = () => {
@@ -165,15 +171,19 @@ export function DoodleAvatar() {
   const showHelloLoop = isGreeting && !prefersReducedMotion;
 
   return (
-    <div className="hero-visual">
+    <div
+      ref={areaRef}
+      className="hero-visual"
+      onPointerMove={handleAreaPointerMove}
+      onPointerLeave={handleAreaPointerLeave}
+    >
       <button
         ref={stageRef}
         type="button"
         className="avatar-stage"
         aria-label="Hand-drawn developer avatar wearing glasses, hoodie, and headphones. Hover or focus to wave hello."
-        onPointerEnter={handlePointerEnter}
-        onPointerMove={handlePointerMove}
-        onPointerLeave={handlePointerLeave}
+        onPointerEnter={handleStagePointerEnter}
+        onPointerLeave={handleStagePointerLeave}
         onFocus={handleFocus}
         onBlur={handleBlur}
       >

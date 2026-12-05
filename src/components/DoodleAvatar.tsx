@@ -16,14 +16,12 @@ const FRAME_INTERVAL_MS = 135;
 const SVG_VIEWBOX_SIZE = 1254;
 const LEFT_EYE_CENTER = { x: 508, y: 554 };
 const RIGHT_EYE_CENTER = { x: 672, y: 520 };
-const MIN_PUPIL_OFFSET_X = -42;
-const MAX_PUPIL_OFFSET_X = 12;
-const MIN_PUPIL_OFFSET_Y = -12;
-const MAX_PUPIL_OFFSET_Y = 14;
+const MIN_PUPIL_OFFSET_X = -38;
+const MAX_PUPIL_OFFSET_X = 10;
 const TRACKING_RADIUS = 380;
 
-function mapOffset(norm: number, minOffset: number, maxOffset: number): number {
-  return norm < 0 ? norm * Math.abs(minOffset) : norm * maxOffset;
+function mapHorizontalOffset(norm: number): number {
+  return norm < 0 ? norm * Math.abs(MIN_PUPIL_OFFSET_X) : norm * MAX_PUPIL_OFFSET_X;
 }
 
 function clamp(value: number, min: number, max: number): number {
@@ -64,18 +62,23 @@ export function DoodleAvatar({ trackingContainerRef }: DoodleAvatarProps) {
   const quickMoveRef = useRef<{
     leftX: gsap.QuickToFunc;
     leftY: gsap.QuickToFunc;
+    leftScaleY: gsap.QuickToFunc;
     rightX: gsap.QuickToFunc;
     rightY: gsap.QuickToFunc;
+    rightScaleY: gsap.QuickToFunc;
   } | null>(null);
 
   useGSAP(
     () => {
       if (prefersReducedMotion || !leftPupilRef.current || !rightPupilRef.current) {
         quickMoveRef.current = null;
-        if (leftPupilRef.current) gsap.set(leftPupilRef.current, { x: 0, y: 0 });
-        if (rightPupilRef.current) gsap.set(rightPupilRef.current, { x: 0, y: 0 });
+        if (leftPupilRef.current) gsap.set(leftPupilRef.current, { x: 0, y: 0, scaleY: 1 });
+        if (rightPupilRef.current) gsap.set(rightPupilRef.current, { x: 0, y: 0, scaleY: 1 });
         return;
       }
+
+      gsap.set(leftPupilRef.current, { svgOrigin: '508 530' });
+      gsap.set(rightPupilRef.current, { svgOrigin: '672 494' });
 
       const tweenVars: gsap.TweenVars = {
         duration: 0.28,
@@ -85,8 +88,10 @@ export function DoodleAvatar({ trackingContainerRef }: DoodleAvatarProps) {
       quickMoveRef.current = {
         leftX: gsap.quickTo(leftPupilRef.current, 'x', tweenVars),
         leftY: gsap.quickTo(leftPupilRef.current, 'y', tweenVars),
+        leftScaleY: gsap.quickTo(leftPupilRef.current, 'scaleY', tweenVars),
         rightX: gsap.quickTo(rightPupilRef.current, 'x', tweenVars),
         rightY: gsap.quickTo(rightPupilRef.current, 'y', tweenVars),
+        rightScaleY: gsap.quickTo(rightPupilRef.current, 'scaleY', tweenVars),
       };
 
       return () => {
@@ -112,8 +117,10 @@ export function DoodleAvatar({ trackingContainerRef }: DoodleAvatarProps) {
     if (!quickMoveRef.current) return;
     quickMoveRef.current.leftX(0);
     quickMoveRef.current.leftY(0);
+    quickMoveRef.current.leftScaleY(1);
     quickMoveRef.current.rightX(0);
     quickMoveRef.current.rightY(0);
+    quickMoveRef.current.rightScaleY(1);
   };
 
   useEffect(() => {
@@ -136,23 +143,35 @@ export function DoodleAvatar({ trackingContainerRef }: DoodleAvatarProps) {
       const rightNormX = clamp((svgX - RIGHT_EYE_CENTER.x) / TRACKING_RADIUS, -1, 1);
       const rightNormY = clamp((svgY - RIGHT_EYE_CENTER.y) / TRACKING_RADIUS, -1, 1);
 
-      const leftDx = mapOffset(leftNormX, MIN_PUPIL_OFFSET_X, MAX_PUPIL_OFFSET_X);
-      const leftDy = mapOffset(leftNormY, MIN_PUPIL_OFFSET_Y, MAX_PUPIL_OFFSET_Y);
-      const rightDx = mapOffset(rightNormX, MIN_PUPIL_OFFSET_X, MAX_PUPIL_OFFSET_X);
-      const rightDy = mapOffset(rightNormY, MIN_PUPIL_OFFSET_Y, MAX_PUPIL_OFFSET_Y);
+      const leftDx = mapHorizontalOffset(leftNormX);
+      const rightDx = mapHorizontalOffset(rightNormX);
+
+      // Follow the downward slope of each eyelash toward the left while staying locked to the lash line.
+      const leftSlopeY = leftNormX < 0 ? Math.abs(leftNormX) * 9 : 0;
+      const rightSlopeY = rightNormX < 0 ? Math.abs(rightNormX) * 7 : 0;
+
+      const leftDy = leftSlopeY + (leftNormY > 0 ? leftNormY * 2 : 0);
+      const rightDy = rightSlopeY + (rightNormY > 0 ? rightNormY * 2 : 0);
+
+      const leftScaleY = 1 + leftNormY * 0.1;
+      const rightScaleY = 1 + rightNormY * 0.1;
 
       quickMoveRef.current.leftX(leftDx);
       quickMoveRef.current.leftY(leftDy);
+      quickMoveRef.current.leftScaleY(leftScaleY);
       quickMoveRef.current.rightX(rightDx);
       quickMoveRef.current.rightY(rightDy);
+      quickMoveRef.current.rightScaleY(rightScaleY);
     };
 
     const handleContainerPointerLeave = () => {
       if (!quickMoveRef.current) return;
       quickMoveRef.current.leftX(0);
       quickMoveRef.current.leftY(0);
+      quickMoveRef.current.leftScaleY(1);
       quickMoveRef.current.rightX(0);
       quickMoveRef.current.rightY(0);
+      quickMoveRef.current.rightScaleY(1);
     };
 
     container.addEventListener('pointermove', handleContainerPointerMove);

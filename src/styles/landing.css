@@ -154,10 +154,12 @@
 
 .hero-title__line--secondary {
   font-size: 0.68em;
-  font-weight: 600;
-  letter-spacing: -0.025em;
+  font-weight: 700;
+  letter-spacing: -0.02em;
   padding-top: 0.14em;
   padding-bottom: 0.22em;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--ink);
 }
 
 .hero-title__inner {

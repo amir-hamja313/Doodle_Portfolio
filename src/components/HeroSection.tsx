@@ -5,9 +5,9 @@ import { DoodleAvatar } from './DoodleAvatar';
 
 const HERO_COPY = {
   note: "hey, I'm Amir Hamja —",
-  lineOne: 'Engineer. Developer.',
-  lineTwoPrefix: '',
-  lineTwoEmphasis: 'Problem solver.',
+  lineOne: 'Engineer',
+  lineTwo: 'Developer',
+  lineThree: 'Problem solver',
   subtitle:
     "Building things, learning constantly and exploring what's possible with technology.",
 } as const;
@@ -113,10 +113,12 @@ export function HeroSection() {
               <span className="hero-title__inner">{HERO_COPY.lineOne}</span>
             </span>
             <span className="hero-title__line">
+              <span className="hero-title__inner">{HERO_COPY.lineTwo}</span>
+            </span>
+            <span className="hero-title__line hero-title__line--secondary">
               <span className="hero-title__inner">
-                {HERO_COPY.lineTwoPrefix}
                 <span className="hero-title__emphasis">
-                  {HERO_COPY.lineTwoEmphasis}
+                  {HERO_COPY.lineThree}
                   <svg
                     className="hero-underline"
                     viewBox="0 0 220 22"

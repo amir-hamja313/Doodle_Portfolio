@@ -1,0 +1,17 @@
+:root {
+  /* Light mode palette — open decision: final accent color if any */
+  --bg: #faf8f4;
+  --ink: #141413;
+  --ink-muted: #57544d;
+  --ink-subtle: #8c877d;
+  --rule: rgba(20, 20, 19, 0.14);
+  --focus-ring: #141413;
+
+  /* Typography */
+  --font-sans: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-hand: 'Caveat', cursive;
+
+  /* Layout rhythm */
+  --container-max: 74rem;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+}

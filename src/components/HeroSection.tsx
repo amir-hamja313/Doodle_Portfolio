@@ -1,0 +1,118 @@
+import { useRef } from 'react';
+import gsap from 'gsap';
+import { useGSAP } from '@gsap/react';
+import { DoodleAvatar } from './DoodleAvatar';
+
+// Open decision: final hero headline and supporting copy can be updated here.
+const HERO_COPY = {
+  note: 'hey there —',
+  lineOne: 'Thinking in',
+  lineTwoPrefix: 'sketches & ',
+  lineTwoEmphasis: 'code.',
+  subtitle: 'A developer portfolio built like an interactive sketchbook.',
+} as const;
+
+export function HeroSection() {
+  const heroRef = useRef<HTMLElement>(null);
+  const underlineRef = useRef<SVGPathElement>(null);
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
+        const underline = underlineRef.current;
+        let underlineLength = 0;
+
+        if (underline) {
+          underlineLength = underline.getTotalLength();
+          gsap.set(underline, {
+            strokeDasharray: underlineLength,
+            strokeDashoffset: underlineLength,
+          });
+        }
+
+        const tl = gsap.timeline({
+          defaults: { ease: 'power3.out' },
+        });
+
+        tl.from('.hero-note', {
+          y: 12,
+          opacity: 0,
+          duration: 0.4,
+        })
+          .from(
+            '.hero-title__inner',
+            {
+              yPercent: 110,
+              duration: 0.65,
+              stagger: 0.1,
+            },
+            '-=0.22',
+          )
+          .from(
+            '.hero-subtitle',
+            {
+              y: 14,
+              opacity: 0,
+              duration: 0.45,
+            },
+            '-=0.35',
+          );
+
+        if (underline && underlineLength > 0) {
+          tl.to(
+            underline,
+            {
+              strokeDashoffset: 0,
+              duration: 0.5,
+              ease: 'power2.out',
+            },
+            '-=0.3',
+          );
+        }
+      });
+    },
+    { scope: heroRef },
+  );
+
+  return (
+    <main id="content" className="hero-main" ref={heroRef}>
+      <section className="hero-grid" aria-labelledby="hero-heading">
+        <div className="hero-copy">
+          <p className="hero-note">{HERO_COPY.note}</p>
+
+          <h1 id="hero-heading" className="hero-title" tabIndex={-1}>
+            <span className="hero-title__line">
+              <span className="hero-title__inner">{HERO_COPY.lineOne}</span>
+            </span>
+            <span className="hero-title__line">
+              <span className="hero-title__inner">
+                {HERO_COPY.lineTwoPrefix}
+                <span className="hero-title__emphasis">
+                  {HERO_COPY.lineTwoEmphasis}
+                  <svg
+                    className="hero-underline"
+                    viewBox="0 0 220 22"
+                    preserveAspectRatio="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      ref={underlineRef}
+                      className="hero-underline__path"
+                      d="M4,15 C55,6 135,5 216,13"
+                    />
+                  </svg>
+                </span>
+              </span>
+            </span>
+          </h1>
+
+          <p className="hero-subtitle">{HERO_COPY.subtitle}</p>
+        </div>
+
+        <DoodleAvatar />
+      </section>
+    </main>
+  );
+}

@@ -33,14 +33,34 @@
   }
 }
 
-/* Header — transparent, centered, visually quiet */
+/* Header — transparent, centered, visually quiet, fixed across Home & About */
 .site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
   width: 100%;
   background: transparent;
   padding-block: clamp(1rem, 2.2vw, 1.65rem);
   padding-inline: var(--gutter);
-  position: relative;
-  z-index: 10;
+  z-index: 30;
+  transition: color 220ms ease;
+}
+
+.site-header--dark .site-nav__link {
+  color: var(--about-ink);
+}
+
+.site-header--dark .site-nav__link--pending {
+  color: var(--about-ink-muted);
+}
+
+.site-header--dark .site-nav__link--pending:hover {
+  color: var(--about-ink);
+}
+
+.site-header--dark :focus-visible {
+  outline-color: var(--about-ink);
 }
 
 .site-nav {
@@ -119,7 +139,7 @@
   max-width: var(--container-max);
   margin-inline: auto;
   padding-inline: var(--gutter);
-  padding-block: clamp(0.5rem, 1.5vw, 1.25rem) clamp(2rem, 5vw, 4rem);
+  padding-block: clamp(4.5rem, 8vw, 6rem) clamp(2rem, 5vw, 4rem);
 }
 
 .hero-grid {

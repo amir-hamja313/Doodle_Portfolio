@@ -8,11 +8,11 @@ export function App() {
       <a href="#hero-heading" className="skip-link visually-hidden">
         Skip to content
       </a>
+      <SiteHeader />
       <AboutSection
         heroSlot={
           <div className="hero-portal">
             <div className="hero-portal__content">
-              <SiteHeader />
               <HeroSection />
             </div>
           </div>

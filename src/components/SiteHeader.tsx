@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import type { MouseEvent } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -5,18 +6,39 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 interface NavItem {
   label: string;
   href: string;
-  isCurrent?: boolean;
   pending?: boolean;
 }
 
 const NAV_ITEMS: NavItem[] = [
-  { label: 'Home', href: '#top', isCurrent: true },
+  { label: 'Home', href: '#top' },
   { label: 'About', href: '#about' },
   { label: 'Connect', href: '#pending-connect', pending: true },
   { label: 'Projects', href: '#pending-projects', pending: true },
 ];
 
 export function SiteHeader() {
+  const [inAbout, setInAbout] = useState(false);
+
+  useEffect(() => {
+    const updateActiveSection = () => {
+      const seqTrigger = ScrollTrigger.getById('about-identity-seq');
+      if (seqTrigger) {
+        setInAbout(seqTrigger.progress > 0.28);
+        return;
+      }
+
+      const aboutEl = document.getElementById('about');
+      if (aboutEl) {
+        const rect = aboutEl.getBoundingClientRect();
+        setInAbout(rect.top <= 80);
+      }
+    };
+
+    updateActiveSection();
+    window.addEventListener('scroll', updateActiveSection, { passive: true });
+    return () => window.removeEventListener('scroll', updateActiveSection);
+  }, []);
+
   const handlePendingClick = (event: MouseEvent<HTMLAnchorElement>) => {
     event.preventDefault();
   };
@@ -42,33 +64,39 @@ export function SiteHeader() {
   };
 
   return (
-    <header className="site-header">
+    <header className={`site-header${inAbout ? ' site-header--dark' : ''}`}>
       <nav className="site-nav" aria-label="Primary">
         <ul className="site-nav__list">
-          {NAV_ITEMS.map((item) => (
-            <li key={item.label}>
-              {item.pending ? (
-                <a
-                  href={item.href}
-                  className="site-nav__link site-nav__link--pending"
-                  aria-disabled="true"
-                  aria-description="Section pending in a later phase"
-                  onClick={handlePendingClick}
-                >
-                  {item.label}
-                </a>
-              ) : (
-                <a
-                  href={item.href}
-                  className="site-nav__link"
-                  aria-current={item.isCurrent ? 'page' : undefined}
-                  onClick={(event) => handleNavClick(event, item.href)}
-                >
-                  {item.label}
-                </a>
-              )}
-            </li>
-          ))}
+          {NAV_ITEMS.map((item) => {
+            const isCurrent =
+              (item.href === '#top' && !inAbout) ||
+              (item.href === '#about' && inAbout);
+
+            return (
+              <li key={item.label}>
+                {item.pending ? (
+                  <a
+                    href={item.href}
+                    className="site-nav__link site-nav__link--pending"
+                    aria-disabled="true"
+                    aria-description="Section pending in a later phase"
+                    onClick={handlePendingClick}
+                  >
+                    {item.label}
+                  </a>
+                ) : (
+                  <a
+                    href={item.href}
+                    className="site-nav__link"
+                    aria-current={isCurrent ? 'page' : undefined}
+                    onClick={(event) => handleNavClick(event, item.href)}
+                  >
+                    {item.label}
+                  </a>
+                )}
+              </li>
+            );
+          })}
         </ul>
       </nav>
     </header>

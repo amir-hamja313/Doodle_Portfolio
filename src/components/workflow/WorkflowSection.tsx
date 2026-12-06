@@ -42,8 +42,9 @@ export function WorkflowSection() {
 
         gsap.set('.workflow-explore-wrap', {
           opacity: 0,
-          scale: 0.9,
-          clipPath: 'inset(18% 16% 18% 16% round 16px)',
+          scaleX: 0.82,
+          scaleY: 0.72,
+          clipPath: 'inset(18% 16% 18% 16% round 120px / 90px)',
         });
 
         const tl = gsap.timeline({
@@ -67,12 +68,20 @@ export function WorkflowSection() {
         })
           // Brief pause once heading is settled before Phase 2 starts
           .to({}, { duration: 0.12 })
-          // Phase 2: Explore expands sequentially into the full viewport space
+          // Phase 2: Barrel-distorted CRT bulge expands sequentially into full viewport
           .to('.workflow-explore-wrap', {
             opacity: 1,
-            scale: 1,
+            scaleX: 1.03,
+            scaleY: 1.015,
+            clipPath: 'inset(2.5% 2% 2.5% 2% round 54px / 42px)',
+            duration: 0.65,
+            ease: 'power2.out',
+          })
+          .to('.workflow-explore-wrap', {
+            scaleX: 1,
+            scaleY: 1,
             clipPath: 'inset(0% 0% 0% 0% round 0px)',
-            duration: 1.05,
+            duration: 0.45,
             ease: 'power3.out',
           })
           .to(
@@ -82,7 +91,7 @@ export function WorkflowSection() {
               duration: 0.45,
               ease: 'none',
             },
-            '<+0.15',
+            '<-0.35',
           );
       });
 

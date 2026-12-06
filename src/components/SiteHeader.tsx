@@ -21,6 +21,15 @@ export function SiteHeader() {
 
   useEffect(() => {
     const updateActiveSection = () => {
+      const workflowEl = document.getElementById('workflow');
+      if (workflowEl) {
+        const workflowRect = workflowEl.getBoundingClientRect();
+        if (workflowRect.top <= 80) {
+          setInAbout(false);
+          return;
+        }
+      }
+
       const seqTrigger = ScrollTrigger.getById('about-identity-seq');
       if (seqTrigger) {
         setInAbout(seqTrigger.progress > 0.28);

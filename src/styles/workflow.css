@@ -35,7 +35,7 @@
 
 .workflow-design-wrap,
 .workflow-build-wrap,
-.workflow-refine-wrap {
+.workflow-launch-wrap {
   position: relative;
   z-index: 3;
   width: 100%;
@@ -551,7 +551,7 @@
   .workflow-stage--explore { z-index: 1; }
   .workflow-stage--design { z-index: 2; }
   .workflow-stage--build { z-index: 3; }
-  .workflow-stage--refine { z-index: 4; }
+  .workflow-stage--launch { z-index: 4; }
 }
 
 @media (max-width: 820px) and (max-height: 680px) {
@@ -1246,17 +1246,20 @@
 /* =========================================================
    Stage 03: Build — Full-Screen VS Code-Inspired Editor
    ========================================================= */
-.workflow-stage--build .crt-screen {
+.workflow-stage--build .crt-screen,
+.workflow-stage--launch .crt-screen {
   height: 100dvh;
   min-height: 100dvh;
 }
 
-.workflow-stage--build .crt-content {
+.workflow-stage--build .crt-content,
+.workflow-stage--launch .crt-content {
   flex: 1;
   min-height: 0;
 }
 
-.workflow-stage--build .crt-stage-note {
+.workflow-stage--build .crt-stage-note,
+.workflow-stage--launch .crt-stage-note {
   position: static;
   flex-shrink: 0;
   max-width: 100%;
@@ -1849,412 +1852,43 @@
 }
 
 /* =========================================================
-   Stage 04: Refine — Full-Screen VS Code Debugging Workspace
+   Stage 04: Launch — Production Release & Verification
    ========================================================= */
-.refine-editor {
-  position: relative;
-  flex: 1;
-  width: 100%;
-  height: 100dvh;
-  min-height: 100dvh;
-  padding-top: var(--workflow-content-top);
-  display: flex;
-  flex-direction: column;
-  background-color: #181818;
-  color: #cccccc;
-  font-family: var(--font-sans);
-  overflow: hidden;
-  user-select: none;
+.launch-tree-file {
+  padding-left: 1rem;
 }
 
-.refine-titlebar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0.45rem var(--gutter);
-  background-color: #181818;
-  border-top: 1px solid #2b2b2b;
-  border-bottom: 1px solid #2b2b2b;
-  font-size: 0.72rem;
-  color: #8b949e;
-  flex-shrink: 0;
-}
-
-.refine-titlebar__workspace {
-  font-weight: 500;
-  color: #a1a1aa;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.refine-titlebar__phase {
-  padding: 0.14rem 0.55rem;
-  border-radius: 4px;
-  background-color: rgba(245, 158, 11, 0.14);
+.launch-badge--env {
   color: #fbbf24;
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.03em;
-  white-space: nowrap;
 }
 
-.refine-editor.is-complete .refine-titlebar__phase {
-  background-color: rgba(74, 222, 128, 0.14);
+.launch-badge--ts {
+  color: #38bdf8;
+}
+
+.launch-badge--json {
+  color: #cbcb41;
+}
+
+.launch-badge--yml {
+  color: #f472b6;
+}
+
+.launch-badge--mjs {
   color: #4ade80;
 }
 
-.refine-debug-toolbar {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.35rem;
-  padding: 0.32rem 0.75rem;
-  background-color: #252526;
-  border-bottom: 1px solid #2b2b2b;
-  flex-shrink: 0;
-}
-
-.refine-dbg-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.25rem 0.58rem;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 4px;
-  background-color: #2d2d30;
-  color: #e4e4e7;
-  font-family: inherit;
-  font-size: 0.71rem;
-  font-weight: 500;
-  cursor: default;
-  transition: background-color 0.14s ease, transform 0.12s ease;
-}
-
-.refine-dbg-btn:disabled {
-  opacity: 0.38;
-}
-
-.refine-dbg-btn--stop {
-  color: #fca5a5;
-}
-
-.refine-dbg-btn.is-pressed {
-  background-color: #6d4aff;
-  border-color: #8b5cf6;
-  color: #ffffff;
-  transform: scale(0.96);
-}
-
-.refine-workbench {
-  flex: 1;
-  min-height: 0;
-  display: grid;
-  grid-template-columns: 3rem 16.5rem minmax(0, 1fr);
-}
-
-.refine-sidebar {
-  display: flex;
-  flex-direction: column;
-  min-height: 0;
-  background-color: #181818;
-  border-right: 1px solid #2b2b2b;
-  overflow-y: auto;
-}
-
-.refine-sidebar__section {
-  border-bottom: 1px solid #252526;
-  padding-bottom: 0.55rem;
-}
-
-.refine-sidebar__section--vars {
-  flex: 1;
-}
-
-.refine-sidebar__header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0.55rem 0.85rem 0.35rem;
-  font-size: 0.67rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  color: #8b949e;
-}
-
-.refine-scope-tag {
-  font-size: 0.63rem;
-  font-weight: 500;
-  letter-spacing: 0;
-  color: #71717a;
-}
-
-.refine-file-list {
-  display: flex;
-  flex-direction: column;
-}
-
-.refine-file-item {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.26rem 0.85rem;
-  font-size: 0.74rem;
-  color: #9da5b4;
-}
-
-.refine-file-item.is-active {
-  background-color: #2a2d2e;
-  color: #ffffff;
-}
-
-.refine-empty-vars {
-  padding: 0.35rem 0.85rem;
-  font-size: 0.72rem;
-  line-height: 1.4;
-  color: #6e7681;
-}
-
-.refine-vars-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  padding: 0.2rem 0.6rem;
-}
-
-.refine-var-row {
-  display: flex;
-  flex-direction: column;
-  gap: 0.1rem;
-  padding: 0.3rem 0.45rem;
-  border-radius: 4px;
-  background-color: rgba(255, 255, 255, 0.03);
-  border-left: 2px solid transparent;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.71rem;
-}
-
-.refine-var-row--warning {
-  background-color: rgba(239, 68, 68, 0.11);
-  border-left-color: #ef4444;
-}
-
-.refine-var-row--ok {
-  background-color: rgba(74, 222, 128, 0.1);
-  border-left-color: #4ade80;
-}
-
-.refine-var-row__top {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.4rem;
-}
-
-.refine-var-name {
-  color: #9cdcfe;
-}
-
-.refine-var-val {
-  color: #ce9178;
-  font-weight: 600;
-}
-
-.refine-var-row--warning .refine-var-val {
-  color: #fca5a5;
-}
-
-.refine-var-row--ok .refine-var-val {
-  color: #86efac;
-}
-
-.refine-var-type {
-  font-size: 0.64rem;
-  color: #71717a;
-}
-
-.refine-bp-list {
-  padding: 0.2rem 0.85rem;
-}
-
-.refine-bp-item {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  font-size: 0.73rem;
-  color: #e4e4e7;
-}
-
-.refine-bp-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background-color: #ef4444;
-  flex-shrink: 0;
-}
-
-.refine-code-area {
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
-  overflow-x: auto;
-  padding: 0.75rem 0;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
-  font-size: clamp(0.76rem, 0.96vw, 0.86rem);
-  line-height: 1.65;
-  background-color: #1e1e1e;
-}
-
-.refine-code-row {
-  display: flex;
-  align-items: center;
-  padding-inline: 0.4rem 1.25rem;
-}
-
-.refine-code-row.is-exec-line {
-  background-color: rgba(245, 158, 11, 0.16);
-  box-shadow: inset 2px 0 0 #fbbf24;
-}
-
-.refine-gutter-btn {
-  width: 1.35rem;
-  height: 1.35rem;
-  flex-shrink: 0;
-  border: 0;
-  background: transparent;
-  display: grid;
-  place-items: center;
-  position: relative;
-  cursor: default;
-}
-
-.refine-gutter-bp {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background-color: #ef4444;
-  box-shadow: 0 0 6px rgba(239, 68, 68, 0.55);
-}
-
-.refine-gutter-exec {
-  position: absolute;
-  font-size: 0.64rem;
-  color: #fbbf24;
-  line-height: 1;
-}
-
-.refine-console {
-  height: clamp(9.5rem, 26dvh, 13.75rem);
-  display: flex;
-  flex-direction: column;
-  background-color: #181818;
-  border-top: 1px solid #2b2b2b;
-  flex-shrink: 0;
-}
-
-.refine-console__status {
-  font-size: 0.69rem;
-  font-weight: 600;
-  color: #a1a1aa;
-}
-
-.refine-editor.is-complete .refine-console__status {
-  color: #4ade80;
-}
-
-.refine-console-line {
-  white-space: pre-wrap;
-  word-break: break-word;
-}
-
-.refine-console-line--command {
-  color: #f4f4f5;
-}
-
-.refine-console-line--fail {
-  display: inline-block;
-  padding: 0.06rem 0.4rem;
-  margin-block: 0.15rem;
-  border-radius: 3px;
-  background-color: rgba(239, 68, 68, 0.22);
-  color: #fca5a5;
-  font-weight: 700;
-}
-
-.refine-console-line--error {
-  color: #f87171;
-}
-
-.refine-console-line--pass {
-  color: #4ade80;
-}
-
-.refine-console-line--info {
-  color: #93c5fd;
-}
-
-.refine-console-line--complete {
-  display: inline-block;
-  margin-top: 0.35rem;
-  padding: 0.18rem 0.55rem;
-  border-radius: 4px;
+.launch-editor.is-complete .launch-titlebar__phase {
   background-color: rgba(74, 222, 128, 0.16);
-  border: 1px solid rgba(74, 222, 128, 0.35);
   color: #86efac;
-  font-weight: 700;
-  letter-spacing: 0.04em;
 }
 
-.refine-statusbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0.25rem var(--gutter);
-  background-color: #007acc;
-  color: #ffffff;
-  font-size: 0.7rem;
-  font-weight: 500;
-  flex-shrink: 0;
-  transition: background-color 0.25s ease;
-}
-
-.refine-editor.is-debugging .refine-statusbar {
-  background-color: #b45309;
-}
-
-.refine-editor.is-complete .refine-statusbar {
+.launch-editor.is-complete .launch-statusbar {
   background-color: #166534;
 }
 
 @media (max-width: 820px) {
-  .refine-editor {
-    height: 100dvh;
-    min-height: 100dvh;
-  }
-
-  .refine-debug-toolbar {
-    flex-wrap: wrap;
-    justify-content: flex-start;
-  }
-
-  .refine-workbench {
-    grid-template-columns: 1fr;
-    grid-template-rows: auto minmax(11rem, 1fr);
-  }
-
-  .refine-sidebar {
-    max-height: 8.5rem;
-    border-right: 0;
-    border-bottom: 1px solid #2b2b2b;
-  }
-
-  .refine-code-area {
-    font-size: 0.74rem;
-  }
-
-  .refine-console {
-    height: 9rem;
+  .launch-tree-file {
+    padding-left: 0.6rem;
   }
 }

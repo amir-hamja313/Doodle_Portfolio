@@ -27,477 +27,878 @@ interface RawTopic {
   refSnippet: string;
 }
 
+// Curated software-engineering topics. Search-result descriptions are illustrative dataset content.
 const RAW_TOPICS: RawTopic[] = [
   {
-    query: 'how browser rendering pipeline works',
-    suggestions: [
-      'how browser rendering pipeline works',
-      'how browser rendering pipeline handles layout shifts',
-      'how browser compositing layers work',
-      'how browser paints pixels from DOM',
+    "query": "how browser rendering pipeline works",
+    "suggestions": [
+      "how browser rendering pipeline works",
+      "how browser rendering handles layout shifts",
+      "how compositor layers reduce repaint work",
+      "how DOM and CSSOM become pixels"
     ],
-    domain: 'web.dev',
-    breadcrumb: 'web.dev › articles › rendering-pipeline',
-    title: 'Inside the Browser Critical Rendering Path',
-    snippet: 'Browsers parse HTML into a DOM tree, combine CSSOM rules, compute layout geometry, paint layers, and composite tiles on the GPU.',
-    altDomain: 'developer.mozilla.org',
-    altTitle: 'Populating the Page: How Browsers Work — MDN',
-    altSnippet: 'Step-by-step walkthrough from TCP slow start and parsing to style recalculation, reflow, repaint, and frame budgeting.',
-    refDomain: 'chromium.org',
-    refTitle: 'Life of a Pixel — Rendering Architecture Notes',
-    refSnippet: 'Deep dive into Blink layout trees, property trees, display lists, and compositor-thread scrolling.',
+    "domain": "web.dev",
+    "breadcrumb": "web.dev › articles › rendering-performance",
+    "title": "Inside the Browser Rendering Pipeline",
+    "snippet": "The browser parses HTML and CSS, builds the DOM and CSSOM, calculates layout, paints display items, and composites layers into the frame shown on screen.",
+    "altDomain": "developer.mozilla.org",
+    "altTitle": "Critical Rendering Path — MDN Web Docs",
+    "altSnippet": "A practical explanation of style calculation, layout, paint, compositing, and the work required to update a rendered page.",
+    "refDomain": "chromium.org",
+    "refTitle": "Life of a Pixel: Chromium Rendering Architecture",
+    "refSnippet": "Rendering notes covering Blink layout, property trees, display lists, rasterization, and compositor-thread behavior."
   },
   {
-    query: 'how B-trees keep database reads fast',
-    suggestions: [
-      'how B-trees keep database reads fast',
-      'how B+ tree page splits work',
-      'how database indexes store pointers',
-      'how B-trees compare to LSM trees',
+    "query": "how B-trees keep database reads fast",
+    "suggestions": [
+      "how B-trees keep database reads fast",
+      "how B+ tree page splits work",
+      "how database indexes support range scans",
+      "how B-trees compare with LSM trees"
     ],
-    domain: 'use-the-index-luke.com',
-    breadcrumb: 'use-the-index-luke.com › anatomy › b-tree',
-    title: 'Anatomy of a B-Tree Index in Relational Databases',
-    snippet: 'Balanced multi-way search trees minimize disk I/O by packing hundreds of sorted keys per fixed-size page, keeping tree depth near three or four.',
-    altDomain: 'postgrespro.com',
-    altTitle: 'B-Tree Index Internals and Page Layout',
-    altSnippet: 'How leaf pages link doubly for range scans and why write amplification occurs during node splits.',
-    refDomain: 'cs.stanford.edu',
-    refTitle: 'Storage Engines: B-Trees vs. LSM-Trees',
-    refSnippet: 'Comparing read amplification, write throughput, and compaction trade-offs across modern storage engines.',
+    "domain": "use-the-index-luke.com",
+    "breadcrumb": "use-the-index-luke.com › anatomy › b-tree",
+    "title": "Anatomy of a B-Tree Index",
+    "snippet": "Balanced multiway search trees store many sorted keys per page, keeping tree height low and reducing the number of storage reads needed to locate rows.",
+    "altDomain": "postgrespro.com",
+    "altTitle": "B-Tree Index Internals and Page Layout",
+    "altSnippet": "An explanation of index pages, leaf-page links, page splits, and the trade-offs involved in maintaining ordered database indexes.",
+    "refDomain": "cs.stanford.edu",
+    "refTitle": "Database Storage Structures: B-Trees and LSM-Trees",
+    "refSnippet": "Compares read amplification, write throughput, compaction, and storage layout across common database index structures."
   },
   {
-    query: 'why React fiber schedules work in chunks',
-    suggestions: [
-      'why React fiber schedules work in chunks',
-      'why React reconciler uses linked lists',
-      'why concurrent rendering yields to main thread',
-      'why fiber trees use double buffering',
+    "query": "why React fiber schedules work in chunks",
+    "suggestions": [
+      "why React fiber schedules work in chunks",
+      "how React reconciler traverses fiber nodes",
+      "how concurrent rendering yields to user input",
+      "how React separates render and commit phases"
     ],
-    domain: 'react.dev',
-    breadcrumb: 'react.dev › learn › render-and-commit',
-    title: 'Understanding Fiber Architecture and Cooperative Scheduling',
-    snippet: 'By turning recursion into an interruptible linked-list traversal, React can pause low-priority updates so user input stays responsive.',
-    altDomain: 'engineering.fb.com',
-    altTitle: 'Incremental Rendering and Priority Lanes',
-    altSnippet: 'How workInProgress trees swap cleanly at commit phase without exposing half-rendered UI states.',
-    refDomain: 'github.com',
-    refTitle: 'React Fiber Architecture Design Notes',
-    refSnippet: 'Detailed overview of fiber nodes, child/sibling/return pointers, and time-slicing heuristics.',
+    "domain": "react.dev",
+    "breadcrumb": "react.dev › learn › render-and-commit",
+    "title": "Render and Commit: Understanding React Updates",
+    "snippet": "React separates calculating the next UI from applying changes to the DOM, allowing its scheduler to prioritize and coordinate rendering work.",
+    "altDomain": "engineering.fb.com",
+    "altTitle": "Incremental Rendering and Priority Lanes",
+    "altSnippet": "Engineering context on scheduling priorities, interruptible rendering, and committing a completed work-in-progress tree.",
+    "refDomain": "github.com",
+    "refTitle": "React Fiber Architecture Design Notes",
+    "refSnippet": "A code-oriented overview of fiber nodes, child and sibling pointers, return links, and cooperative scheduling."
   },
   {
-    query: 'how TLS 1.3 handshake cuts round trips',
-    suggestions: [
-      'how TLS 1.3 handshake cuts round trips',
-      'how TLS 1.3 key exchange works',
-      'how 0-RTT session resumption works',
-      'how X25519 ephemeral keys protect forward secrecy',
+    "query": "how TLS 1.3 handshake cuts round trips",
+    "suggestions": [
+      "how TLS 1.3 handshake cuts round trips",
+      "how TLS 1.3 ephemeral key exchange works",
+      "how TLS session resumption works",
+      "how forward secrecy protects past sessions"
     ],
-    domain: 'cloudflare.com',
-    breadcrumb: 'cloudflare.com › learning › tls-1-3',
-    title: 'How TLS 1.3 Achieves a 1-RTT Encrypted Handshake',
-    snippet: 'Clients send supported cipher suites and an ephemeral key share in the very first ClientHello, removing an entire network round trip.',
-    altDomain: 'datatracker.ietf.org',
-    altTitle: 'RFC 8446 — The Transport Layer Security (TLS) Protocol 1.3',
-    altSnippet: 'Official specification detailing encrypted handshake extensions, forward secrecy, and removed legacy ciphers.',
-    refDomain: 'hpbn.co',
-    refTitle: 'High Performance Browser Networking: TLS Latency',
-    refSnippet: 'Measuring connection setup overhead across mobile networks and how session tickets reduce tail latency.',
+    "domain": "cloudflare.com",
+    "breadcrumb": "cloudflare.com › learning › ssl › tls-1-3",
+    "title": "How TLS 1.3 Establishes an Encrypted Connection",
+    "snippet": "TLS 1.3 lets a client send key-share material in its initial handshake message, reducing connection setup latency while establishing fresh session keys.",
+    "altDomain": "datatracker.ietf.org",
+    "altTitle": "RFC 8446: The Transport Layer Security Protocol Version 1.3",
+    "altSnippet": "The protocol specification defines the TLS 1.3 handshake, key schedule, authentication messages, and supported cipher suites.",
+    "refDomain": "hpbn.co",
+    "refTitle": "High Performance Browser Networking: TLS Latency",
+    "refSnippet": "Explores the latency cost of secure connection setup and how session resumption affects network performance."
   },
   {
-    query: 'why JavaScript event loop prioritizes microtasks',
-    suggestions: [
-      'why JavaScript event loop prioritizes microtasks',
-      'why Promise callbacks run before setTimeout',
-      'why microtask starvation freezes rendering',
-      'why queueMicrotask runs after stack clears',
+    "query": "why JavaScript event loop prioritizes microtasks",
+    "suggestions": [
+      "why JavaScript event loop prioritizes microtasks",
+      "why Promise callbacks run before timers",
+      "how microtask starvation delays rendering",
+      "when queueMicrotask callbacks execute"
     ],
-    domain: 'javascript.info',
-    breadcrumb: 'javascript.info › event-loop',
-    title: 'Event Loop: Microtasks, Macrotasks, and Render Timing',
-    snippet: 'After every task completes, the engine drains the entire microtask queue—Promises and MutationObservers—before yielding to paint.',
-    altDomain: 'html.spec.whatwg.org',
-    altTitle: 'WHATWG HTML Standard — Event Loops',
-    altSnippet: 'Normative processing model defining task queues, microtask checkpoints, and requestAnimationFrame timing.',
-    refDomain: 'v8.dev',
-    refTitle: 'Fast Async Functions and Microtask Scheduling in V8',
-    refSnippet: 'How V8 optimizes Promise resolution chains to avoid unnecessary microtask queue allocations.',
+    "domain": "javascript.info",
+    "breadcrumb": "javascript.info › event-loop",
+    "title": "Event Loop: Tasks, Microtasks, and Rendering",
+    "snippet": "After a task finishes and the execution stack is clear, the runtime performs a microtask checkpoint before the browser proceeds to the next rendering opportunity.",
+    "altDomain": "html.spec.whatwg.org",
+    "altTitle": "WHATWG HTML Standard: Event Loops",
+    "altSnippet": "The standard defines task queues, microtask checkpoints, rendering opportunities, and event-loop processing requirements.",
+    "refDomain": "v8.dev",
+    "refTitle": "Fast Async Functions and Promise Scheduling in V8",
+    "refSnippet": "V8 engineering notes describe Promise resolution, async function execution, and optimizations in microtask scheduling."
   },
   {
-    query: 'how Raft consensus elects a leader',
-    suggestions: [
-      'how Raft consensus elects a leader',
-      'how Raft handles split brain networks',
-      'how randomized election timeouts prevent ties',
-      'how distributed logs achieve state machine replication',
+    "query": "how Raft consensus elects a leader",
+    "suggestions": [
+      "how Raft consensus elects a leader",
+      "how Raft handles network partitions",
+      "why randomized election timeouts prevent ties",
+      "how replicated logs keep services consistent"
     ],
-    domain: 'raft.github.io',
-    breadcrumb: 'raft.github.io › consensus',
-    title: 'In Search of an Understandable Consensus Algorithm (Raft)',
-    snippet: 'Nodes start as followers and use randomized election timeouts so a single candidate collects a quorum of votes before replicating log entries.',
-    altDomain: 'thesecretlivesofdata.com',
-    altTitle: 'Visualizing Raft Leader Election and Log Replication',
-    altSnippet: 'Interactive walkthrough of terms, heartbeats, majority quorums, and recovery after network partitions.',
-    refDomain: 'mit.edu',
-    refTitle: '6.824 Distributed Systems: Raft Fault Tolerance Notes',
-    refSnippet: 'Lecture notes on linearizable reads, log compaction snapshots, and membership changes.',
+    "domain": "raft.github.io",
+    "breadcrumb": "raft.github.io › consensus",
+    "title": "In Search of an Understandable Consensus Algorithm",
+    "snippet": "Raft coordinates replicated state machines through leader election, replicated logs, and safety rules that allow a cluster to make progress despite failures.",
+    "altDomain": "thesecretlivesofdata.com",
+    "altTitle": "Visualizing Raft Leader Election and Log Replication",
+    "altSnippet": "An interactive explanation of terms, heartbeats, voting, majority quorums, and recovery when nodes become unavailable.",
+    "refDomain": "mit.edu",
+    "refTitle": "Distributed Systems: Raft Fault-Tolerance Notes",
+    "refSnippet": "Lecture material covering consensus safety, log replication, snapshots, membership changes, and fault-tolerant services."
   },
   {
-    query: 'how HTTP/3 solves head of line blocking',
-    suggestions: [
-      'how HTTP/3 solves head of line blocking',
-      'how QUIC multiplexes streams over UDP',
-      'how HTTP/3 migrates connections across WiFi and LTE',
-      'how QPACK compresses headers in QUIC',
+    "query": "how HTTP/3 solves head of line blocking",
+    "suggestions": [
+      "how HTTP/3 solves head of line blocking",
+      "how QUIC multiplexes independent streams",
+      "how HTTP/3 connection migration works",
+      "how QPACK compresses HTTP headers"
     ],
-    domain: 'smashingmagazine.com',
-    breadcrumb: 'smashingmagazine.com › network › http3-quic',
-    title: 'HTTP/3 Explained: Moving Transport from TCP to QUIC',
-    snippet: 'Because TCP treats all bytes as one ordered stream, one lost packet stalls every HTTP/2 stream; QUIC isolates packet loss to individual streams.',
-    altDomain: 'quicwg.org',
-    altTitle: 'QUIC Working Group — Transport Protocol Architecture',
-    altSnippet: 'Integrating TLS encryption directly into UDP transport with independent stream flow control and connection IDs.',
-    refDomain: 'web.dev',
-    refTitle: 'Measuring HTTP/3 Performance on Lossy Networks',
-    refSnippet: 'Field benchmarks comparing first-byte and page-load latency under mobile packet loss.',
+    "domain": "web.dev",
+    "breadcrumb": "web.dev › articles › http3",
+    "title": "HTTP/3 and QUIC: A Modern Transport for the Web",
+    "snippet": "HTTP/3 uses QUIC streams so packet loss affecting one stream does not automatically block delivery on every other stream carried by the connection.",
+    "altDomain": "quicwg.org",
+    "altTitle": "QUIC Transport Protocol Architecture",
+    "altSnippet": "Protocol documentation covering stream multiplexing, flow control, connection IDs, encryption, and connection migration.",
+    "refDomain": "cloudflare.com",
+    "refTitle": "HTTP/3 Explained: QUIC, Streams, and Performance",
+    "refSnippet": "A practical overview of the protocol design choices that affect latency and reliability on changing networks."
   },
   {
-    query: 'how CSS Grid calculates fr tracks',
-    suggestions: [
-      'how CSS Grid calculates fr tracks',
-      'how minmax(0, 1fr) prevents grid blowout',
-      'how intrinsic sizing interacts with fr units',
-      'how CSS subgrid aligns nested rows',
+    "query": "how CSS Grid calculates fr tracks",
+    "suggestions": [
+      "how CSS Grid calculates fr tracks",
+      "how minmax(0, 1fr) prevents grid blowout",
+      "how intrinsic sizing interacts with fr units",
+      "how CSS subgrid aligns nested layouts"
     ],
-    domain: 'css-tricks.com',
-    breadcrumb: 'css-tricks.com › guides › grid-sizing',
-    title: 'Why minmax(0, 1fr) Fixes Unexpected Grid Column Expansion',
-    snippet: 'A bare 1fr track defaults to minmax(auto, 1fr), allowing long unbreakable content to stretch columns beyond equal proportions.',
-    altDomain: 'w3.org',
-    altTitle: 'CSS Grid Layout Module Level 2 — Track Sizing Algorithm',
-    altSnippet: 'Exact specification for resolving flexible lengths, intrinsic minimum contributions, and free space distribution.',
-    refDomain: 'ishadeed.com',
-    refTitle: 'Deep Dive into CSS Grid Intrinsic Sizing',
-    refSnippet: 'Visual examples showing how min-width: 0 and minmax(0, 1fr) behave across responsive layouts.',
+    "domain": "css-tricks.com",
+    "breadcrumb": "css-tricks.com › guides › grid-layout",
+    "title": "Understanding Flexible Tracks in CSS Grid",
+    "snippet": "The Grid track-sizing algorithm distributes available space while accounting for intrinsic minimum sizes, which can make a nominally flexible column wider than expected.",
+    "altDomain": "w3.org",
+    "altTitle": "CSS Grid Layout Module: Track Sizing Algorithm",
+    "altSnippet": "The specification describes resolving intrinsic contributions, flexible lengths, track limits, and the distribution of available grid space.",
+    "refDomain": "ishadeed.com",
+    "refTitle": "A Deep Dive into CSS Grid Intrinsic Sizing",
+    "refSnippet": "Visual examples explain min-width, minmax(), and why long content can force grid tracks beyond their intended size."
   },
   {
-    query: 'how V8 hidden classes speed up objects',
-    suggestions: [
-      'how V8 hidden classes speed up objects',
-      'how inline caching optimizes property lookup',
-      'how monomorphic vs megamorphic call sites affect speed',
-      'how V8 stores fast vs dictionary properties',
+    "query": "how V8 hidden classes speed up objects",
+    "suggestions": [
+      "how V8 hidden classes speed up objects",
+      "how inline caches optimize property access",
+      "how monomorphic call sites affect performance",
+      "how V8 stores fast and dictionary properties"
     ],
-    domain: 'v8.dev',
-    breadcrumb: 'v8.dev › blog › fast-properties',
-    title: 'Fast Properties in V8: Shapes, Hidden Classes, and Inline Caches',
-    snippet: 'Objects initialized with the same property order share a hidden Shape, letting V8 compile property access into a single memory offset lookup.',
-    altDomain: 'mathiasbynens.be',
-    altTitle: 'JavaScript Engine Fundamentals: Shapes and ICs',
-    altSnippet: 'Why consistent constructor shapes and avoiding dynamic property deletion keep hot loops monomorphic.',
-    refDomain: 'chromium.org',
-    refTitle: 'V8 Ignition Bytecode and TurboFan Speculative Optimization',
-    refSnippet: 'How type feedback gathered during interpretation drives optimized machine code generation.',
+    "domain": "v8.dev",
+    "breadcrumb": "v8.dev › blog › fast-properties",
+    "title": "Fast Properties in V8: Shapes and Hidden Classes",
+    "snippet": "Objects with compatible property layouts can share internal shapes, allowing the engine to optimize repeated property access using predictable object layouts.",
+    "altDomain": "mathiasbynens.be",
+    "altTitle": "JavaScript Engine Fundamentals: Shapes and Inline Caches",
+    "altSnippet": "Explains how stable object shapes and inline-cache feedback influence optimization in JavaScript engines.",
+    "refDomain": "chromium.org",
+    "refTitle": "V8 Ignition and TurboFan Optimization Pipeline",
+    "refSnippet": "Technical notes on interpreter feedback, speculative optimization, deoptimization, and generated machine code."
   },
   {
-    query: 'how Docker uses Linux namespaces and cgroups',
-    suggestions: [
-      'how Docker uses Linux namespaces and cgroups',
-      'how container rootless namespaces isolate PIDs',
-      'how overlayfs layers container images',
-      'how cgroups v2 enforce memory limits',
+    "query": "how Docker uses Linux namespaces and cgroups",
+    "suggestions": [
+      "how Docker uses Linux namespaces and cgroups",
+      "how PID namespaces isolate processes",
+      "how OverlayFS layers container images",
+      "how cgroups enforce container resource limits"
     ],
-    domain: 'kernel.org',
-    breadcrumb: 'kernel.org › doc › namespaces-cgroups',
-    title: 'Linux Namespaces and Control Groups Under the Hood',
-    snippet: 'Containers are regular Linux processes isolated by mount, PID, network, and user namespaces, with CPU and RAM capped by cgroups.',
-    altDomain: 'jvns.ca',
-    altTitle: 'Building a Container from Scratch in 100 Lines',
-    altSnippet: 'Using clone(), pivot_root(), and cgroup hierarchies to understand what container runtimes actually do.',
-    refDomain: 'docs.docker.com',
-    refTitle: 'Storage Drivers and Overlay2 Copy-on-Write Layers',
-    refSnippet: 'How read-only image layers stack beneath a single writable container layer without duplicating files.',
+    "domain": "docs.docker.com",
+    "breadcrumb": "docs.docker.com › engine › security",
+    "title": "Linux Kernel Features Behind Containers",
+    "snippet": "Containers use ordinary Linux processes combined with namespaces for isolation and cgroups for controlling resource usage such as CPU and memory.",
+    "altDomain": "kernel.org",
+    "altTitle": "Linux Namespaces and Control Groups Documentation",
+    "altSnippet": "Kernel documentation explains namespace isolation, process visibility, resource controllers, and cgroup behavior.",
+    "refDomain": "jvns.ca",
+    "refTitle": "Building a Container from Linux Primitives",
+    "refSnippet": "A hands-on explanation of process isolation, filesystem roots, namespaces, and resource limits beneath container runtimes."
   },
   {
-    query: 'how GPS satellites calculate your location',
-    suggestions: [
-      'how GPS satellites calculate your location',
-      'how GPS trilateration uses four satellites',
-      'why GPS clocks need general relativity corrections',
-      'how atomic clocks keep nanosecond sync in orbit',
+    "query": "how compilers turn source code into executable programs",
+    "suggestions": [
+      "how compilers turn source code into executable programs",
+      "how lexical analysis creates tokens",
+      "how parsers build abstract syntax trees",
+      "how compiler backends generate machine code"
     ],
-    domain: 'gps.gov',
-    breadcrumb: 'gps.gov › systems › trilateration',
-    title: 'Trilateration and Relativistic Timing in Global Positioning',
-    snippet: 'By measuring signal travel time from at least four satellites, receivers solve for 3D coordinates and clock bias simultaneously.',
-    altDomain: 'physics.aps.org',
-    altTitle: 'Relativity in Everyday Navigation Systems',
-    altSnippet: 'Satellite atomic clocks tick 38 microseconds faster per day due to gravity and velocity—requiring continuous relativistic calibration.',
-    refDomain: 'nasa.gov',
-    refTitle: 'How Satellite Signals Reach Handheld Receivers',
-    refSnippet: 'Spreading codes, atmospheric ionospheric delay compensation, and carrier phase tracking.',
+    "domain": "llvm.org",
+    "breadcrumb": "llvm.org › docs › tutorial",
+    "title": "Compiler Design: From Source Text to Machine Code",
+    "snippet": "A compiler commonly transforms source text through lexical analysis, parsing, semantic analysis, intermediate representation, optimization, and target-code generation.",
+    "altDomain": "craftinginterpreters.com",
+    "altTitle": "Scanning, Parsing, and Interpreting Source Code",
+    "altSnippet": "A practical guide to tokenizers, grammars, syntax trees, interpreters, and the structure of a small language implementation.",
+    "refDomain": "ocw.mit.edu",
+    "refTitle": "Compiler Construction and Program Translation",
+    "refSnippet": "Course material introduces language grammars, parsing strategies, intermediate representations, and compiler correctness."
   },
   {
-    query: 'how Shazam fingerprints audio in seconds',
-    suggestions: [
-      'how Shazam fingerprints audio in seconds',
-      'how spectrogram constellation maps work',
-      'how combinatorial hashing matches noisy songs',
-      'how audio peak pairs stay invariant to background noise',
+    "query": "how Shazam-style audio fingerprinting works",
+    "suggestions": [
+      "how Shazam-style audio fingerprinting works",
+      "how spectrogram peaks become audio hashes",
+      "how noisy recordings match reference tracks",
+      "how time offsets identify a matching recording"
     ],
-    domain: 'ee.columbia.edu',
-    breadcrumb: 'ee.columbia.edu › audio-fingerprinting',
-    title: 'An Industrial-Strength Audio Search Algorithm',
-    snippet: 'Rather than matching raw waveforms, the algorithm extracts time-frequency spectrogram peaks and hashes anchor-target pairs into a lookup table.',
-    altDomain: 'cameronmacleod.com',
-    altTitle: 'How Audio Fingerprinting Works Visually',
-    altSnippet: 'Step-by-step FFT windowing, peak finding, hash generation, and time-offset histogram matching.',
-    refDomain: 'dspguide.com',
-    refTitle: 'Spectrogram Analysis and Short-Time Fourier Transforms',
-    refSnippet: 'Why localized spectral energy peaks survive microphone distortion and room echo.',
+    "domain": "ee.columbia.edu",
+    "breadcrumb": "ee.columbia.edu › research › audio-fingerprinting",
+    "title": "An Industrial-Strength Audio Search Algorithm",
+    "snippet": "Audio search systems can identify recordings by extracting stable time-frequency peaks and hashing relationships between peaks instead of comparing entire waveforms.",
+    "altDomain": "dsp.stackexchange.com",
+    "altTitle": "Audio Fingerprinting: Spectrograms, Peaks, and Hashes",
+    "altSnippet": "A technical discussion of signal windows, peak selection, hash construction, and matching recordings with background noise.",
+    "refDomain": "dspguide.com",
+    "refTitle": "Spectrogram Analysis and Short-Time Fourier Transforms",
+    "refSnippet": "Background on time-frequency analysis and the signal-processing concepts used in audio search software."
   },
   {
-    query: 'why TCP uses slow start congestion control',
-    suggestions: [
-      'why TCP uses slow start congestion control',
-      'how AIMD keeps internet links fair',
-      'how BBR measures bottleneck bandwidth instead of loss',
-      'what congestion window cwnd actually limits',
+    "query": "why TCP uses slow start congestion control",
+    "suggestions": [
+      "why TCP uses slow start congestion control",
+      "how additive increase multiplicative decrease works",
+      "how BBR estimates bottleneck bandwidth",
+      "what the TCP congestion window limits"
     ],
-    domain: 'hpbn.co',
-    breadcrumb: 'hpbn.co › building-blocks-of-tcp',
-    title: 'TCP Slow Start, Congestion Windows, and BBR',
-    snippet: 'New TCP connections probe available network capacity exponentially at first so routers do not overflow queues before bandwidth is known.',
-    altDomain: 'datatracker.ietf.org',
-    altTitle: 'RFC 5681 — TCP Congestion Control',
-    altSnippet: 'Defining slow start, congestion avoidance, fast retransmit, and fast recovery algorithms.',
-    refDomain: 'queue.acm.org',
-    refTitle: 'BBR: Congestion-Based Congestion Control',
-    refSnippet: 'Estimating bottleneck bandwidth and round-trip propagation time instead of treating packet loss as congestion.',
+    "domain": "hpbn.co",
+    "breadcrumb": "hpbn.co › building-blocks-of-tcp",
+    "title": "TCP Slow Start, Congestion Windows, and Recovery",
+    "snippet": "TCP probes available network capacity with a congestion window and adjusts its sending rate in response to acknowledgments and congestion signals.",
+    "altDomain": "datatracker.ietf.org",
+    "altTitle": "RFC 5681: TCP Congestion Control",
+    "altSnippet": "The standards document describes slow start, congestion avoidance, fast retransmit, and fast recovery behavior.",
+    "refDomain": "queue.acm.org",
+    "refTitle": "Model-Based Congestion Control with BBR",
+    "refSnippet": "Explains an approach that estimates bottleneck bandwidth and round-trip propagation time rather than relying only on packet loss."
   },
   {
-    query: 'how WebAssembly achieves near native speed',
-    suggestions: [
-      'how WebAssembly achieves near native speed',
-      'how Wasm linear memory works safely',
-      'how WebAssembly compiles to machine code',
-      'how Wasm components communicate with JavaScript',
+    "query": "how WebAssembly achieves near-native execution speed",
+    "suggestions": [
+      "how WebAssembly achieves near-native execution speed",
+      "how WebAssembly linear memory works",
+      "how browsers validate Wasm modules",
+      "how WebAssembly modules communicate with JavaScript"
     ],
-    domain: 'webassembly.org',
-    breadcrumb: 'webassembly.org › docs › semantics',
-    title: 'WebAssembly Stack Machine and Ahead-of-Time Decoding',
-    snippet: 'A compact binary instruction format with explicit static types lets browsers validate and compile modules in a single streaming pass.',
-    altDomain: 'hacks.mozilla.org',
-    altTitle: 'WebAssembly Linear Memory and Sandboxing Model',
-    altSnippet: 'Bounds-checked contiguous byte arrays isolate Wasm memory while allowing fast zero-copy typed array views.',
-    refDomain: 'v8.dev',
-    refTitle: 'Liftoff and TurboFan: Compiling Wasm in Two Tiers',
-    refSnippet: 'Balancing instant baseline startup with aggressive register allocation for compute loops.',
+    "domain": "webassembly.org",
+    "breadcrumb": "webassembly.org › docs › semantics",
+    "title": "WebAssembly: A Portable Compilation Target",
+    "snippet": "WebAssembly uses a compact, typed instruction format that can be validated and compiled efficiently, while executing inside a sandboxed runtime environment.",
+    "altDomain": "hacks.mozilla.org",
+    "altTitle": "WebAssembly Linear Memory and Sandboxing",
+    "altSnippet": "Explains the module memory model, bounds checks, JavaScript integration, and the security boundaries of WebAssembly.",
+    "refDomain": "v8.dev",
+    "refTitle": "Liftoff and TurboFan: Tiered WebAssembly Compilation",
+    "refSnippet": "Describes baseline compilation for startup speed and optimizing compilation for frequently executed code."
   },
   {
-    query: 'how consistent hashing balances distributed caches',
-    suggestions: [
-      'how consistent hashing balances distributed caches',
-      'how virtual nodes prevent hot shards',
-      'how hash rings handle server restarts',
-      'how consistent hashing compares to modulo sharding',
+    "query": "how consistent hashing balances distributed caches",
+    "suggestions": [
+      "how consistent hashing balances distributed caches",
+      "how virtual nodes reduce uneven key distribution",
+      "how hash rings handle server membership changes",
+      "how consistent hashing compares with modulo sharding"
     ],
-    domain: 'akamai.com',
-    breadcrumb: 'akamai.com › research › consistent-hashing',
-    title: 'Consistent Hashing and Virtual Nodes in Distributed Systems',
-    snippet: 'Mapping both keys and nodes onto a circular ring ensures adding or removing one cache server only remaps O(K/N) keys.',
-    altDomain: 'highscalability.com',
-    altTitle: 'Why Modulo Hashing Fails When Cluster Size Changes',
-    altSnippet: 'Preventing cascading cache stampedes across Redis and CDN edge clusters.',
-    refDomain: 'arxiv.org',
-    refTitle: 'Consistent Hashing with Bounded Loads',
-    refSnippet: 'Adding capacity caps on hash ring buckets to eliminate uneven tail skew.',
+    "domain": "akamai.com",
+    "breadcrumb": "akamai.com › research › consistent-hashing",
+    "title": "Consistent Hashing and Virtual Nodes",
+    "snippet": "Consistent hashing maps nodes and keys into a shared hash space so membership changes typically remap only a portion of the stored keys.",
+    "altDomain": "highscalability.com",
+    "altTitle": "Why Modulo Hashing Becomes Expensive During Scaling",
+    "altSnippet": "Explores cache remapping, virtual nodes, hot partitions, and the operational impact of changing a cluster's node count.",
+    "refDomain": "arxiv.org",
+    "refTitle": "Consistent Hashing with Bounded Loads",
+    "refSnippet": "Research on limiting bucket overload to reduce skew while preserving the useful properties of consistent hashing."
   },
   {
-    query: 'how garbage collectors avoid pausing the app',
-    suggestions: [
-      'how garbage collectors avoid pausing the app',
-      'how tri-color mark and sweep works',
-      'how generational hypothesis optimizes short lived objects',
-      'how ZGC uses colored pointers for sub-millisecond pauses',
+    "query": "how garbage collectors avoid long application pauses",
+    "suggestions": [
+      "how garbage collectors avoid long application pauses",
+      "how tri-color mark and sweep works",
+      "how generational collection uses object lifetimes",
+      "how concurrent garbage collection coordinates threads"
     ],
-    domain: 'v8.dev',
-    breadcrumb: 'v8.dev › blog › trash-talk',
-    title: 'Orinoco: Concurrent and Incremental Garbage Collection',
-    snippet: 'Most objects die young, so collectors isolate a tiny nursery generation while marking older heaps concurrently across background threads.',
-    altDomain: 'openjdk.org',
-    altTitle: 'Concurrent Compaction with Read Barriers',
-    altSnippet: 'How modern runtimes relocate live objects while application threads keep running smoothly.',
-    refDomain: 'memorymanagement.org',
-    refTitle: 'Tri-Color Marking and Write Barrier Invariants',
-    refSnippet: 'Explaining white, gray, and black object sets so concurrent mutators never hide reachable references.',
+    "domain": "v8.dev",
+    "breadcrumb": "v8.dev › blog › trash-talk",
+    "title": "Concurrent and Incremental Garbage Collection",
+    "snippet": "Modern garbage collectors divide work into smaller or concurrent phases to reduce the time application threads must pause while memory is reclaimed.",
+    "altDomain": "openjdk.org",
+    "altTitle": "Garbage Collection Algorithms and Concurrent Compaction",
+    "altSnippet": "Technical material on marking, relocation, read barriers, and coordinating collectors with application threads.",
+    "refDomain": "memorymanagement.org",
+    "refTitle": "Tri-Color Marking and Write-Barrier Invariants",
+    "refSnippet": "Explains the white, gray, and black object sets used to reason about reachability during concurrent tracing."
   },
   {
-    query: 'how TypeScript structural typing works',
-    suggestions: [
-      'how TypeScript structural typing works',
-      'how discriminated unions narrow safely',
-      'how TypeScript type inference computes return types',
-      'how structural vs nominal typing differ',
+    "query": "how TypeScript structural typing works",
+    "suggestions": [
+      "how TypeScript structural typing works",
+      "how discriminated unions narrow safely",
+      "how TypeScript infers function return types",
+      "how structural and nominal typing differ"
     ],
-    domain: 'typescriptlang.org',
-    breadcrumb: 'typescriptlang.org › docs › handbook › type-compatibility',
-    title: 'Structural Type Systems and Soundness Trade-offs',
-    snippet: 'Compatibility in TypeScript depends on the shape of properties and methods rather than explicit class declaration names.',
-    altDomain: 'totaltypescript.com',
-    altTitle: 'Mastering Discriminated Unions and Exhaustiveness Checks',
-    altSnippet: 'Using never guards and literal tag fields to catch unhandled states at compile time.',
-    refDomain: 'effectivetypescript.com',
-    refTitle: 'Think of Types as Sets of Values',
-    refSnippet: 'Mental model for unions, intersections, keyof, and conditional distributive types.',
+    "domain": "typescriptlang.org",
+    "breadcrumb": "typescriptlang.org › docs › handbook › type-compatibility",
+    "title": "Type Compatibility and Structural Typing",
+    "snippet": "TypeScript usually checks whether values have compatible members rather than requiring their types to come from the same named declaration.",
+    "altDomain": "totaltypescript.com",
+    "altTitle": "Discriminated Unions and Exhaustive Type Checks",
+    "altSnippet": "Practical patterns for narrowing union types with literal discriminants and detecting unhandled cases with never.",
+    "refDomain": "effectivetypescript.com",
+    "refTitle": "Think of Types as Sets of Values",
+    "refSnippet": "A mental model for unions, intersections, keyof, conditional types, and the behavior of TypeScript's type system."
   },
   {
-    query: 'how JWT signatures verify stateless auth',
-    suggestions: [
-      'how JWT signatures verify stateless auth',
-      'why JWT payloads are encoded not encrypted',
-      'how RS256 asymmetric keys verify tokens across services',
-      'how short lived access tokens pair with refresh rotation',
+    "query": "how JWT signatures verify stateless authentication",
+    "suggestions": [
+      "how JWT signatures verify stateless authentication",
+      "why JWT payloads are encoded rather than encrypted",
+      "how asymmetric JWT signing works across services",
+      "how refresh-token rotation limits token theft"
     ],
-    domain: 'jwt.io',
-    breadcrumb: 'jwt.io › introduction',
-    title: 'JSON Web Tokens: Structure, Signing, and Security Pitfalls',
-    snippet: 'A JWT binds header and payload claims with an HMAC or asymmetric signature—readable by anyone, verifiable only against the secret or public key.',
-    altDomain: 'cheatsheetseries.owasp.org',
-    altTitle: 'OWASP JSON Web Token Cheat Sheet',
-    altSnippet: 'Preventing algorithm confusion, storing refresh tokens in HttpOnly cookies, and handling revocation.',
-    refDomain: 'auth0.com',
-    refTitle: 'Stateless Access Tokens vs. Stateful Sessions',
-    refSnippet: 'Comparing latency, revocation guarantees, and horizontal scaling in API gateways.',
+    "domain": "jwt.io",
+    "breadcrumb": "jwt.io › introduction",
+    "title": "JSON Web Tokens: Structure, Signing, and Security",
+    "snippet": "A JWT carries encoded claims and a cryptographic signature that lets a recipient verify integrity and issuer authenticity; the payload is not automatically encrypted.",
+    "altDomain": "cheatsheetseries.owasp.org",
+    "altTitle": "OWASP JSON Web Token Cheat Sheet",
+    "altSnippet": "Security guidance covering algorithm selection, token validation, storage, revocation, and refresh-token handling.",
+    "refDomain": "auth0.com",
+    "refTitle": "Stateless Access Tokens and Stateful Sessions",
+    "refSnippet": "Compares token-based authentication with server-side sessions, including scaling and revocation trade-offs."
   },
   {
-    query: 'how MongoDB WiredTiger stores documents',
-    suggestions: [
-      'how MongoDB WiredTiger stores documents',
-      'how BSON binary encoding compares to JSON',
-      'how WiredTiger write-ahead log ensures durability',
-      'how compound indexes obey the ESR rule',
+    "query": "how MongoDB WiredTiger stores documents",
+    "suggestions": [
+      "how MongoDB WiredTiger stores documents",
+      "how BSON differs from JSON encoding",
+      "how write-ahead logging supports durability",
+      "how compound indexes follow the ESR guideline"
     ],
-    domain: 'mongodb.com',
-    breadcrumb: 'mongodb.com › docs › core › wiredtiger',
-    title: 'WiredTiger Storage Engine: Snapshots, Checkpoints, and Compression',
-    snippet: 'WiredTiger uses hazard pointers, in-memory B-tree pages, and a write-ahead journal to provide document-level concurrency without global locks.',
-    altDomain: 'bsonspec.org',
-    altTitle: 'BSON Specification — Binary JSON Types and Lengths',
-    altSnippet: 'Prefixing field lengths allows storage engines to skip irrelevant fields during query scans.',
-    refDomain: 'mongodb.com',
-    refTitle: 'Indexing Performance: Equality, Sort, Range (ESR)',
-    refSnippet: 'Ordering compound index keys to avoid expensive in-memory blocking sorts.',
+    "domain": "mongodb.com",
+    "breadcrumb": "mongodb.com › docs › core › wiredtiger",
+    "title": "WiredTiger Storage Engine: Journaling and Checkpoints",
+    "snippet": "WiredTiger combines memory-resident structures, disk pages, journaling, and checkpoints to support durable writes and concurrent database operations.",
+    "altDomain": "bsonspec.org",
+    "altTitle": "BSON Specification: Binary JSON Data Types",
+    "altSnippet": "The BSON specification defines a binary representation with typed values and length information for documents.",
+    "refDomain": "mongodb.com",
+    "refTitle": "Compound Indexes and Equality-Sort-Range Ordering",
+    "refSnippet": "Documentation on designing compound indexes so equality predicates, sort keys, and range conditions work efficiently."
   },
   {
-    query: 'how OLED displays achieve true black',
-    suggestions: [
-      'how OLED displays achieve true black',
-      'how OLED differs from mini-LED local dimming',
-      'why organic pixels emit light without a backlight',
-      'how subpixel layouts improve text sharpness',
+    "query": "how Kubernetes schedules workloads onto nodes",
+    "suggestions": [
+      "how Kubernetes schedules workloads onto nodes",
+      "how pod resource requests affect scheduling",
+      "how taints and tolerations control placement",
+      "how Kubernetes handles unschedulable pods"
     ],
-    domain: 'displayninja.com',
-    breadcrumb: 'displayninja.com › technology › oled-explained',
-    title: 'Self-Emissive Pixels: How OLED Controls Contrast Per Pixel',
-    snippet: 'Each organic subpixel generates its own light when current flows, meaning black pixels turn completely off for infinite contrast.',
-    altDomain: 'blurbusters.com',
-    altTitle: 'Instantaneous Pixel Response Times on OLED Panels',
-    altSnippet: 'Why sub-millisecond transitions eliminate liquid-crystal ghosting in fast motion.',
-    refDomain: 'ieee.org',
-    refTitle: 'Electroluminescence in Tandem OLED Architectures',
-    refSnippet: 'Stacking emitting layers to increase peak brightness and reduce organic material aging.',
-  },
+    "domain": "kubernetes.io",
+    "breadcrumb": "kubernetes.io › docs › concepts › scheduling",
+    "title": "Kubernetes Scheduler: Assigning Pods to Nodes",
+    "snippet": "The scheduler filters nodes that cannot satisfy a pod's constraints, scores the remaining candidates, and selects a node for binding.",
+    "altDomain": "kubernetes.io",
+    "altTitle": "Scheduling, Preemption, and Eviction",
+    "altSnippet": "The documentation describes resource requests, scheduling constraints, priorities, preemption, and reasons a pod may remain pending.",
+    "refDomain": "github.com",
+    "refTitle": "Kubernetes Scheduler Source and Design Notes",
+    "refSnippet": "Implementation references for scheduling cycles, framework plugins, filtering, scoring, and node selection."
+  }
 ];
 
 const EXTRA_QUERY_SEEDS: Array<[string, string, string, string]> = [
-  ['how Git stores commits as content addressable objects', 'git-scm.com', 'Git Internals: Blobs, Trees, and SHA Hashes', 'Every file version and directory tree is hashed and compressed inside .git/objects, turning branches into lightweight 41-byte pointer files.'],
-  ['why CPU branch prediction misses hurt performance', 'easyperf.net', 'Branch Prediction and Speculative Execution Pipelines', 'Modern CPUs guess upcoming if-statement outcomes 15+ pipeline stages ahead; unpredictable data forces a costly pipeline flush.'],
-  ['how CPU L1 L2 L3 cache locality speeds up arrays', 'algorithmica.org', 'Spatial Locality and Cache Line Prefetching', 'Contiguous arrays fit cleanly in 64-byte cache lines, making sequential iteration orders of magnitude faster than pointer-chasing linked lists.'],
-  ['how CSS container queries adapt components', 'developer.mozilla.org', 'CSS Container Queries: Sizing Relative to Parents', 'Components query their nearest containment ancestor instead of the viewport, enabling truly portable responsive layouts.'],
-  ['how CSS view transitions morph DOM states', 'developer.chrome.com', 'Smooth Transitions with the View Transition API', 'The browser captures old and new visual snapshots and animates pseudo-elements natively on the compositor without manual cloning.'],
-  ['how DNS anycast routes to nearest edge server', 'cloudflare.com', 'Anycast Routing and Global Edge DNS Resolution', 'Multiple geographically distributed servers announce the same IP prefix via BGP so routers naturally pick the topologically closest node.'],
-  ['how CDN edge caching reduces origin load', 'fastly.com', 'Cache-Control, Stale-While-Revalidate, and Edge Shields', 'Serving cached responses from nearby PoPs while revalidating stale assets asynchronously keeps tail latency low.'],
-  ['how Node.js libuv handles non blocking IO', 'nodejs.org', 'The Node.js Event Loop, Timers, and libuv Thread Pool', 'OS kernel async interfaces like epoll and kqueue handle network sockets while a small thread pool manages blocking filesystem calls.'],
-  ['how Express middleware chain flows', 'expressjs.com', 'Writing and Ordering Express Middleware Pipelines', 'Sequential request handlers inspect, transform, or short-circuit req/res objects before passing control via next().'],
-  ['how REST idempotency keys prevent double charges', 'stripe.com', 'Designing Robust APIs with Idempotency Keys', 'Storing a client-generated request key alongside the response lets servers safely replay network retries without duplicate side effects.'],
-  ['how rate limiting token bucket algorithm works', 'redis.io', 'Distributed Rate Limiting with Token Buckets', 'Tokens refill at a steady rate up to a burst cap, allowing smooth short spikes while strictly bounding sustained throughput.'],
-  ['how WebSockets upgrade an HTTP connection', 'developer.mozilla.org', 'Writing WebSocket Servers: The 101 Switching Protocols Handshake', 'A standard HTTP/1.1 Upgrade request transitions the underlying TCP socket into a full-duplex binary and text frame channel.'],
-  ['how Server Sent Events compare to WebSockets', 'web.dev', 'Streaming Live Updates with Server-Sent Events (SSE)', 'Built on plain HTTP streams with automatic reconnection, SSE excels for unidirectional server-to-client feeds like AI streaming.'],
-  ['how CORS preflight OPTIONS requests protect origins', 'developer.mozilla.org', 'Cross-Origin Resource Sharing (CORS) Explained', 'Browsers send a preflight check before non-simple cross-origin writes so servers explicitly declare permitted origins and headers.'],
-  ['how Content Security Policy stops XSS injection', 'owasp.org', 'Strict CSP with Nonces and Hashes', 'Restricting script execution to cryptographically random per-request nonces neutralizes injected inline scripts.'],
-  ['how SameSite cookies block CSRF attacks', 'web.dev', 'SameSite Cookie Recipes for Session Security', 'Marking session cookies Lax or Strict prevents third-party sites from silently attaching credentials to forged state-changing requests.'],
-  ['how bcrypt and Argon2 resist GPU cracking', 'cheatsheetseries.owasp.org', 'Password Storage Cheat Sheet: Argon2id vs bcrypt', 'Memory-hard key derivation functions force attackers to allocate large RAM blocks per guess, neutralizing parallel GPU rigs.'],
-  ['how AES-GCM provides authenticated encryption', 'nvlpubs.nist.gov', 'Galois/Counter Mode: Confidentiality and Integrity Combined', 'Combining counter-mode stream encryption with GMAC authentication tags ensures tampered ciphertext is rejected before decryption.'],
-  ['how public key cryptography enables digital signatures', 'cryptobook.nakov.com', 'Ed25519 and RSA Signatures Explained', 'Signing a message hash with a private key lets anyone verify both sender authenticity and payload integrity using the public key.'],
-  ['how Unicode UTF-8 encodes every language efficiently', 'utf8everywhere.org', 'Variable-Length Encoding and ASCII Compatibility', 'UTF-8 uses 1 byte for ASCII and 2–4 bytes for global scripts while remaining self-synchronizing and free of byte-order ambiguity.'],
-  ['why floating point 0.1 plus 0.2 surprises devs', '0.30000000000000004.com', 'IEEE 754 Binary Floating-Point Precision', 'Decimal fractions like 1/10 repeat infinitely in base-2 binary, causing tiny rounding artifacts unless integer cents or decimals are used.'],
-  ['how Bloom filters test membership in O(1) space', 'llimxiao.github.io', 'Probabilistic Data Structures: Bloom Filters', 'A compact bit array and k hash functions guarantee zero false negatives while bounding false positives cleanly.'],
-  ['how skip lists balance search without rotations', 'epaperpress.com', 'Skip Lists: Probabilistic Alternatives to Balanced Trees', 'Randomized forward express lanes give O(log n) search and insertion complexity with simpler lock-free concurrency than red-black trees.'],
-  ['how tries power fast prefix autocomplete', 'cp-algorithms.com', 'Trie Data Structures and Radix Compression', 'Sharing common string prefixes along tree edges answers autocomplete queries in time proportional only to prefix length.'],
-  ['how Dijkstra algorithm finds shortest weighted paths', 'redblobgames.com', 'Introduction to A* and Dijkstra Pathfinding', 'Using a min-priority queue to greedily expand the lowest-cost frontier node guarantees optimal paths on non-negative graphs.'],
-  ['how topological sort resolves build dependencies', 'khanacademy.org', 'Kahn Algorithm for Directed Acyclic Graphs', 'Repeatedly emitting zero-in-degree nodes produces a valid execution order for package managers and task schedulers.'],
-  ['how dynamic programming avoids exponential work', 'mitpress.mit.edu', 'Overlapping Subproblems and Memoization', 'Caching intermediate subproblem solutions trades modest memory for massive asymptotic speedups from O(2^n) down to O(n^2).'],
-  ['how parser combinators turn text into ASTs', 'craftinginterpreters.com', 'Recursive Descent Parsing and Abstract Syntax Trees', 'Grammar rules map directly to clean, composable functions that convert raw token streams into structured syntax trees.'],
-  ['how compilers perform dead code elimination', 'llvm.org', 'Static Single Assignment (SSA) and Optimization Passes', 'Representing each variable assignment uniquely makes reachability and constant folding straightforward for optimizing compilers.'],
-  ['how JIT compilers optimize hot code paths', 'webkit.org', 'Tiered Compilation and On-Stack Replacement', 'Interpreters profile execution counts first, spending heavy machine-code optimization budget only on the hottest loops.'],
-  ['how Three.js renders 3D scenes with WebGL', 'threejs.org', 'Scene Graphs, Cameras, and GPU Shader Pipelines', 'Meshes, materials, and lighting matrices upload vertex buffers to the GPU where vertex and fragment shaders rasterize every frame.'],
-  ['how GSAP interpolates transforms at 60fps', 'gsap.com', 'Under the Hood of GSAP Ticker and Property Interpolation', 'Synchronized requestAnimationFrame ticks parse numeric strings once and write direct GPU-composited transforms without layout thrashing.'],
-  ['how requestAnimationFrame syncs with display refresh', 'developer.mozilla.org', 'Scheduling Frame-Accurate Visual Updates', 'Browsers invoke rAF callbacks right before style, layout, and paint for the upcoming VSync interval—adapting smoothly to 60Hz or 120Hz.'],
-  ['how IntersectionObserver tracks visibility cheaply', 'developer.mozilla.org', 'Asynchronous Viewport Visibility Without Scroll Listeners', 'Moving bounding-box intersection math off the main JS scroll handler prevents jank during rapid scrolling.'],
-  ['how Tailwind CSS compiles utility classes on demand', 'tailwindcss.com', 'Just-in-Time Scanning and Dead CSS Elimination', 'Static source scanning generates only the exact CSS rules referenced in markup, keeping production stylesheets tiny.'],
-  ['how Vite serves ES modules instantly in dev', 'vite.dev', 'Native ESM Dev Server vs. Legacy Bundling', 'Serving source modules directly over HTTP and pre-bundling dependencies with esbuild makes dev startup nearly instantaneous.'],
-  ['how tree shaking eliminates unused JavaScript exports', 'rollupjs.org', 'Static ES Module Analysis and Dead Export Removal', 'Because ES import/export graphs are statically analyzable, bundlers drop unreachable library functions before minification.'],
-  ['how source maps reconstruct minified stack traces', 'web.dev', 'VLQ Mappings in Modern Source Maps', 'Compact base64 variable-length quantities map compiled bundle line/column offsets back to original TypeScript source lines.'],
-  ['how Core Web Vitals measure real user speed', 'web.dev', 'LCP, INP, and CLS Thresholds Explained', 'Tracking largest visual render time, interaction-to-next-paint responsiveness, and unexpected layout stability in the field.'],
-  ['how preload and fetchpriority speed up LCP images', 'web.dev', 'Optimizing Resource Prioritization in the Browser', 'Hinting critical hero assets early lets the network stack fetch them before parser discovery would normally occur.'],
-  ['how SVG path commands draw curves with math', 'developer.mozilla.org', 'Cubic and Quadratic Bezier Curves in SVG Paths', 'Control points pull tangent lines cleanly across resolution-independent vector coordinates that stay razor sharp on any screen.'],
-  ['how accessibility trees expose UI to screen readers', 'w3.org', 'From DOM Nodes to ARIA Roles, Names, and States', 'Browsers map semantic HTML elements into a parallel accessibility tree consumed by screen readers and voice navigation tools.'],
-  ['how keyboard focus management works in dialogs', 'developer.mozilla.org', 'Native HTML Dialog and Inert Subtrees', 'Using showModal() places overlays in the top layer and marks background content inert automatically for keyboard users.'],
-  ['how Linux file descriptors unify files and sockets', 'man7.org', 'Everything Is a File: Inodes, Pipes, and File Tables', 'A small integer table per process lets read() and write() work uniformly across disk files, terminals, pipes, and TCP sockets.'],
-  ['how SSH Ed25519 keys authenticate without passwords', 'openssh.com', 'Challenge-Response Authentication with Public Keys', 'Servers encrypt or challenge with the public key on authorized_keys so private keys never leave the client machine.'],
-  ['how reverse proxies like Nginx balance traffic', 'nginx.org', 'Upstream Connection Pooling and TLS Termination', 'Reverse proxies absorb slow clients, terminate HTTPS centrally, and route clean internal requests across backend workers.'],
-  ['how ACID database transactions guarantee safety', 'postgresql.org', 'Atomicity, Consistency, Isolation, and Durability (MVCC)', 'Multi-version concurrency control gives readers consistent snapshots without blocking concurrent writers.'],
-  ['how SQL query planners choose join algorithms', 'use-the-index-luke.com', 'Nested Loop, Hash Join, and Merge Join Costs', 'Cost-based optimizers inspect table histograms and row cardinality estimates to pick the fastest physical execution plan.'],
-  ['how Redis achieves microsecond latency in memory', 'redis.io', 'Single-Threaded Event Loop and C Data Structures', 'Keeping datasets in RAM with lock-free sequential command execution avoids thread context switches and mutex contention.'],
-  ['how message queues decouple microservices safely', 'rabbitmq.com', 'Producer-Consumer Buffers and Dead-Letter Queues', 'Asynchronous brokers absorb traffic spikes and retry transient worker failures without dropping user events.'],
-  ['how Firebase realtime listeners sync client state', 'firebase.google.com', 'Optimistic Local Writes and WebSocket Sync', 'Clients apply mutations locally in milliseconds and reconcile server timestamps automatically once the connection confirms.'],
-  ['how Cloudinary transforms images on the fly via URL', 'cloudinary.com', 'Dynamic Format Negotiation (AVIF/WebP) and Edge Resizing', 'Encoding crop dimensions and quality parameters in URLs allows CDNs to cache optimal formats per browser automatically.'],
-  ['how serverless cold starts happen and how to shrink them', 'vercel.com', 'Isolate Runtimes vs. Full Container Initialization', 'Lightweight V8 isolates boot in single-digit milliseconds compared to full container snapshots when scaling from zero.'],
-  ['how GitHub Actions runs CI in ephemeral containers', 'docs.github.com', 'Declarative Workflow Runners and Artifact Caching', 'Each pull request triggers clean sandboxed runners that restore dependency caches and verify lint, types, and tests.'],
-  ['how Postman collections test REST API contracts', 'learning.postman.com', 'Automated Schema Assertions and Environment Variables', 'Scripting status, header, and JSON schema checks catches breaking API regressions before frontend integration.'],
-  ['how OAuth 2.0 PKCE secures single page apps', 'oauth.net', 'Proof Key for Code Exchange Without Client Secrets', 'A per-login cryptographic code verifier prevents authorization code interception in public browser apps.'],
-  ['how HMAC protects webhook payloads from spoofing', 'webhooks.fyi', 'Verifying Constant-Time Cryptographic Signatures', 'Comparing computed SHA-256 HMAC digests with timing-safe equality ensures webhooks genuinely originated from the provider.'],
-  ['how semantic versioning communicates breaking changes', 'semver.org', 'Major, Minor, and Patch Contract Guarantees', 'Incrementing MAJOR.MINOR.PATCH signals compatibility expectations across shared npm and open-source dependency trees.'],
-  ['how open source licenses like MIT and GPL differ', 'choosealicense.com', 'Permissive vs. Copyleft Licensing Explained', 'Comparing attribution-only permissive terms against reciprocal copyleft requirements for derivative works.'],
-  ['how e-ink screens hold images using zero power', 'eink.com', 'Electrophoretic Microcapsules and Bistable Pigments', 'Charged black and white particles physically migrate inside oil capsules and stay locked in place after voltage turns off.'],
-  ['how noise cancelling headphones invert sound waves', 'soundguys.com', 'Active Phase Cancellation and Microsecond DSP', 'Outward microphones sample ambient rumble so internal drivers emit an inverted antiphase wave that cancels noise destructively.'],
-  ['how QR codes still scan when partially damaged', 'thonky.com', 'Reed-Solomon Error Correction in 2D Matrix Codes', 'Redundant algebraic polynomial blocks let scanners reconstruct missing modules even if 30% of the code is obscured.'],
-  ['how lithium ion batteries store energy in ions', 'energy.gov', 'Intercalation Between Graphite Anodes and Layered Cathodes', 'Charging shuttles lithium ions across a liquid electrolyte separator while electrons flow through the external circuit.'],
-  ['how fiber optic cables bounce light across oceans', 'submarinecablemap.com', 'Total Internal Reflection and Optical Repeaters', 'Hair-thin glass cores trap laser pulses inside lower-index cladding, boosting signals every 70km with erbium-doped amplifiers.'],
-  ['why Rayleigh scattering makes clear skies blue', 'spaceplace.nasa.gov', 'Shorter Wavelength Scattering in Earth Atmosphere', 'Nitrogen and oxygen molecules scatter short blue wavelengths far more strongly than longer red wavelengths across the daytime sky.'],
-  ['how neural networks learn weights via backprop', '3blue1brown.com', 'Chain Rule Gradients and Stochastic Descent', 'Computing partial derivatives backward from loss to parameters nudges millions of weights down the error landscape.'],
-  ['how attention mechanisms transform sequence models', 'jalammar.github.io', 'Queries, Keys, Values, and Parallel Context Routing', 'Self-attention lets every token weigh relationships with every other token directly without sequential recurrent bottlenecks.'],
-  ['how JPEG compression discards invisible frequencies', 'cg.tuwien.ac.at', 'Discrete Cosine Transform (DCT) and Chrominance Subsampling', 'Human eyes notice brightness changes more than color detail, letting JPEG quantize high-frequency color blocks dramatically.'],
-  ['how lossless PNG compression uses DEFLATE', 'libpng.org', 'Scanline Filtering, LZ77 Matching, and Huffman Coding', 'Predicting pixel deltas per row turns smooth gradients into repeating zeroes that compress tightly without losing a single bit.'],
-  ['how SSD wear leveling extends flash lifespan', 'anandtech.com', 'Flash Translation Layers and Block Erase Cycles', 'Controllers remap logical writes evenly across physical NAND blocks so heavily updated files do not wear out one region early.'],
-  ['how error correcting RAM detects single bit flips', 'micron.com', 'Hamming Codes and Cosmic Ray Bit Errors', 'Extra parity bits per 64-bit word allow server memory controllers to detect and correct single-bit flips transparently.'],
-  ['how Linux cron schedules recurring background jobs', 'crontab.guru', 'Minute-Resolution Cron Expressions and Daemon Loops', 'Five-field schedules specify minute, hour, day, month, and weekday rules evaluated reliably by system daemons.'],
-  ['how tail call optimization prevents stack overflow', '2ality.com', 'Reusing Stack Frames for Final Recursive Calls', 'When a function returns the direct result of a recursive call, compilers overwrite the current frame instead of pushing a new one.'],
-  ['how mutexes and semaphores avoid race conditions', 'ostep.org', 'Atomic Compare-and-Swap and Mutual Exclusion', 'Hardware atomic instructions ensure only one thread enters a critical section at a time without lost memory updates.'],
-  ['how event sourcing rebuilds state from logs', 'martinfowler.com', 'Immutable Event Logs vs. Mutable CRUD Rows', 'Storing every domain change as an append-only fact provides complete audit trails and time-travel state reconstruction.'],
-  ['how blue-green deployments enable zero downtime releases', 'martinfowler.com', 'Atomic Router Cutovers and Instant Rollbacks', 'Running two identical production environments lets teams smoke-test the new release live before flipping load-balancer traffic.'],
-  ['how distributed tracing follows requests across services', 'opentelemetry.io', 'Trace Context Propagation, Spans, and Flame Graphs', 'Passing a traceparent header across HTTP and queue hops links timings from edge gateway to database query.'],
-  ['how WebRTC negotiates peer to peer media', 'webrtc.org', 'ICE Candidates, STUN NAT Traversal, and SDP Offers', 'Peers exchange network candidates to punch direct encrypted UDP media tunnels across home routers and firewalls.'],
-  ['how progressive web apps work offline with cache', 'web.dev', 'Service Worker Fetch Interception and Cache Strategies', 'A programmable client proxy serves cached app shells immediately and syncs background mutations when connectivity returns.'],
-  ['how shadows and elevation guide visual hierarchy', 'm3.material.io', 'Subtle Key Lights vs. Ambient Occlusion in UI', 'Pairing crisp 1px borders with soft multi-layered ambient shadows communicates depth cleanly without heavy muddy boxes.'],
+  [
+    "how Git stores commits as content-addressable objects",
+    "git-scm.com",
+    "Git Internals: Blobs, Trees, Commits, and References",
+    "Git stores file contents and directory snapshots as hashed objects, while commits connect snapshots into a history graph."
+  ],
+  [
+    "why CPU branch prediction misses hurt software performance",
+    "easyperf.net",
+    "Branch Prediction, Speculation, and Pipeline Stalls",
+    "Unpredictable branches can discard speculative work and stall instruction pipelines, making branch behavior relevant to performance-sensitive code."
+  ],
+  [
+    "how CPU cache locality speeds up data-oriented code",
+    "algorithmica.org",
+    "Spatial Locality, Cache Lines, and Data Layout",
+    "Contiguous data structures improve cache-line utilization and prefetching compared with pointer-heavy access patterns."
+  ],
+  [
+    "how CSS container queries adapt reusable components",
+    "developer.mozilla.org",
+    "CSS Container Queries: Responsive Components",
+    "Container queries let component styles respond to the dimensions or properties of an ancestor container rather than only the viewport."
+  ],
+  [
+    "how CSS view transitions animate page state changes",
+    "developer.chrome.com",
+    "View Transitions: Animating Between DOM States",
+    "The View Transition API captures visual states and exposes transition pseudo-elements so browsers can animate changes between rendered views."
+  ],
+  [
+    "how DNS anycast routes clients to nearby edge infrastructure",
+    "cloudflare.com",
+    "Anycast Routing and Global DNS Infrastructure",
+    "Anycast allows multiple locations to announce the same address prefix so network routing can direct clients to an appropriate point of presence."
+  ],
+  [
+    "how CDN edge caching reduces origin server load",
+    "fastly.com",
+    "Cache-Control, Revalidation, and Edge Caching",
+    "Serving reusable responses from edge locations reduces repeated origin requests and can improve latency for geographically distributed users."
+  ],
+  [
+    "how Node.js libuv handles non-blocking I/O",
+    "nodejs.org",
+    "The Node.js Event Loop, Timers, and libuv",
+    "Node.js coordinates asynchronous operations through the event loop, operating-system I/O facilities, and a worker pool for selected blocking tasks."
+  ],
+  [
+    "how Express middleware chains process HTTP requests",
+    "expressjs.com",
+    "Writing and Ordering Express Middleware",
+    "Middleware functions can inspect requests, modify response state, end a request, or pass control to the next handler in the chain."
+  ],
+  [
+    "how REST idempotency keys prevent duplicate operations",
+    "stripe.com",
+    "Designing Reliable APIs with Idempotency Keys",
+    "A server records a client-supplied request key and its outcome so safe retries do not repeat an operation that already succeeded."
+  ],
+  [
+    "how token bucket rate limiting controls API traffic",
+    "redis.io",
+    "Rate Limiting with the Token Bucket Algorithm",
+    "A token bucket refills at a configured rate and permits bounded bursts while limiting the average request rate over time."
+  ],
+  [
+    "how WebSockets upgrade an HTTP connection",
+    "developer.mozilla.org",
+    "The WebSocket Protocol and HTTP Upgrade Handshake",
+    "A WebSocket handshake establishes a persistent full-duplex channel that allows clients and servers to exchange messages over one connection."
+  ],
+  [
+    "how Server-Sent Events compare with WebSockets",
+    "web.dev",
+    "Streaming Server Updates with Server-Sent Events",
+    "SSE uses an HTTP response stream for server-to-client events, while WebSockets support bidirectional messaging over a persistent connection."
+  ],
+  [
+    "how CORS preflight OPTIONS requests work",
+    "developer.mozilla.org",
+    "Cross-Origin Resource Sharing and Preflight Requests",
+    "For requests that require a preflight, browsers ask the server which origins, methods, and headers are permitted before sending the actual request."
+  ],
+  [
+    "how Content Security Policy helps prevent cross-site scripting",
+    "owasp.org",
+    "Content Security Policy: Nonces, Hashes, and Strict Policies",
+    "A restrictive policy can limit which scripts execute and reduce the impact of injected markup or script content."
+  ],
+  [
+    "how SameSite cookies reduce cross-site request forgery",
+    "web.dev",
+    "SameSite Cookie Settings and CSRF Defense",
+    "SameSite controls when browsers attach cookies to cross-site requests and can reduce exposure to some forged state-changing requests."
+  ],
+  [
+    "how Argon2id and bcrypt protect stored passwords",
+    "cheatsheetseries.owasp.org",
+    "Password Storage Cheat Sheet: Argon2id and bcrypt",
+    "Password hashing functions use configurable computational or memory costs to make large-scale password guessing more expensive."
+  ],
+  [
+    "how AES-GCM combines encryption and authentication",
+    "nvlpubs.nist.gov",
+    "Galois/Counter Mode: Authenticated Encryption",
+    "AES-GCM provides confidentiality and an authentication tag so applications can detect tampering with encrypted data."
+  ],
+  [
+    "how public-key cryptography enables digital signatures",
+    "cryptobook.nakov.com",
+    "Digital Signatures with RSA and Ed25519",
+    "A private key signs data or its digest, while a corresponding public key lets recipients verify authenticity and integrity."
+  ],
+  [
+    "how UTF-8 encodes Unicode text for software systems",
+    "utf8everywhere.org",
+    "UTF-8 Variable-Length Encoding and Compatibility",
+    "UTF-8 represents Unicode code points with one to four bytes and preserves compatibility with ASCII byte sequences."
+  ],
+  [
+    "why floating-point arithmetic surprises application developers",
+    "0.30000000000000004.com",
+    "IEEE 754 Binary Floating-Point Precision",
+    "Many decimal fractions cannot be represented exactly in binary floating point, so applications must account for rounding in calculations."
+  ],
+  [
+    "how Bloom filters reduce expensive database lookups",
+    "llimxiao.github.io",
+    "Bloom Filters: Probabilistic Membership Testing",
+    "A bit array and multiple hash functions can quickly rule out absent values, while allowing a configurable probability of false positives."
+  ],
+  [
+    "how skip lists provide ordered search without tree rotations",
+    "epaperpress.com",
+    "Skip Lists: Probabilistic Ordered Data Structures",
+    "Layered forward pointers provide expected logarithmic search and update operations with a relatively simple linked structure."
+  ],
+  [
+    "how tries power prefix search and autocomplete",
+    "cp-algorithms.com",
+    "Trie Data Structures and Radix Compression",
+    "A trie shares common prefixes between keys so prefix queries can run in time related to the length of the input prefix."
+  ],
+  [
+    "how Dijkstra's algorithm finds shortest paths in graphs",
+    "redblobgames.com",
+    "Dijkstra's Algorithm and Priority-Queue Search",
+    "The algorithm repeatedly expands the lowest-cost known frontier node and finds shortest paths when edge weights are non-negative."
+  ],
+  [
+    "how topological sorting resolves build dependencies",
+    "khanacademy.org",
+    "Topological Sort for Directed Acyclic Graphs",
+    "Repeatedly selecting nodes with no remaining incoming edges produces a valid order for dependency-aware build and task systems."
+  ],
+  [
+    "how dynamic programming avoids repeated computation",
+    "mitpress.mit.edu",
+    "Overlapping Subproblems, Memoization, and Tabulation",
+    "Caching solutions to smaller subproblems prevents repeated work and can turn an exponential recursive search into a tractable algorithm."
+  ],
+  [
+    "how parser combinators turn source text into syntax trees",
+    "craftinginterpreters.com",
+    "Recursive Descent Parsing and Abstract Syntax Trees",
+    "Composable grammar functions consume tokens and build structured representations that later compiler or interpreter stages can process."
+  ],
+  [
+    "how compilers eliminate dead code during optimization",
+    "llvm.org",
+    "Static Single Assignment and Compiler Optimization Passes",
+    "Intermediate representations make data flow and reachability easier to analyze, enabling optimizations such as constant propagation and dead-code elimination."
+  ],
+  [
+    "how JIT compilers optimize frequently executed code",
+    "webkit.org",
+    "Tiered Compilation and On-Stack Replacement",
+    "Runtime profiling identifies hot paths so a just-in-time compiler can spend optimization effort where repeated execution makes it worthwhile."
+  ],
+  [
+    "how Three.js renders 3D scenes with WebGL",
+    "threejs.org",
+    "Scene Graphs, Cameras, Materials, and WebGL Rendering",
+    "Three.js organizes objects in a scene graph and sends geometry, materials, and rendering state through the browser's graphics pipeline."
+  ],
+  [
+    "how GSAP interpolates animation properties",
+    "gsap.com",
+    "GSAP Ticker, Timelines, and Property Interpolation",
+    "GSAP coordinates animation updates and interpolates property values over time, supporting sequencing, easing, and synchronized timelines."
+  ],
+  [
+    "how requestAnimationFrame synchronizes UI updates with display refresh",
+    "developer.mozilla.org",
+    "requestAnimationFrame and Browser Rendering",
+    "The browser schedules animation callbacks before a rendering opportunity, making the API suitable for frame-aligned visual updates."
+  ],
+  [
+    "how IntersectionObserver tracks element visibility",
+    "developer.mozilla.org",
+    "Intersection Observer API: Asynchronous Visibility Tracking",
+    "IntersectionObserver reports changes in the intersection between target elements and a root viewport without requiring continuous scroll-event calculations."
+  ],
+  [
+    "how Tailwind CSS generates utility styles from source files",
+    "tailwindcss.com",
+    "Source Detection and Utility Generation in Tailwind CSS",
+    "Tailwind scans project sources for utility candidates and generates the CSS rules needed by the application."
+  ],
+  [
+    "how Vite serves native ES modules during development",
+    "vite.dev",
+    "Vite's Development Server and Dependency Pre-Bundling",
+    "Vite serves application modules during development and pre-bundles dependencies to improve startup and browser loading behavior."
+  ],
+  [
+    "how tree shaking removes unused JavaScript exports",
+    "rollupjs.org",
+    "Tree Shaking and Static ES Module Analysis",
+    "Bundlers analyze static import and export relationships to remove code that cannot be reached from an application's entry points."
+  ],
+  [
+    "how source maps connect minified code to original sources",
+    "web.dev",
+    "Source Maps, Generated Files, and Debugging",
+    "Source maps let developer tools translate locations in bundled or minified files back to original source files and positions."
+  ],
+  [
+    "how Core Web Vitals measure real user experience",
+    "web.dev",
+    "Largest Contentful Paint, Interaction to Next Paint, and CLS",
+    "Core Web Vitals track loading performance, interaction responsiveness, and visual stability using measurements from real page experiences."
+  ],
+  [
+    "how preload and fetchpriority prioritize critical web assets",
+    "web.dev",
+    "Resource Hints and Fetch Priority for Web Performance",
+    "Preload and priority hints help browsers discover and prioritize important resources such as a page's main image or critical font."
+  ],
+  [
+    "how SVG path commands describe scalable vector graphics",
+    "developer.mozilla.org",
+    "SVG Paths, Bézier Curves, and Coordinate Systems",
+    "SVG path commands describe lines and curves mathematically, allowing vector artwork to scale without becoming pixelated."
+  ],
+  [
+    "how accessibility trees expose interfaces to assistive technology",
+    "w3.org",
+    "Accessibility Trees, Roles, Names, and States",
+    "Browsers derive accessibility information from semantic markup and ARIA so assistive technologies can interpret interface structure and controls."
+  ],
+  [
+    "how keyboard focus management works in accessible dialogs",
+    "developer.mozilla.org",
+    "HTML Dialog, Focus, and Inert Background Content",
+    "Dialog patterns must manage initial focus, keyboard navigation, closing behavior, and the relationship between modal content and the page behind it."
+  ],
+  [
+    "how Linux file descriptors represent files and sockets",
+    "man7.org",
+    "File Descriptors, Pipes, Sockets, and Process I/O",
+    "A process uses small integer file descriptors to refer to open resources that can be read, written, or managed through system calls."
+  ],
+  [
+    "how SSH Ed25519 keys authenticate developers",
+    "openssh.com",
+    "Public-Key Authentication with Ed25519",
+    "SSH public-key authentication proves possession of a private key without transmitting that private key to the remote server."
+  ],
+  [
+    "how Nginx reverse proxies route application traffic",
+    "nginx.org",
+    "Reverse Proxying, Upstreams, and Load Balancing",
+    "A reverse proxy accepts client requests and forwards them to upstream application servers while handling concerns such as TLS and connection management."
+  ],
+  [
+    "how ACID transactions protect relational database updates",
+    "postgresql.org",
+    "Transactions, MVCC, and ACID Guarantees",
+    "Database transactions group operations into an atomic unit and use concurrency-control mechanisms to preserve consistency and isolation."
+  ],
+  [
+    "how SQL query planners choose join algorithms",
+    "use-the-index-luke.com",
+    "Nested Loop, Hash Join, and Merge Join Strategies",
+    "A query planner estimates row counts and operation costs to choose physical strategies for joins, sorting, and filtering."
+  ],
+  [
+    "how Redis serves data from in-memory structures",
+    "redis.io",
+    "Redis Data Structures, Persistence, and Event Processing",
+    "Redis keeps active data structures in memory and supports efficient commands, while optional persistence mechanisms improve recovery after restarts."
+  ],
+  [
+    "how message queues decouple microservices",
+    "rabbitmq.com",
+    "Producer-Consumer Messaging and Dead-Letter Queues",
+    "Message brokers buffer work between producers and consumers, helping services absorb traffic spikes and handle transient processing failures."
+  ],
+  [
+    "how realtime database listeners synchronize application state",
+    "firebase.google.com",
+    "Realtime Listeners, Local Updates, and Server Synchronization",
+    "Realtime data clients can subscribe to changes and update local application state when server data changes."
+  ],
+  [
+    "how image transformation services optimize assets at the edge",
+    "cloudinary.com",
+    "Responsive Image Transformations and Format Negotiation",
+    "Image services can resize and encode assets for delivery, reducing the need to store every crop and output format in advance."
+  ],
+  [
+    "how serverless cold starts affect application latency",
+    "vercel.com",
+    "Serverless Runtime Initialization and Cold-Start Reduction",
+    "A function invoked after an idle period may need runtime initialization before handling a request, adding latency to that invocation."
+  ],
+  [
+    "how GitHub Actions runs continuous integration workflows",
+    "docs.github.com",
+    "Workflow Runners, Jobs, Artifacts, and Caching",
+    "CI workflows define jobs and steps that run on managed or self-hosted runners to validate changes and publish build artifacts."
+  ],
+  [
+    "how Postman collections validate REST API contracts",
+    "learning.postman.com",
+    "API Collections, Environments, and Automated Assertions",
+    "Collections organize requests and tests so teams can check response codes, headers, payload structures, and API behavior."
+  ],
+  [
+    "how OAuth 2.0 PKCE secures public clients",
+    "oauth.net",
+    "Proof Key for Code Exchange in OAuth 2.0",
+    "PKCE binds an authorization request to a client-generated verifier, reducing the risk that an intercepted authorization code can be reused."
+  ],
+  [
+    "how HMAC signatures verify webhook payloads",
+    "webhooks.fyi",
+    "Webhook Signing, Replay Protection, and Constant-Time Comparison",
+    "A receiver can recompute a message authentication code over the raw request body and compare it with the provider's signature."
+  ],
+  [
+    "how semantic versioning communicates API compatibility",
+    "semver.org",
+    "Major, Minor, and Patch Versioning Rules",
+    "Semantic version numbers communicate the compatibility expectations associated with breaking changes, backward-compatible features, and fixes."
+  ],
+  [
+    "how open-source licenses affect software distribution",
+    "choosealicense.com",
+    "Permissive and Copyleft Open-Source Licenses",
+    "Open-source licenses define conditions for using, modifying, distributing, and incorporating software into other projects."
+  ],
+  [
+    "how database connection pools reuse expensive connections",
+    "postgresql.org",
+    "Connection Pooling and Database Session Management",
+    "A connection pool reuses a bounded set of database connections so application requests avoid repeatedly paying connection setup costs."
+  ],
+  [
+    "how API gateways centralize authentication and routing",
+    "konghq.com",
+    "API Gateway Routing, Authentication, and Policy Enforcement",
+    "An API gateway provides a controlled entry point for routing requests and applying shared policies such as authentication, quotas, and observability."
+  ],
+  [
+    "how property-based testing generates edge cases",
+    "hypothesis.readthedocs.io",
+    "Property-Based Testing and Generative Strategies",
+    "Property-based tests generate many inputs and check general invariants, helping discover edge cases that hand-written examples may miss."
+  ],
+  [
+    "how fuzz testing discovers parser and API vulnerabilities",
+    "llvm.org",
+    "LibFuzzer: Coverage-Guided Fuzz Testing",
+    "A fuzzer mutates inputs and uses execution feedback to explore code paths that may trigger crashes, undefined behavior, or security defects."
+  ],
+  [
+    "how mutation testing evaluates test-suite quality",
+    "stryker-mutator.io",
+    "Mutation Testing: Measuring Assertion Strength",
+    "Mutation testing makes small changes to program logic and checks whether the test suite detects those changes."
+  ],
+  [
+    "how static analysis finds bugs without running programs",
+    "clang.llvm.org",
+    "Static Analysis and Compile-Time Diagnostics",
+    "Static analyzers inspect code paths and program structures to identify suspicious behavior, unsafe operations, and potential defects before execution."
+  ],
+  [
+    "how neural networks learn parameters through backpropagation",
+    "3blue1brown.com",
+    "Backpropagation, Gradients, and Stochastic Optimization",
+    "Backpropagation applies the chain rule to compute gradients that optimization algorithms use to update a model's parameters."
+  ],
+  [
+    "how attention mechanisms route context between sequence tokens",
+    "jalammar.github.io",
+    "Queries, Keys, Values, and Self-Attention",
+    "Self-attention computes relationships between tokens so each representation can incorporate information from other positions in a sequence."
+  ],
+  [
+    "how image codecs use transforms and quantization",
+    "jpeg.org",
+    "Image Compression: Transform Coding and Quantization",
+    "Image codecs exploit spatial and perceptual redundancy through transforms and quantization to reduce the amount of data needed to represent an image."
+  ],
+  [
+    "how DEFLATE combines LZ77 matching and Huffman coding",
+    "zlib.net",
+    "DEFLATE Compression: LZ77 and Huffman Coding",
+    "DEFLATE finds repeated sequences and encodes symbols with variable-length codes to compress data without losing information."
+  ],
+  [
+    "how file systems use journaling to recover after crashes",
+    "kernel.org",
+    "Journaling File Systems and Crash Consistency",
+    "A journal records intended filesystem changes so recovery can restore a consistent state after an interruption."
+  ],
+  [
+    "how memory allocators manage fragmentation in native programs",
+    "jemalloc.net",
+    "Memory Allocation, Arenas, and Fragmentation",
+    "Allocators organize heap regions and allocation classes to balance speed, memory overhead, and fragmentation in long-running processes."
+  ],
+  [
+    "how Linux cron schedules recurring software jobs",
+    "crontab.guru",
+    "Cron Expressions and Scheduled Background Tasks",
+    "Cron schedules recurring commands using time fields for minutes, hours, days, months, and weekdays."
+  ],
+  [
+    "how tail-call optimization reuses stack frames",
+    "2ality.com",
+    "Tail Calls, Recursion, and Stack-Frame Reuse",
+    "Tail-call optimization can reuse a caller's stack frame when a function's final action is returning another call's result, where supported."
+  ],
+  [
+    "how mutexes and semaphores coordinate concurrent programs",
+    "ostep.org",
+    "Locks, Semaphores, and Atomic Operations",
+    "Synchronization primitives coordinate access to shared state and help prevent race conditions between concurrent execution contexts."
+  ],
+  [
+    "how event sourcing reconstructs application state from events",
+    "martinfowler.com",
+    "Event Sourcing: Immutable Logs and State Reconstruction",
+    "Event-sourced systems append domain events and derive current state by replaying those events or using snapshots."
+  ],
+  [
+    "how blue-green deployments enable safer software releases",
+    "martinfowler.com",
+    "Blue-Green Deployment and Traffic Switching",
+    "Two production environments allow a team to validate a new version before routing user traffic to it and retaining a rollback path."
+  ],
+  [
+    "how distributed tracing follows requests across services",
+    "opentelemetry.io",
+    "Trace Context, Spans, and Distributed Observability",
+    "Trace identifiers and spans connect work across service boundaries so teams can inspect latency and failures in a distributed request."
+  ],
+  [
+    "how WebRTC establishes peer-to-peer media connections",
+    "webrtc.org",
+    "ICE Candidates, STUN, TURN, and Session Negotiation",
+    "WebRTC uses session negotiation and connectivity checks to establish encrypted audio, video, or data channels between peers."
+  ],
+  [
+    "how progressive web apps cache resources for offline use",
+    "web.dev",
+    "Service Workers, Fetch Events, and Offline Caching",
+    "A service worker can intercept fetch requests and serve cached resources, allowing parts of a web application to remain available offline."
+  ],
+  [
+    "how design tokens keep component styling consistent",
+    "m3.material.io",
+    "Design Tokens for Color, Typography, Shape, and Spacing",
+    "Shared design tokens centralize visual decisions so components can use consistent values across themes, platforms, and product surfaces."
+  ]
 ];
 
 function buildExtraEntries(): ExploreQueryEntry[] {
   return EXTRA_QUERY_SEEDS.map(([query, domain, title, snippet], idx) => {
-    const words = query.split(' ');
-    const prefix = words.slice(0, Math.min(3, words.length)).join(' ');
-    const slug = words.slice(0, 4).join('-').replace(/[^a-z0-9-]/gi, '').toLowerCase();
+    const words = query.split(" ");
+    const prefix = words.slice(0, Math.min(3, words.length)).join(" ");
+    const slug = words.slice(0, 4).join("-").replace(/[^a-z0-9-]/gi, "").toLowerCase();
     const count = 420 + ((idx * 137) % 1850);
     const time = (0.18 + ((idx * 7) % 24) * 0.01).toFixed(2);
 
@@ -509,7 +910,7 @@ function buildExtraEntries(): ExploreQueryEntry[] {
         `${prefix} examples and benchmarks`,
         `${prefix} best practices`,
       ],
-      stats: `About ${count.toLocaleString('en-US')},000 results (${time} seconds)`,
+      stats: `About ${count.toLocaleString("en-US")},000 results (${time} seconds)`,
       results: [
         {
           title,
@@ -518,14 +919,14 @@ function buildExtraEntries(): ExploreQueryEntry[] {
           snippet,
         },
         {
-          title: `${words.slice(0, 4).join(' ')} — Engineering Deep Dive`,
-          domain: 'architecturenotes.co',
+          title: `${words.slice(0, 4).join(" ")} — Engineering Deep Dive`,
+          domain: "architecturenotes.co",
           breadcrumb: `architecturenotes.co › ${slug}`,
-          snippet: `Practical breakdown of trade-offs, performance characteristics, and real-world edge cases when working with ${words.slice(-2).join(' ')}.`,
+          snippet: `A practical breakdown of trade-offs, performance characteristics, and real-world edge cases when working with ${words.slice(-2).join(" ")}.`,
         },
         {
-          title: `Visualizing ${words.slice(1, 5).join(' ')}`,
-          domain: 'github.com',
+          title: `Visualizing ${words.slice(1, 5).join(" ")}`,
+          domain: "github.com",
           breadcrumb: `github.com › explore › ${slug}`,
           snippet: `Interactive examples, reference benchmarks, and annotated diagrams covering ${query}.`,
         },
@@ -538,7 +939,7 @@ export const EXPLORE_QUERIES: ExploreQueryEntry[] = [
   ...RAW_TOPICS.map((item, idx) => ({
     query: item.query,
     suggestions: item.suggestions,
-    stats: `About ${(840 + idx * 93).toLocaleString('en-US')},000 results (${(0.21 + (idx % 9) * 0.02).toFixed(2)} seconds)`,
+    stats: `About ${(840 + idx * 93).toLocaleString("en-US")},000 results (${(0.21 + (idx % 9) * 0.02).toFixed(2)} seconds)`,
     results: [
       {
         title: item.title,

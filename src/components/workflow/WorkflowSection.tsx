@@ -6,7 +6,7 @@ import { CrtScreen } from './CrtScreen';
 import { ExploreSearch } from './ExploreSearch';
 import { DesignEditor } from './DesignEditor';
 import { BuildEditor } from './BuildEditor';
-import { RefineDebugger } from './RefineDebugger';
+import { LaunchEditor } from './LaunchEditor';
 
 export function WorkflowSection() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -115,13 +115,13 @@ export function WorkflowSection() {
           })
           // Brief hold on Stage 03 Build
           .to({}, { duration: 0.35 })
-          // Horizontal progression to Stage 04 Refine
+          // Horizontal progression to Stage 04 Launch
           .to(track, {
             x: () => -window.innerWidth * 3,
             duration: 1.15,
             ease: 'power2.inOut',
           })
-          // Brief hold on Stage 04 Refine
+          // Brief hold on Stage 04 Launch
           .to({}, { duration: 0.3 });
       });
 
@@ -139,7 +139,7 @@ export function WorkflowSection() {
           clipPath: 'inset(0% 0% 0% 0% round 0px)',
         });
 
-        const mobileSlides = ['#workflow-design', '#workflow-build', '#workflow-refine'];
+        const mobileSlides = ['#workflow-design', '#workflow-build', '#workflow-launch'];
         gsap.set(mobileSlides, { yPercent: 100 });
 
         const mobileTl = gsap.timeline({
@@ -181,13 +181,13 @@ export function WorkflowSection() {
           })
           // Hold on Stage 03 Build
           .to({}, { duration: 0.35 })
-          // Slide Stage 04 Refine up over Stage 03
-          .to('#workflow-refine', {
+          // Slide Stage 04 Launch up over Stage 03
+          .to('#workflow-launch', {
             yPercent: 0,
             duration: 1,
             ease: 'power2.inOut',
           })
-          // Hold on Stage 04 Refine
+          // Hold on Stage 04 Launch
           .to({}, { duration: 0.3 });
       });
 
@@ -260,16 +260,17 @@ export function WorkflowSection() {
           </div>
 
           <div
-            id="workflow-refine"
-            className="workflow-stage workflow-stage--refine"
+            id="workflow-launch"
+            className="workflow-stage workflow-stage--launch"
           >
-            <div className="workflow-refine-wrap">
+            <div className="workflow-launch-wrap">
               <CrtScreen
                 stageNumber="04"
-                stageLabel="REFINE"
+                stageLabel="LAUNCH"
                 className="crt-screen--dark"
+                stageDescription="From completed code to a live product—configuring production secrets, optimizing the build, locking in hosting rules, and verifying the deployed app."
               >
-                <RefineDebugger />
+                <LaunchEditor />
               </CrtScreen>
             </div>
           </div>

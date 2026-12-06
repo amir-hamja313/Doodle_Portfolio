@@ -10,6 +10,7 @@
   z-index: 3;
   background-color: var(--bg);
   overflow: hidden;
+  
 }
 
 .hero-portal__content {
@@ -19,17 +20,6 @@
   flex-direction: column;
   transform-origin: center center;
   will-change: transform, opacity, filter;
-}
-
-.hero-area {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  margin-top: clamp(4.25rem, 6.5vw, 5.25rem);
-  margin-inline: 10px;
-  margin-bottom: 10px;
-  outline: 2px solid #a78bfa;
-  outline-offset: 5px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -141,6 +131,7 @@
   color: var(--ink);
 }
 
+
 /* Hero — split composition on desktop, stacked on mobile */
 .hero-main {
   flex: 1;
@@ -150,7 +141,7 @@
   max-width: var(--container-max);
   margin-inline: auto;
   padding-inline: var(--gutter);
-  padding-block: clamp(1rem, 2.5vw, 2rem);
+  padding-block: clamp(4.5rem, 8vw, 6rem) clamp(2rem, 5vw, 4rem);
 }
 
 .hero-grid {

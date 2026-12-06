@@ -39,10 +39,10 @@ export function SiteHeader() {
         return;
       }
 
-      const refineEl = document.getElementById('workflow-refine');
-      if (refineEl && window.innerWidth <= 820) {
-        const refineRect = refineEl.getBoundingClientRect();
-        if (refineRect.top <= 80) {
+      const launchEl = document.getElementById('workflow-launch');
+      if (launchEl && window.innerWidth <= 820) {
+        const launchRect = launchEl.getBoundingClientRect();
+        if (launchRect.top <= 80) {
           setInAbout(true);
           return;
         }

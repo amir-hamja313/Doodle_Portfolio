@@ -138,6 +138,57 @@ export function WorkflowSection() {
           scale: 1,
           clipPath: 'inset(0% 0% 0% 0% round 0px)',
         });
+
+        const mobileSlides = ['#workflow-design', '#workflow-build', '#workflow-refine'];
+        gsap.set(mobileSlides, { yPercent: 100 });
+
+        const mobileTl = gsap.timeline({
+          scrollTrigger: {
+            id: 'workflow-stage-mobile',
+            trigger: section,
+            start: 'top top',
+            end: 'bottom bottom',
+            scrub: 0.5,
+            invalidateOnRefresh: true,
+          },
+        });
+
+        mobileTl
+          // Hold briefly on Stage 01 Explore
+          .to({}, { duration: 0.2 })
+          // Slide Stage 02 Design up over Stage 01
+          .to('#workflow-design', {
+            yPercent: 0,
+            duration: 1,
+            ease: 'power2.inOut',
+          })
+          .to(
+            heading,
+            {
+              color: '#F4F2EC',
+              duration: 0.3,
+              ease: 'none',
+            },
+            '<+0.35',
+          )
+          // Hold on Stage 02 Design
+          .to({}, { duration: 0.35 })
+          // Slide Stage 03 Build up over Stage 02
+          .to('#workflow-build', {
+            yPercent: 0,
+            duration: 1,
+            ease: 'power2.inOut',
+          })
+          // Hold on Stage 03 Build
+          .to({}, { duration: 0.35 })
+          // Slide Stage 04 Refine up over Stage 03
+          .to('#workflow-refine', {
+            yPercent: 0,
+            duration: 1,
+            ease: 'power2.inOut',
+          })
+          // Hold on Stage 04 Refine
+          .to({}, { duration: 0.3 });
       });
 
       return () => {

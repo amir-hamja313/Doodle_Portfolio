@@ -33,6 +33,12 @@ export function SiteHeader() {
         }
       }
 
+      const workflowMobileTrigger = ScrollTrigger.getById('workflow-stage-mobile');
+      if (workflowMobileTrigger && workflowMobileTrigger.progress > 0) {
+        setInAbout(workflowMobileTrigger.progress > 0.13);
+        return;
+      }
+
       const refineEl = document.getElementById('workflow-refine');
       if (refineEl && window.innerWidth <= 820) {
         const refineRect = refineEl.getBoundingClientRect();

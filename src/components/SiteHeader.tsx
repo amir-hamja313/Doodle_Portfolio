@@ -22,7 +22,7 @@ export function SiteHeader() {
   useEffect(() => {
     const updateActiveSection = () => {
       const workflowTrigger = ScrollTrigger.getById('workflow-stage-01');
-      if (workflowTrigger && workflowTrigger.progress >= 0.45) {
+      if (workflowTrigger && workflowTrigger.progress > 0.56) {
         setInAbout(false);
         return;
       }

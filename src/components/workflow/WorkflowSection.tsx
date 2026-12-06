@@ -28,9 +28,9 @@ export function WorkflowSection() {
 
         const getTargetScale = () => {
           const vw = window.innerWidth;
-          if (vw <= 640) return 0.34;
-          if (vw <= 1024) return 0.26;
-          return 0.21;
+          if (vw <= 640) return 0.32;
+          if (vw <= 1024) return 0.25;
+          return 0.2;
         };
 
         gsap.set(heading, {
@@ -42,8 +42,8 @@ export function WorkflowSection() {
 
         gsap.set('.workflow-explore-wrap', {
           opacity: 0,
-          scale: 0.96,
-          y: 24,
+          scale: 0.9,
+          clipPath: 'inset(18% 16% 18% 16% round 16px)',
         });
 
         const tl = gsap.timeline({
@@ -53,34 +53,39 @@ export function WorkflowSection() {
             start: 'top top',
             end: '+=135%',
             pin: true,
-            scrub: 0.65,
+            scrub: 0.6,
             invalidateOnRefresh: true,
             anticipatePin: 1,
           },
         });
 
-        // Hold oversized MY WORKFLOW so it stays large while scrolling in, then transition smoothly
-        tl.to({}, { duration: 0.55 })
-          .to(heading, {
-            x: 0,
-            y: 0,
-            scale: getTargetScale,
-            color: '#171717',
-            duration: 0.95,
-            ease: 'power2.inOut',
+        // Phase 1: Oversized MY WORKFLOW scales down and settles in the top-left corner
+        tl.to(heading, {
+          x: 0,
+          y: 0,
+          scale: getTargetScale,
+          duration: 1,
+          ease: 'power2.inOut',
+        })
+          // Brief pause once heading is settled before Phase 2 starts
+          .to({}, { duration: 0.12 })
+          // Phase 2: Explore expands sequentially into the full viewport space
+          .to('.workflow-explore-wrap', {
+            opacity: 1,
+            scale: 1,
+            clipPath: 'inset(0% 0% 0% 0% round 0px)',
+            duration: 1.05,
+            ease: 'power3.out',
           })
           .to(
-            '.workflow-explore-wrap',
+            heading,
             {
-              opacity: 1,
-              scale: 1,
-              y: 0,
-              duration: 0.85,
-              ease: 'power3.out',
+              color: '#171717',
+              duration: 0.45,
+              ease: 'none',
             },
             '<+0.15',
-          )
-          .to({}, { duration: 0.2 });
+          );
       });
 
       return () => {

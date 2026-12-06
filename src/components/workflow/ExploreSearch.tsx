@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react';
-import gsap from 'gsap';
 import { EXPLORE_QUERIES } from '../../data/exploreQueries';
 
 function usePrefersReducedMotion(): boolean {
@@ -24,7 +23,6 @@ export function ExploreSearch() {
 
   const rootRef = useRef<HTMLDivElement>(null);
   const inputBoxRef = useRef<HTMLDivElement>(null);
-  const cursorRef = useRef<HTMLDivElement>(null);
 
   const [isVisible, setIsVisible] = useState(
     () => typeof IntersectionObserver === 'undefined',
@@ -57,36 +55,12 @@ export function ExploreSearch() {
 
     let cancelled = false;
     const timeouts: number[] = [];
-    const cursorEl = cursorRef.current;
 
     const wait = (ms: number) =>
       new Promise<void>((resolve) => {
         const id = window.setTimeout(resolve, ms);
         timeouts.push(id);
       });
-
-    const moveCursorTo = (
-      target: HTMLElement | null,
-      offsetXRatio = 0.5,
-      offsetYRatio = 0.5,
-      duration = 0.55,
-    ) => {
-      const root = rootRef.current;
-      if (!root || !cursorEl || !target) return;
-
-      const rootRect = root.getBoundingClientRect();
-      const targetRect = target.getBoundingClientRect();
-      const x = targetRect.left - rootRect.left + targetRect.width * offsetXRatio;
-      const y = targetRect.top - rootRect.top + targetRect.height * offsetYRatio;
-
-      gsap.to(cursorEl, {
-        x,
-        y,
-        opacity: 1,
-        duration,
-        ease: 'power2.inOut',
-      });
-    };
 
     const runCycle = async (startIdx: number) => {
       let currentIdx = startIdx;
@@ -95,37 +69,15 @@ export function ExploreSearch() {
         const entry = EXPLORE_QUERIES[currentIdx];
         const query = entry.query;
 
-        // 1. Ensure clean initial input state
+        // 1. Focus search input cleanly
         setTypedText('');
         setShowSuggestions(false);
-        setInputFocused(false);
-
-        if (rootRef.current && cursorEl) {
-          const rect = rootRef.current.getBoundingClientRect();
-          gsap.set(cursorEl, {
-            x: rect.width * 0.72,
-            y: rect.height * 0.72,
-            opacity: 0.9,
-            scale: 1,
-          });
-        }
+        setInputFocused(true);
 
         await wait(320);
         if (cancelled) break;
 
-        // 2. Cursor glides into the search bar and focuses it
-        moveCursorTo(inputBoxRef.current, 0.25, 0.52, 0.55);
-        await wait(580);
-        if (cancelled) break;
-
-        setInputFocused(true);
-        await wait(240);
-        if (cancelled) break;
-
-        // Move cursor slightly aside while typing
-        moveCursorTo(inputBoxRef.current, 0.88, 0.65, 0.45);
-
-        // 3. Natural typing with subtle deterministic variation + autocomplete reveal
+        // 2. Natural typing with subtle deterministic variation + autocomplete reveal
         const suggestAt = Math.max(4, Math.floor(query.length * 0.45));
 
         for (let i = 1; i <= query.length; i += 1) {
@@ -177,7 +129,6 @@ export function ExploreSearch() {
     return () => {
       cancelled = true;
       timeouts.forEach((id) => window.clearTimeout(id));
-      if (cursorEl) gsap.killTweensOf(cursorEl);
     };
   }, [isVisible, prefersReducedMotion]);
 
@@ -295,20 +246,6 @@ export function ExploreSearch() {
           </button>
         </div>
       </div>
-
-      {!prefersReducedMotion ? (
-        <div ref={cursorRef} className="explore-cursor" aria-hidden="true">
-          <svg viewBox="0 0 20 24" fill="none">
-            <path
-              d="M2.5 2 L2.5 19 L7.2 14.8 L10.3 21.5 L12.8 20.3 L9.7 13.6 L15.8 13.6 Z"
-              fill="#111113"
-              stroke="#FFFFFF"
-              strokeWidth="1.5"
-              strokeLinejoin="round"
-            />
-          </svg>
-        </div>
-      ) : null}
     </div>
   );
 }

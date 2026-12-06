@@ -9,81 +9,70 @@ export function WorkflowSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
-  const anchorRef = useRef<HTMLDivElement>(null);
 
   useGSAP(
     () => {
       const section = sectionRef.current;
       const stage = stageRef.current;
       const heading = headingRef.current;
-      const anchor = anchorRef.current;
-      if (!section || !stage || !heading || !anchor) return;
+      if (!section || !stage || !heading) return;
 
       const mm = gsap.matchMedia();
 
       mm.add('(prefers-reduced-motion: no-preference)', () => {
-        const getHeadingTarget = () => {
-          const anchorRect = anchor.getBoundingClientRect();
-          const headingRect = heading.getBoundingClientRect();
-          const currentScale = Number(gsap.getProperty(heading, 'scaleX')) || 1;
-          const naturalWidth = headingRect.width / currentScale;
-          const naturalHeight = headingRect.height / currentScale;
+        const getStartX = () =>
+          Math.max(0, (stage.clientWidth - heading.offsetWidth) / 2 - heading.offsetLeft);
 
-          const targetScale =
-            naturalWidth > 0 ? Math.min(0.28, anchorRect.width / naturalWidth) : 0.24;
+        const getStartY = () =>
+          Math.max(0, stage.clientHeight * 0.34 - heading.offsetTop);
 
-          const startCenterX = headingRect.left + headingRect.width / 2;
-          const startCenterY = headingRect.top + headingRect.height / 2;
-          const currentX = Number(gsap.getProperty(heading, 'x')) || 0;
-          const currentY = Number(gsap.getProperty(heading, 'y')) || 0;
-          const restCenterX = startCenterX - currentX;
-          const restCenterY = startCenterY - currentY;
-
-          const targetCenterX = anchorRect.left + (naturalWidth * targetScale) / 2;
-          const targetCenterY = anchorRect.top + (naturalHeight * targetScale) / 2;
-
-          return {
-            x: targetCenterX - restCenterX,
-            y: targetCenterY - restCenterY,
-            scale: targetScale,
-          };
+        const getTargetScale = () => {
+          const vw = window.innerWidth;
+          if (vw <= 640) return 0.34;
+          if (vw <= 1024) return 0.26;
+          return 0.21;
         };
-
-        gsap.set('.workflow-explore-wrap', {
-          opacity: 0,
-          scale: 0.94,
-          y: 28,
-        });
 
         const tl = gsap.timeline({
           scrollTrigger: {
             id: 'workflow-stage-01',
             trigger: stage,
-            start: 'top top',
-            end: '+=115%',
-            pin: true,
-            scrub: 0.65,
+            start: 'top 82%',
+            end: 'top 8%',
+            scrub: 0.55,
             invalidateOnRefresh: true,
-            anticipatePin: 1,
           },
         });
 
-        tl.to(heading, {
-          x: () => getHeadingTarget().x,
-          y: () => getHeadingTarget().y,
-          scale: () => getHeadingTarget().scale,
-          duration: 1,
-          ease: 'power2.inOut',
-        }).to(
+        tl.fromTo(
+          heading,
+          {
+            x: getStartX,
+            y: getStartY,
+            scale: 1,
+          },
+          {
+            x: 0,
+            y: 0,
+            scale: getTargetScale,
+            duration: 1,
+            ease: 'power2.inOut',
+          },
+        ).fromTo(
           '.workflow-explore-wrap',
+          {
+            opacity: 0.08,
+            scale: 0.94,
+            y: 36,
+          },
           {
             opacity: 1,
             scale: 1,
             y: 0,
-            duration: 0.85,
+            duration: 0.9,
             ease: 'power3.out',
           },
-          '-=0.55',
+          0.12,
         );
       });
 
@@ -107,8 +96,6 @@ export function WorkflowSection() {
     >
       <div className="workflow-track">
         <div ref={stageRef} className="workflow-stage workflow-stage--explore">
-          <div ref={anchorRef} className="workflow-heading-anchor" aria-hidden="true" />
-
           <h2 id="workflow-heading" ref={headingRef} className="workflow-heading">
             MY WORKFLOW
           </h2>

@@ -24,7 +24,7 @@ export function WorkflowSection() {
           Math.max(0, (stage.clientWidth - heading.offsetWidth) / 2 - heading.offsetLeft);
 
         const getStartY = () =>
-          Math.max(0, stage.clientHeight * 0.34 - heading.offsetTop);
+          Math.max(0, stage.clientHeight * 0.4 - heading.offsetTop);
 
         const getTargetScale = () => {
           const vw = window.innerWidth;
@@ -33,47 +33,54 @@ export function WorkflowSection() {
           return 0.21;
         };
 
+        gsap.set(heading, {
+          x: getStartX,
+          y: getStartY,
+          scale: 1,
+          color: '#F4F2EC',
+        });
+
+        gsap.set('.workflow-explore-wrap', {
+          opacity: 0,
+          scale: 0.96,
+          y: 24,
+        });
+
         const tl = gsap.timeline({
           scrollTrigger: {
             id: 'workflow-stage-01',
-            trigger: stage,
-            start: 'top 82%',
-            end: 'top 8%',
-            scrub: 0.55,
+            trigger: section,
+            start: 'top top',
+            end: '+=135%',
+            pin: true,
+            scrub: 0.65,
             invalidateOnRefresh: true,
+            anticipatePin: 1,
           },
         });
 
-        tl.fromTo(
-          heading,
-          {
-            x: getStartX,
-            y: getStartY,
-            scale: 1,
-          },
-          {
+        // Hold oversized MY WORKFLOW so it stays large while scrolling in, then transition smoothly
+        tl.to({}, { duration: 0.55 })
+          .to(heading, {
             x: 0,
             y: 0,
             scale: getTargetScale,
-            duration: 1,
+            color: '#171717',
+            duration: 0.95,
             ease: 'power2.inOut',
-          },
-        ).fromTo(
-          '.workflow-explore-wrap',
-          {
-            opacity: 0.08,
-            scale: 0.94,
-            y: 36,
-          },
-          {
-            opacity: 1,
-            scale: 1,
-            y: 0,
-            duration: 0.9,
-            ease: 'power3.out',
-          },
-          0.12,
-        );
+          })
+          .to(
+            '.workflow-explore-wrap',
+            {
+              opacity: 1,
+              scale: 1,
+              y: 0,
+              duration: 0.85,
+              ease: 'power3.out',
+            },
+            '<+0.15',
+          )
+          .to({}, { duration: 0.2 });
       });
 
       return () => {

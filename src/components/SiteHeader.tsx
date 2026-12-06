@@ -21,8 +21,14 @@ export function SiteHeader() {
 
   useEffect(() => {
     const updateActiveSection = () => {
+      const workflowTrigger = ScrollTrigger.getById('workflow-stage-01');
+      if (workflowTrigger && workflowTrigger.progress >= 0.45) {
+        setInAbout(false);
+        return;
+      }
+
       const workflowEl = document.getElementById('workflow');
-      if (workflowEl) {
+      if (workflowEl && !workflowTrigger) {
         const workflowRect = workflowEl.getBoundingClientRect();
         if (workflowRect.top <= 80) {
           setInAbout(false);

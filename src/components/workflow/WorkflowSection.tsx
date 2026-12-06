@@ -6,6 +6,7 @@ import { CrtScreen } from './CrtScreen';
 import { ExploreSearch } from './ExploreSearch';
 import { DesignEditor } from './DesignEditor';
 import { BuildEditor } from './BuildEditor';
+import { RefineDebugger } from './RefineDebugger';
 
 export function WorkflowSection() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -113,6 +114,14 @@ export function WorkflowSection() {
             ease: 'power2.inOut',
           })
           // Brief hold on Stage 03 Build
+          .to({}, { duration: 0.35 })
+          // Horizontal progression to Stage 04 Refine
+          .to(track, {
+            x: () => -window.innerWidth * 3,
+            duration: 1.15,
+            ease: 'power2.inOut',
+          })
+          // Brief hold on Stage 04 Refine
           .to({}, { duration: 0.3 });
       });
 
@@ -194,6 +203,21 @@ export function WorkflowSection() {
                 className="crt-screen--dark"
               >
                 <BuildEditor />
+              </CrtScreen>
+            </div>
+          </div>
+
+          <div
+            id="workflow-refine"
+            className="workflow-stage workflow-stage--refine"
+          >
+            <div className="workflow-refine-wrap">
+              <CrtScreen
+                stageNumber="04"
+                stageLabel="REFINE"
+                className="crt-screen--dark"
+              >
+                <RefineDebugger />
               </CrtScreen>
             </div>
           </div>

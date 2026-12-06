@@ -119,6 +119,64 @@ export function AboutSection() {
           },
         );
 
+        const identityTl = gsap.timeline({
+          scrollTrigger: {
+            trigger: '.about-identity',
+            start: 'top 78%',
+            once: true,
+          },
+        });
+
+        identityTl
+          .fromTo(
+            '.about-identity__frame',
+            { clipPath: 'inset(100% 0% 0% 0%)', scale: 0.92 },
+            {
+              clipPath: 'inset(0% 0% 0% 0%)',
+              scale: 1,
+              duration: 0.85,
+              ease: 'power3.out',
+              clearProps: 'clipPath,transform',
+            },
+          )
+          .fromTo(
+            '.about-identity__img',
+            { scale: 1.1 },
+            {
+              scale: 1,
+              duration: 0.95,
+              ease: 'power3.out',
+              clearProps: 'transform',
+            },
+            '<',
+          )
+          .fromTo(
+            '.about-identity__name--left',
+            { x: 40, opacity: 0, clipPath: 'inset(0% 0% 0% 100%)' },
+            {
+              x: 0,
+              opacity: 1,
+              clipPath: 'inset(0% 0% 0% 0%)',
+              duration: 0.75,
+              ease: 'power3.out',
+              clearProps: 'clipPath,transform',
+            },
+            '-=0.6',
+          )
+          .fromTo(
+            '.about-identity__name--right',
+            { x: -40, opacity: 0, clipPath: 'inset(0% 100% 0% 0%)' },
+            {
+              x: 0,
+              opacity: 1,
+              clipPath: 'inset(0% 0% 0% 0%)',
+              duration: 0.75,
+              ease: 'power3.out',
+              clearProps: 'clipPath,transform',
+            },
+            '<',
+          );
+
         const revealBlocks = gsap.utils.toArray<HTMLElement>('.about-reveal', section);
 
         revealBlocks.forEach((block) => {
@@ -171,6 +229,30 @@ export function AboutSection() {
       </div>
 
       <div className="about-inner">
+        <div className="about-identity" aria-label="Amir Hamja">
+          <span
+            className="about-identity__name about-identity__name--left"
+            aria-hidden="true"
+          >
+            AMIR
+          </span>
+
+          <div className="about-identity__frame">
+            <img
+              src="/assets/amir_hamja_avatar.svg"
+              alt="Amir Hamja portrait"
+              className="about-identity__img"
+            />
+          </div>
+
+          <span
+            className="about-identity__name about-identity__name--right"
+            aria-hidden="true"
+          >
+            HAMJA
+          </span>
+        </div>
+
         <div className="about-intro about-reveal">
           <div className="about-intro__heading-col">
             <p className="about-eyebrow">about —</p>

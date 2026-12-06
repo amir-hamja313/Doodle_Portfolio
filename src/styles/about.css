@@ -25,6 +25,7 @@
   width: 1px;
   background-color: var(--about-line);
   transform-origin: top center;
+
 }
 
 .about-line:nth-child(1) {
@@ -57,6 +58,56 @@
   display: flex;
   flex-direction: column;
   gap: clamp(4.5rem, 8.5vw, 7rem);
+}
+
+/* Identity composition — AMIR | [SQUARE AVATAR] | HAMJA */
+.about-identity {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(0.65rem, 3vw, 2.5rem);
+  width: 100%;
+  padding-block: clamp(1rem, 3vw, 2.5rem);
+}
+
+.about-identity__name {
+  font-family: var(--font-sans);
+  font-size: clamp(1.75rem, 7.4vw, 6.75rem);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+  color: var(--about-ink);
+  white-space: nowrap;
+  user-select: none;
+}
+
+.about-identity__name--left {
+  justify-self: end;
+  text-align: right;
+}
+
+.about-identity__name--right {
+  justify-self: start;
+  text-align: left;
+}
+
+.about-identity__frame {
+  width: clamp(7.5rem, 26vw, 20rem);
+  aspect-ratio: 1 / 1;
+  background-color: var(--bg);
+  border: 1px solid rgba(244, 242, 236, 0.24);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.about-identity__img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
 }
 
 /* Introduction block — 2-column editorial split */

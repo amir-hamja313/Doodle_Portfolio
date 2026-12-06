@@ -14,9 +14,9 @@ export function App() {
 
       mm.add('(prefers-reduced-motion: no-preference)', () => {
         gsap.to('.hero-stage', {
-          opacity: 0.42,
-          scale: 0.975,
-          y: -24,
+          opacity: 0.35,
+          scale: 0.965,
+          y: -36,
           ease: 'power2.inOut',
           scrollTrigger: {
             trigger: '#about',
@@ -25,6 +25,24 @@ export function App() {
             scrub: 0.75,
           },
         });
+
+        gsap.fromTo(
+          '#about',
+          {
+            clipPath: 'inset(7% 3.5% 0% 3.5% round 22px)',
+          },
+          {
+            clipPath: 'inset(0% 0% 0% 0% round 0px)',
+            ease: 'power2.out',
+            clearProps: 'clipPath',
+            scrollTrigger: {
+              trigger: '#about',
+              start: 'top bottom',
+              end: 'top 14%',
+              scrub: 0.7,
+            },
+          },
+        );
       });
     },
     { scope: shellRef },

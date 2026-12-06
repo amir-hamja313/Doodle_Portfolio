@@ -322,50 +322,6 @@
   }
 }
 
-/* Developer Principles — balanced 2x2 editorial grid */
-.principles-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(2rem, 4vw, 3rem) clamp(2rem, 4vw, 4.5rem);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.principle-item {
-  display: flex;
-  flex-direction: column;
-  gap: 0.65rem;
-  padding-top: 1.35rem;
-  border-top: 1px solid var(--about-rule);
-}
-
-.principle-item__num {
-  font-family: var(--font-hand);
-  font-size: 1.4rem;
-  font-weight: 600;
-  line-height: 1;
-  color: var(--accent-yellow);
-}
-
-.principle-item__title {
-  margin: 0;
-  font-family: var(--font-sans);
-  font-size: clamp(1.2rem, 1.6vw, 1.4rem);
-  font-weight: 600;
-  letter-spacing: -0.015em;
-  color: var(--about-ink);
-}
-
-.principle-item__desc {
-  margin: 0;
-  max-width: 40ch;
-  font-family: var(--font-sans);
-  font-size: clamp(1rem, 1.2vw, 1.0625rem);
-  line-height: 1.6;
-  color: var(--about-ink-muted);
-}
-
 .about-section :focus-visible {
   outline-color: var(--about-ink);
 }
@@ -400,8 +356,7 @@
     left: 90%;
   }
 
-  .stack-grid,
-  .principles-grid {
+  .stack-grid {
     grid-template-columns: 1fr;
     gap: 2rem;
   }

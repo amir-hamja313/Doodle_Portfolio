@@ -16,6 +16,7 @@ import './styles/tokens.css';
 import './styles/global.css';
 import './styles/landing.css';
 import './styles/about.css';
+import './styles/workflow.css';
 
 import { App } from './App';
 

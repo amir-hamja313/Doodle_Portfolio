@@ -1,6 +1,7 @@
 import { HeroSection } from './components/HeroSection';
 import { SiteHeader } from './components/SiteHeader';
 import { AboutSection } from './components/AboutSection';
+import { WorkflowSection } from './components/workflow/WorkflowSection';
 
 export function App() {
   return (
@@ -13,13 +14,12 @@ export function App() {
         heroSlot={
           <div className="hero-portal">
             <div className="hero-portal__content">
-              <div className="hero-area">
-                <HeroSection />
-              </div>
+              <HeroSection />
             </div>
           </div>
         }
       />
+      <WorkflowSection />
     </div>
   );
 }

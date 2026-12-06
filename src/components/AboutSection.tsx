@@ -14,12 +14,6 @@ interface TechCategory {
   items: TechItem[];
 }
 
-interface Principle {
-  number: string;
-  title: string;
-  description: string;
-}
-
 interface AboutSectionProps {
   heroSlot: ReactNode;
 }
@@ -67,29 +61,6 @@ const TECH_CATEGORIES: TechCategory[] = [
       { name: 'Postman' },
       { name: 'Linux' },
     ],
-  },
-];
-
-const PRINCIPLES: Principle[] = [
-  {
-    number: '01',
-    title: 'Curiosity',
-    description: 'Always exploring how things work.',
-  },
-  {
-    number: '02',
-    title: 'Building',
-    description: 'Learning through actual projects.',
-  },
-  {
-    number: '03',
-    title: 'Problem Solving',
-    description: 'Understanding problems before solving them.',
-  },
-  {
-    number: '04',
-    title: 'Growth',
-    description: 'Improving one project at a time.',
   },
 ];
 
@@ -372,24 +343,6 @@ export function AboutSection({ heroSlot }: AboutSectionProps) {
               </div>
             ))}
           </div>
-        </div>
-
-        <div className="about-block about-reveal">
-          <div className="about-block__header">
-            <h3 className="about-block__title">Developer Principles</h3>
-          </div>
-
-          <ul className="principles-grid">
-            {PRINCIPLES.map((principle) => (
-              <li key={principle.title} className="principle-item">
-                <span className="principle-item__num" aria-hidden="true">
-                  {principle.number}
-                </span>
-                <h4 className="principle-item__title">{principle.title}</h4>
-                <p className="principle-item__desc">{principle.description}</p>
-              </li>
-            ))}
-          </ul>
         </div>
       </div>
     </section>

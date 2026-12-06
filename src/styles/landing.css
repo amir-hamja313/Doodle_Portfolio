@@ -21,6 +21,17 @@
   will-change: transform, opacity, filter;
 }
 
+.hero-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin-top: clamp(4.25rem, 6.5vw, 5.25rem);
+  margin-inline: 10px;
+  margin-bottom: 10px;
+  outline: 2px solid #a78bfa;
+  outline-offset: 5px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero-portal {
     position: relative;
@@ -135,13 +146,11 @@
   flex: 1;
   display: flex;
   align-items: center;
-  width: min(calc(100% - 2 * var(--gutter)), var(--container-max));
+  width: 100%;
+  max-width: var(--container-max);
   margin-inline: auto;
-  margin-block: clamp(4.75rem, 8vw, 6.25rem) clamp(1.25rem, 3vw, 2.5rem);
-  padding-inline: clamp(1rem, 2.5vw, 2rem);
-  padding-block: clamp(1.5rem, 3.5vw, 2.75rem);
-  outline: 2px solid #a78bfa;
-  outline-offset: 5px;
+  padding-inline: var(--gutter);
+  padding-block: clamp(1rem, 2.5vw, 2rem);
 }
 
 .hero-grid {

@@ -13,7 +13,9 @@ export function App() {
         heroSlot={
           <div className="hero-portal">
             <div className="hero-portal__content">
-              <HeroSection />
+              <div className="hero-area">
+                <HeroSection />
+              </div>
             </div>
           </div>
         }

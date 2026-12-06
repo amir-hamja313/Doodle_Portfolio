@@ -3,11 +3,21 @@ import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { DoodleAvatar } from './DoodleAvatar';
 
+const HERO_TITLES = [
+  'ENGINEER',
+  'DEVELOPER',
+  'BUILDER',
+  'PROBLEM SOLVER',
+  'PROGRAMMER',
+  'CREATOR',
+  'TECH ENTHUSIAST',
+  'SYSTEM THINKER',
+  'INNOVATOR',
+  'EXPLORER',
+] as const;
+
 const HERO_COPY = {
   note: "hey, I'm Amir Hamja —",
-  lineOne: 'Engineer',
-  lineTwo: 'Developer',
-  lineThree: 'Problem solver',
   subtitle:
     "Building things, learning constantly and exploring what's possible with technology.",
 } as const;
@@ -32,21 +42,30 @@ export function HeroSection() {
           });
         }
 
-        const tl = gsap.timeline({
+        const words = gsap.utils.toArray<HTMLElement>('.hero-title__word');
+        if (words.length > 0) {
+          gsap.set(words, { opacity: 0, y: 22, filter: 'blur(12px)' });
+          gsap.set(words[0], { opacity: 1, y: 0, filter: 'blur(0px)' });
+        }
+
+        const introTl = gsap.timeline({
           defaults: { ease: 'power3.out' },
         });
 
-        tl.from('.hero-note', {
-          y: 12,
-          opacity: 0,
-          duration: 0.4,
-        })
+        introTl
+          .from('.hero-note', {
+            y: 12,
+            opacity: 0,
+            duration: 0.4,
+          })
           .from(
-            '.hero-title__inner',
+            '.hero-title__rotator',
             {
-              yPercent: 110,
+              y: 18,
+              opacity: 0,
+              filter: 'blur(10px)',
               duration: 0.65,
-              stagger: 0.1,
+              clearProps: 'filter,transform',
             },
             '-=0.22',
           )
@@ -61,7 +80,7 @@ export function HeroSection() {
           );
 
         if (underline && underlineLength > 0) {
-          tl.to(
+          introTl.to(
             underline,
             {
               strokeDashoffset: 0,
@@ -72,7 +91,7 @@ export function HeroSection() {
           );
         }
 
-        tl.from(
+        introTl.from(
           '.hero-doodle',
           {
             scale: 0.75,
@@ -83,6 +102,43 @@ export function HeroSection() {
           },
           '-=0.25',
         );
+
+        if (words.length > 1) {
+          const cycleTl = gsap.timeline({
+            repeat: -1,
+            delay: 1.6,
+          });
+
+          words.forEach((currentWord, index) => {
+            const nextWord = words[(index + 1) % words.length];
+
+            cycleTl
+              .to(currentWord, {
+                opacity: 0,
+                y: -20,
+                filter: 'blur(12px)',
+                duration: 0.55,
+                ease: 'power2.inOut',
+              })
+              .set(nextWord, {
+                opacity: 0,
+                y: 22,
+                filter: 'blur(12px)',
+              }, '<')
+              .to(
+                nextWord,
+                {
+                  opacity: 1,
+                  y: 0,
+                  filter: 'blur(0px)',
+                  duration: 0.65,
+                  ease: 'power3.out',
+                },
+                '<+0.12',
+              )
+              .to({}, { duration: 2.0 });
+          });
+        }
       });
     },
     { scope: heroRef },
@@ -109,31 +165,33 @@ export function HeroSection() {
           <p className="hero-note">{HERO_COPY.note}</p>
 
           <h1 id="hero-heading" className="hero-title" tabIndex={-1}>
-            <span className="hero-title__line">
-              <span className="hero-title__inner">{HERO_COPY.lineOne}</span>
+            <span className="visually-hidden">
+              Engineer, Developer, Builder, Problem Solver
             </span>
-            <span className="hero-title__line">
-              <span className="hero-title__inner">{HERO_COPY.lineTwo}</span>
-            </span>
-            <span className="hero-title__line hero-title__line--secondary">
-              <span className="hero-title__inner">
-                <span className="hero-title__emphasis">
-                  {HERO_COPY.lineThree}
-                  <svg
-                    className="hero-underline"
-                    viewBox="0 0 220 22"
-                    preserveAspectRatio="none"
-                    aria-hidden="true"
-                  >
-                    <path
-                      ref={underlineRef}
-                      className="hero-underline__path"
-                      d="M4,15 C55,6 135,5 216,13"
-                    />
-                  </svg>
+            <span className="hero-title__rotator" aria-hidden="true">
+              {HERO_TITLES.map((title, index) => (
+                <span
+                  key={title}
+                  className={`hero-title__word${
+                    index === 0 ? ' hero-title__word--initial' : ''
+                  }`}
+                >
+                  {title}
                 </span>
-              </span>
+              ))}
             </span>
+            <svg
+              className="hero-underline"
+              viewBox="0 0 220 22"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <path
+                ref={underlineRef}
+                className="hero-underline__path"
+                d="M4,15 C55,6 135,5 216,13"
+              />
+            </svg>
           </h1>
 
           <span className="hero-doodle hero-heading-note" aria-hidden="true">

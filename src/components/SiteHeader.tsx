@@ -23,12 +23,21 @@ export function SiteHeader() {
     const updateActiveSection = () => {
       const workflowTrigger = ScrollTrigger.getById('workflow-stage-01');
       if (workflowTrigger) {
-        if (workflowTrigger.progress > 0.72) {
+        if (workflowTrigger.progress > 0.51) {
           setInAbout(true);
           return;
         }
-        if (workflowTrigger.progress > 0.4) {
+        if (workflowTrigger.progress > 0.24) {
           setInAbout(false);
+          return;
+        }
+      }
+
+      const buildEl = document.getElementById('workflow-build');
+      if (buildEl && window.innerWidth <= 820) {
+        const buildRect = buildEl.getBoundingClientRect();
+        if (buildRect.top <= 80) {
+          setInAbout(true);
           return;
         }
       }

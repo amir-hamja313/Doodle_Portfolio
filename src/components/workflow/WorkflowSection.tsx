@@ -5,6 +5,7 @@ import { useGSAP } from '@gsap/react';
 import { CrtScreen } from './CrtScreen';
 import { ExploreSearch } from './ExploreSearch';
 import { DesignEditor } from './DesignEditor';
+import { BuildEditor } from './BuildEditor';
 
 export function WorkflowSection() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -102,7 +103,17 @@ export function WorkflowSection() {
               ease: 'none',
             },
             '<+0.35',
-          );
+          )
+          // Brief hold on Stage 02 Design
+          .to({}, { duration: 0.35 })
+          // Horizontal progression to Stage 03 Build
+          .to(track, {
+            x: () => -window.innerWidth * 2,
+            duration: 1.15,
+            ease: 'power2.inOut',
+          })
+          // Brief hold on Stage 03 Build
+          .to({}, { duration: 0.3 });
       });
 
       mm.add('(max-width: 820px) and (prefers-reduced-motion: no-preference)', () => {
@@ -168,6 +179,21 @@ export function WorkflowSection() {
                 stageDescription="Next, I shape the layout, hierarchy, and visual rhythm—iterating directly until the interface feels effortless."
               >
                 <DesignEditor />
+              </CrtScreen>
+            </div>
+          </div>
+
+          <div
+            id="workflow-build"
+            className="workflow-stage workflow-stage--build"
+          >
+            <div className="workflow-build-wrap">
+              <CrtScreen
+                stageNumber="03"
+                stageLabel="BUILD"
+                className="crt-screen--dark"
+              >
+                <BuildEditor />
               </CrtScreen>
             </div>
           </div>

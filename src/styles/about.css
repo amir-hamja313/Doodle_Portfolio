@@ -4,9 +4,19 @@
   z-index: 2;
   background-color: var(--about-bg);
   color: var(--about-ink);
-  padding-block: clamp(5.5rem, 10vw, 8.5rem) clamp(6rem, 11vw, 9.5rem);
-  padding-inline: var(--gutter);
+  padding-bottom: clamp(6rem, 11vw, 9.5rem);
   isolation: isolate;
+}
+
+.about-identity-stage {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-inline: var(--gutter);
+  overflow: hidden;
 }
 
 /* Full-height vertical background lines — aligned to architectural gutters */
@@ -55,6 +65,8 @@
   width: 100%;
   max-width: var(--container-max);
   margin-inline: auto;
+  padding-inline: var(--gutter);
+  padding-top: clamp(3rem, 6vw, 5rem);
   display: flex;
   flex-direction: column;
   gap: clamp(4.5rem, 8.5vw, 7rem);
@@ -62,12 +74,33 @@
 
 /* Identity composition — AMIR | [SQUARE AVATAR] | HAMJA */
 .about-identity {
+  position: relative;
+  z-index: 4;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
   gap: clamp(0.65rem, 3vw, 2.5rem);
   width: 100%;
-  padding-block: clamp(1rem, 3vw, 2.5rem);
+  max-width: var(--container-max);
+  margin-inline: auto;
+  pointer-events: none;
+}
+
+.about-identity__frame {
+  pointer-events: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-identity-stage {
+    height: auto;
+    flex-direction: column;
+    padding-inline: 0;
+  }
+
+  .about-identity {
+    padding-inline: var(--gutter);
+    padding-block: clamp(4rem, 8vw, 6rem) 1rem;
+  }
 }
 
 .about-identity__name {

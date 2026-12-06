@@ -1,4 +1,5 @@
 import { useRef } from 'react';
+import type { ReactNode } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
@@ -17,6 +18,10 @@ interface Principle {
   number: string;
   title: string;
   description: string;
+}
+
+interface AboutSectionProps {
+  heroSlot: ReactNode;
 }
 
 const TECH_CATEGORIES: TechCategory[] = [
@@ -90,13 +95,17 @@ const PRINCIPLES: Principle[] = [
 
 const VERTICAL_LINE_COUNT = 5;
 
-export function AboutSection() {
+export function AboutSection({ heroSlot }: AboutSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const frameRef = useRef<HTMLDivElement>(null);
 
   useGSAP(
     () => {
       const section = sectionRef.current;
-      if (!section) return;
+      const stage = stageRef.current;
+      const frame = frameRef.current;
+      if (!section || !stage || !frame) return;
 
       const mm = gsap.matchMedia();
 
@@ -113,69 +122,133 @@ export function AboutSection() {
             ease: 'power3.inOut',
             scrollTrigger: {
               trigger: section,
-              start: 'top 82%',
+              start: 'top+=120 top',
               once: true,
             },
           },
         );
 
-        const identityTl = gsap.timeline({
+        const getClipToSquare = () => {
+          const vw = window.innerWidth;
+          const vh = window.innerHeight;
+          const rect = frame.getBoundingClientRect();
+          const top = Math.max(0, Math.round(rect.top));
+          const right = Math.max(0, Math.round(vw - rect.right));
+          const bottom = Math.max(0, Math.round(vh - rect.bottom));
+          const left = Math.max(0, Math.round(rect.left));
+          return `inset(${top}px ${right}px ${bottom}px ${left}px round 2px)`;
+        };
+
+        const getHeroScale = () => {
+          const vw = window.innerWidth;
+          const vh = window.innerHeight;
+          const rect = frame.getBoundingClientRect();
+          const base = Math.min(vw, vh);
+          return base > 0 ? (rect.width / base) * 0.92 : 0.3;
+        };
+
+        gsap.set('.about-identity__frame', { opacity: 0 });
+        gsap.set('.about-identity__img', {
+          opacity: 0,
+          scale: 1.08,
+          clipPath: 'inset(100% 0% 0% 0%)',
+          filter: 'blur(6px)',
+        });
+        gsap.set('.about-identity__name--left', {
+          opacity: 0,
+          x: 42,
+          clipPath: 'inset(0% 0% 0% 100%)',
+        });
+        gsap.set('.about-identity__name--right', {
+          opacity: 0,
+          x: -42,
+          clipPath: 'inset(0% 100% 0% 0%)',
+        });
+
+        const seqTl = gsap.timeline({
           scrollTrigger: {
-            trigger: '.about-identity',
-            start: 'top 78%',
-            once: true,
+            id: 'about-identity-seq',
+            trigger: stage,
+            start: 'top top',
+            end: '+=185%',
+            pin: true,
+            scrub: 0.65,
+            invalidateOnRefresh: true,
+            anticipatePin: 1,
           },
         });
 
-        identityTl
+        // Stage 1: Entire homepage shrinks proportionally into the central square mask
+        seqTl
           .fromTo(
+            '.hero-portal',
+            { clipPath: 'inset(0px 0px 0px 0px round 0px)' },
+            {
+              clipPath: getClipToSquare,
+              duration: 1.2,
+              ease: 'power2.inOut',
+            },
+          )
+          .to(
+            '.hero-portal__content',
+            {
+              scale: getHeroScale,
+              duration: 1.2,
+              ease: 'power2.inOut',
+            },
+            '<',
+          )
+          .to(
             '.about-identity__frame',
-            { clipPath: 'inset(100% 0% 0% 0%)', scale: 0.92 },
             {
-              clipPath: 'inset(0% 0% 0% 0%)',
-              scale: 1,
-              duration: 0.85,
-              ease: 'power3.out',
-              clearProps: 'clipPath,transform',
+              opacity: 1,
+              duration: 0.25,
+              ease: 'none',
             },
+            '-=0.25',
           )
-          .fromTo(
-            '.about-identity__img',
-            { scale: 1.1 },
-            {
-              scale: 1,
-              duration: 0.95,
-              ease: 'power3.out',
-              clearProps: 'transform',
-            },
-            '<',
-          )
-          .fromTo(
+          // Stage 2: Brief settle while homepage rests completely inside the square
+          .to({}, { duration: 0.22 })
+          // Stage 3: Homepage exits the square, then new avatar reveals inside the same frame
+          .to('.hero-portal__content', {
+            opacity: 0,
+            filter: 'blur(6px)',
+            duration: 0.35,
+            ease: 'power2.in',
+          })
+          .to('.about-identity__img', {
+            opacity: 1,
+            scale: 1,
+            clipPath: 'inset(0% 0% 0% 0%)',
+            filter: 'blur(0px)',
+            duration: 0.65,
+            ease: 'power3.out',
+          })
+          .set('.hero-portal', { pointerEvents: 'none' })
+          // Stage 4: AMIR and HAMJA flank the square frame to settle the final composition
+          .to(
             '.about-identity__name--left',
-            { x: 40, opacity: 0, clipPath: 'inset(0% 0% 0% 100%)' },
             {
-              x: 0,
               opacity: 1,
+              x: 0,
               clipPath: 'inset(0% 0% 0% 0%)',
-              duration: 0.75,
+              duration: 0.55,
               ease: 'power3.out',
-              clearProps: 'clipPath,transform',
             },
-            '-=0.6',
+            '-=0.35',
           )
-          .fromTo(
+          .to(
             '.about-identity__name--right',
-            { x: -40, opacity: 0, clipPath: 'inset(0% 100% 0% 0%)' },
             {
-              x: 0,
               opacity: 1,
+              x: 0,
               clipPath: 'inset(0% 0% 0% 0%)',
-              duration: 0.75,
+              duration: 0.55,
               ease: 'power3.out',
-              clearProps: 'clipPath,transform',
             },
             '<',
-          );
+          )
+          .to({}, { duration: 0.2 });
 
         const revealBlocks = gsap.utils.toArray<HTMLElement>('.about-reveal', section);
 
@@ -228,7 +301,9 @@ export function AboutSection() {
         ))}
       </div>
 
-      <div className="about-inner">
+      <div ref={stageRef} className="about-identity-stage">
+        {heroSlot}
+
         <div className="about-identity" aria-label="Amir Hamja">
           <span
             className="about-identity__name about-identity__name--left"
@@ -237,7 +312,7 @@ export function AboutSection() {
             AMIR
           </span>
 
-          <div className="about-identity__frame">
+          <div ref={frameRef} className="about-identity__frame">
             <img
               src="/assets/amir_hamja_avatar.svg"
               alt="Amir Hamja portrait"
@@ -252,7 +327,9 @@ export function AboutSection() {
             HAMJA
           </span>
         </div>
+      </div>
 
+      <div className="about-inner">
         <div className="about-intro about-reveal">
           <div className="about-intro__heading-col">
             <p className="about-eyebrow">about —</p>

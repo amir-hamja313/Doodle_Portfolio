@@ -4,19 +4,32 @@
   flex-direction: column;
 }
 
-.hero-stage {
+.hero-portal {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background-color: var(--bg);
+  overflow: hidden;
+}
+
+.hero-portal__content {
+  width: 100%;
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  background-color: var(--bg);
-  position: relative;
-  z-index: 1;
+  transform-origin: center center;
+  will-change: transform, opacity, filter;
 }
 
-@media (min-height: 640px) {
-  .hero-stage {
-    position: sticky;
-    top: 0;
+@media (prefers-reduced-motion: reduce) {
+  .hero-portal {
+    position: relative;
+    inset: auto;
+    z-index: 1;
+  }
+
+  .hero-portal__content {
+    will-change: auto;
   }
 }
 

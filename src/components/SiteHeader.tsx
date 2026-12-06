@@ -1,5 +1,6 @@
 import type { MouseEvent } from 'react';
 import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 interface NavItem {
   label: string;
@@ -28,9 +29,14 @@ export function SiteHeader() {
     if (prefersReducedMotion) return;
 
     event.preventDefault();
+    const target =
+      href === '#top'
+        ? 0
+        : (ScrollTrigger.getById('about-identity-seq')?.end ?? href);
+
     gsap.to(window, {
-      duration: 0.95,
-      scrollTo: { y: href === '#top' ? 0 : href, autoKill: true },
+      duration: 1.05,
+      scrollTo: { y: target, autoKill: true },
       ease: 'power3.inOut',
     });
   };

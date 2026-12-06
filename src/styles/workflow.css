@@ -1,28 +1,74 @@
-/* My Workflow — Stage 01: Explore (Full-Screen CRT Section) */
+/* My Workflow — Stage 01: Explore & Stage 02: Design (Full-Screen CRT Section) */
 .workflow-section {
   position: relative;
   z-index: 2;
-  height: 240dvh;
+  height: 360dvh;
   background-color: var(--about-bg);
   color: var(--ink);
 }
 
-.workflow-track {
+.workflow-viewport {
   position: sticky;
   top: 0;
   height: 100dvh;
-  display: flex;
   width: 100%;
   overflow: hidden;
 }
 
+.workflow-track {
+  display: flex;
+  width: 200vw;
+  height: 100dvh;
+  will-change: transform;
+}
+
 .workflow-stage {
   position: relative;
-  flex: 0 0 100%;
-  width: 100%;
+  flex: 0 0 100vw;
+  width: 100vw;
   height: 100dvh;
   display: flex;
   flex-direction: column;
+}
+
+.workflow-design-wrap {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.crt-screen--dark {
+  background-color: #141418;
+  color: var(--about-ink);
+}
+
+.crt-screen--dark .crt-stage-badge {
+  color: var(--about-ink-muted);
+}
+
+.crt-screen--dark .crt-stage-badge__num {
+  color: var(--accent-lavender);
+}
+
+.crt-screen--dark .crt-stage-note {
+  color: var(--about-ink-muted);
+}
+
+.crt-stage-note {
+  position: absolute;
+  left: var(--gutter);
+  bottom: clamp(1rem, 2.5vw, 1.75rem);
+  z-index: 10;
+  margin: 0;
+  max-width: 44ch;
+  font-family: var(--font-hand);
+  font-size: clamp(1rem, 1.4vw, 1.2rem);
+  line-height: 1.3;
+  color: #5f6368;
+  pointer-events: none;
 }
 
 .workflow-heading {
@@ -361,12 +407,22 @@
     min-height: 100dvh;
   }
 
-  .workflow-track {
+  .workflow-viewport {
     position: relative;
     height: auto;
+    overflow: visible;
+  }
+
+  .workflow-track {
+    flex-direction: column;
+    width: 100%;
+    height: auto;
+    will-change: auto;
   }
 
   .workflow-stage {
+    flex: none;
+    width: 100%;
     height: auto;
     min-height: 100dvh;
   }
@@ -378,5 +434,435 @@
 
   .workflow-explore-wrap {
     will-change: auto;
+  }
+}
+
+@media (max-width: 820px) {
+  .workflow-section {
+    height: auto;
+  }
+
+  .workflow-viewport {
+    position: relative;
+    height: auto;
+    overflow: visible;
+  }
+
+  .workflow-track {
+    flex-direction: column;
+    width: 100%;
+    height: auto;
+    will-change: auto;
+  }
+
+  .workflow-stage {
+    flex: none;
+    width: 100%;
+    height: auto;
+    min-height: 100dvh;
+  }
+}
+
+/* =========================================================
+   Stage 02: Design — Simplified Figma-Inspired Editor UI
+   ========================================================= */
+.design-editor {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding-top: clamp(5.5rem, 9vw, 6.5rem);
+  padding-inline: var(--gutter);
+  padding-bottom: clamp(3rem, 6vw, 4.25rem);
+  background-color: #16161a;
+  color: #e4e4e7;
+  font-family: var(--font-sans);
+  user-select: none;
+}
+
+.design-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.55rem 0.9rem;
+  background-color: #202026;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px 10px 0 0;
+  font-size: 0.78rem;
+}
+
+.design-toolbar__tools {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.design-tool-btn {
+  width: 1.65rem;
+  height: 1.65rem;
+  display: grid;
+  place-items: center;
+  border-radius: 5px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #a1a1aa;
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
+.design-tool-btn.is-active {
+  background-color: #6d4aff;
+  color: #ffffff;
+}
+
+.design-toolbar__file {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-weight: 500;
+  color: #f4f4f5;
+}
+
+.design-toolbar__variant {
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background-color: rgba(167, 139, 250, 0.16);
+  color: #c4b5fd;
+  font-size: 0.7rem;
+}
+
+.design-toolbar__zoom {
+  color: #a1a1aa;
+  font-variant-numeric: tabular-nums;
+}
+
+.design-workspace {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 11.5rem minmax(0, 1fr) 13rem;
+  min-height: 26rem;
+  background-color: #18181d;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 0;
+  border-radius: 0 0 10px 10px;
+  overflow: hidden;
+}
+
+.design-sidebar {
+  padding: 0.85rem 0.75rem;
+  background-color: #1d1d23;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.design-sidebar--left {
+  border-right: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.design-sidebar--right {
+  border-left: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.design-panel-title {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #a1a1aa;
+}
+
+.design-layers-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.design-layer-item {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.38rem 0.5rem;
+  border-radius: 5px;
+  font-size: 0.78rem;
+  color: #d4d4d8;
+}
+
+.design-layer-item.is-selected {
+  background-color: rgba(109, 74, 255, 0.22);
+  color: #ffffff;
+}
+
+.design-layer-item__kind {
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: #8b8b96;
+  min-width: 2.1rem;
+}
+
+.design-layer-item.is-selected .design-layer-item__kind {
+  color: #c4b5fd;
+}
+
+.design-canvas {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background-color: #131317;
+  overflow: hidden;
+}
+
+.design-frame {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
+  overflow: visible;
+}
+
+.design-frame.is-selected,
+.design-form.is-selected,
+.design-login-heading.is-selected,
+.design-login-components.is-selected {
+  outline: 1.5px solid #6d4aff;
+  outline-offset: 3px;
+}
+
+.design-handles {
+  position: absolute;
+  inset: -4px;
+  pointer-events: none;
+}
+
+.design-handle {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  background-color: #ffffff;
+  border: 1.5px solid #6d4aff;
+}
+
+.design-handle--tl { top: -3px; left: -3px; }
+.design-handle--tr { top: -3px; right: -3px; }
+.design-handle--bl { bottom: -3px; left: -3px; }
+.design-handle--br { bottom: -3px; right: -3px; }
+
+.design-guides {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.design-guide {
+  position: absolute;
+  background-color: rgba(244, 63, 94, 0.72);
+}
+
+.design-guide--v {
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+}
+
+.design-guide--h {
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+}
+
+.design-split-panel {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  bottom: 14px;
+  width: 38%;
+  border-radius: 10px;
+  padding: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.45rem;
+  transform-origin: right center;
+}
+
+.design-split-panel__dot {
+  width: 1.35rem;
+  height: 1.35rem;
+  border-radius: 50%;
+  background-color: rgba(109, 74, 255, 0.35);
+}
+
+.design-split-panel__line {
+  height: 6px;
+  width: 82%;
+  border-radius: 999px;
+  background-color: rgba(23, 23, 23, 0.14);
+}
+
+.design-split-panel__line--short {
+  width: 54%;
+}
+
+.design-form {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+}
+
+.design-login-heading {
+  margin: 0;
+  font-family: var(--font-sans);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+.design-login-components {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.design-login-input {
+  width: 100%;
+  padding-inline: 0.7rem;
+  display: flex;
+  align-items: center;
+  background-color: #ffffff;
+  border: 1px solid #d1d5db;
+  font-size: 0.75rem;
+  color: #9ca3af;
+}
+
+.design-login-button {
+  width: 100%;
+  display: grid;
+  place-items: center;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+/* Right Properties Panel */
+.design-prop-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.35rem;
+}
+
+.design-prop-cell {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.28rem 0.45rem;
+  background-color: rgba(255, 255, 255, 0.04);
+  border-radius: 4px;
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.design-prop-cell span {
+  color: #71717a;
+}
+
+.design-prop-cell strong {
+  font-weight: 500;
+  color: #f4f4f5;
+}
+
+.design-prop-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.design-prop-label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #71717a;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.design-prop-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: #a1a1aa;
+}
+
+.design-prop-row strong {
+  font-weight: 500;
+  color: #e4e4e7;
+}
+
+.design-prop-swatch-row {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.74rem;
+  color: #e4e4e7;
+}
+
+.design-prop-swatch {
+  width: 0.85rem;
+  height: 0.85rem;
+  border-radius: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  flex-shrink: 0;
+}
+
+.design-cursor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 18px;
+  height: 22px;
+  z-index: 20;
+  pointer-events: none;
+  opacity: 0;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.45));
+}
+
+@media (max-width: 960px) {
+  .design-workspace {
+    grid-template-columns: minmax(0, 1fr) 11.5rem;
+  }
+
+  .design-sidebar--left {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .design-workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .design-sidebar--right {
+    display: none;
+  }
+
+  .design-frame {
+    transform: scale(0.76);
+    transform-origin: center center;
+  }
+
+  .design-toolbar__variant {
+    display: none;
   }
 }

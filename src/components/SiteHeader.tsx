@@ -22,9 +22,24 @@ export function SiteHeader() {
   useEffect(() => {
     const updateActiveSection = () => {
       const workflowTrigger = ScrollTrigger.getById('workflow-stage-01');
-      if (workflowTrigger && workflowTrigger.progress > 0.56) {
-        setInAbout(false);
-        return;
+      if (workflowTrigger) {
+        if (workflowTrigger.progress > 0.72) {
+          setInAbout(true);
+          return;
+        }
+        if (workflowTrigger.progress > 0.4) {
+          setInAbout(false);
+          return;
+        }
+      }
+
+      const designEl = document.getElementById('workflow-design');
+      if (designEl && window.innerWidth <= 820) {
+        const designRect = designEl.getBoundingClientRect();
+        if (designRect.top <= 80) {
+          setInAbout(true);
+          return;
+        }
       }
 
       const workflowEl = document.getElementById('workflow');

@@ -4,22 +4,25 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import { CrtScreen } from './CrtScreen';
 import { ExploreSearch } from './ExploreSearch';
+import { DesignEditor } from './DesignEditor';
 
 export function WorkflowSection() {
   const sectionRef = useRef<HTMLElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
 
   useGSAP(
     () => {
       const section = sectionRef.current;
+      const track = trackRef.current;
       const stage = stageRef.current;
       const heading = headingRef.current;
-      if (!section || !stage || !heading) return;
+      if (!section || !track || !stage || !heading) return;
 
       const mm = gsap.matchMedia();
 
-      mm.add('(prefers-reduced-motion: no-preference)', () => {
+      mm.add('(min-width: 821px) and (prefers-reduced-motion: no-preference)', () => {
         const getStartX = () =>
           Math.max(0, (stage.clientWidth - heading.offsetWidth) / 2 - heading.offsetLeft);
 
@@ -28,7 +31,6 @@ export function WorkflowSection() {
 
         const getTargetScale = () => {
           const vw = window.innerWidth;
-          if (vw <= 640) return 0.32;
           if (vw <= 1024) return 0.25;
           return 0.2;
         };
@@ -42,9 +44,8 @@ export function WorkflowSection() {
 
         gsap.set('.workflow-explore-wrap', {
           opacity: 0,
-          scaleX: 0.82,
-          scaleY: 0.72,
-          clipPath: 'inset(18% 16% 18% 16% round 120px / 90px)',
+          scale: 0.9,
+          clipPath: 'inset(18% 16% 18% 16% round 16px)',
         });
 
         const tl = gsap.timeline({
@@ -68,31 +69,55 @@ export function WorkflowSection() {
         })
           // Brief pause once heading is settled before Phase 2 starts
           .to({}, { duration: 0.12 })
-          // Phase 2: Barrel-distorted CRT bulge expands sequentially into full viewport
+          // Phase 2: Explore expands sequentially into the full viewport space
           .to('.workflow-explore-wrap', {
             opacity: 1,
-            scaleX: 1.03,
-            scaleY: 1.015,
-            clipPath: 'inset(2.5% 2% 2.5% 2% round 54px / 42px)',
-            duration: 0.65,
-            ease: 'power2.out',
-          })
-          .to('.workflow-explore-wrap', {
-            scaleX: 1,
-            scaleY: 1,
+            scale: 1,
             clipPath: 'inset(0% 0% 0% 0% round 0px)',
-            duration: 0.45,
+            duration: 1.0,
             ease: 'power3.out',
           })
           .to(
             heading,
             {
               color: '#171717',
-              duration: 0.45,
+              duration: 0.4,
               ease: 'none',
             },
-            '<-0.35',
+            '<+0.15',
+          )
+          // Brief hold on Stage 01 Explore
+          .to({}, { duration: 0.25 })
+          // Horizontal progression to Stage 02 Design
+          .to(track, {
+            x: () => -window.innerWidth,
+            duration: 1.15,
+            ease: 'power2.inOut',
+          })
+          .to(
+            heading,
+            {
+              color: '#F4F2EC',
+              duration: 0.35,
+              ease: 'none',
+            },
+            '<+0.35',
           );
+      });
+
+      mm.add('(max-width: 820px) and (prefers-reduced-motion: no-preference)', () => {
+        gsap.set(heading, {
+          x: 0,
+          y: 0,
+          scale: 0.3,
+          color: '#171717',
+        });
+
+        gsap.set('.workflow-explore-wrap', {
+          opacity: 1,
+          scale: 1,
+          clipPath: 'inset(0% 0% 0% 0% round 0px)',
+        });
       });
 
       return () => {
@@ -113,20 +138,38 @@ export function WorkflowSection() {
       className="workflow-section"
       aria-labelledby="workflow-heading"
     >
-      <div className="workflow-track">
-        <div ref={stageRef} className="workflow-stage workflow-stage--explore">
-          <h2 id="workflow-heading" ref={headingRef} className="workflow-heading">
-            MY WORKFLOW
-          </h2>
+      <div className="workflow-viewport">
+        <h2 id="workflow-heading" ref={headingRef} className="workflow-heading">
+          MY WORKFLOW
+        </h2>
 
-          <div className="workflow-explore-wrap">
-            <CrtScreen
-              stageNumber="01"
-              stageLabel="EXPLORE"
-              stageDescription="I start by asking questions and digging into how things actually work. Most projects begin right here, chasing curiosity down a rabbit hole."
-            >
-              <ExploreSearch />
-            </CrtScreen>
+        <div ref={trackRef} className="workflow-track">
+          <div ref={stageRef} className="workflow-stage workflow-stage--explore">
+            <div className="workflow-explore-wrap">
+              <CrtScreen
+                stageNumber="01"
+                stageLabel="EXPLORE"
+                stageDescription="I start by asking questions and digging into how things actually work. Most projects begin right here, chasing curiosity down a rabbit hole."
+              >
+                <ExploreSearch />
+              </CrtScreen>
+            </div>
+          </div>
+
+          <div
+            id="workflow-design"
+            className="workflow-stage workflow-stage--design"
+          >
+            <div className="workflow-design-wrap">
+              <CrtScreen
+                stageNumber="02"
+                stageLabel="DESIGN"
+                className="crt-screen--dark"
+                stageDescription="Next, I shape the layout, hierarchy, and visual rhythm—iterating directly until the interface feels effortless."
+              >
+                <DesignEditor />
+              </CrtScreen>
+            </div>
           </div>
         </div>
       </div>

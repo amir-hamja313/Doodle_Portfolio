@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 interface CrtScreenProps {
   stageNumber: string;
   stageLabel: string;
+  stageDescription?: string;
   children: ReactNode;
   className?: string;
 }
@@ -10,6 +11,7 @@ interface CrtScreenProps {
 export function CrtScreen({
   stageNumber,
   stageLabel,
+  stageDescription,
   children,
   className,
 }: CrtScreenProps) {
@@ -24,6 +26,9 @@ export function CrtScreen({
       </div>
 
       <div className="crt-content">{children}</div>
+      {stageDescription ? (
+        <p className="crt-stage-note">{stageDescription}</p>
+      ) : null}
       <div className="crt-scanlines" aria-hidden="true" />
       <div className="crt-noise" aria-hidden="true" />
       <div className="crt-vignette" aria-hidden="true" />

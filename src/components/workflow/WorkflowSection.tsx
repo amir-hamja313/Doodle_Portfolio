@@ -111,7 +111,11 @@ export function WorkflowSection() {
           </h2>
 
           <div className="workflow-explore-wrap">
-            <CrtScreen stageNumber="01" stageLabel="EXPLORE">
+            <CrtScreen
+              stageNumber="01"
+              stageLabel="EXPLORE"
+              stageDescription="I start by asking questions and digging into how things actually work. Most projects begin right here, chasing curiosity down a rabbit hole."
+            >
               <ExploreSearch />
             </CrtScreen>
           </div>

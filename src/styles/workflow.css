@@ -811,8 +811,8 @@
 .sneaker-shoe {
   position: absolute;
   left: 50%;
-  top: 53%;
-  transform: translate(-52%, -46%);
+  top: 56%;
+  translate: -52% -48%;
   width: clamp(11.5rem, 25vw, 22rem);
   z-index: 3;
   pointer-events: none;

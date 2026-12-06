@@ -51,11 +51,9 @@ export function WorkflowSection() {
             id: 'workflow-stage-01',
             trigger: section,
             start: 'top top',
-            end: '+=135%',
-            pin: true,
-            scrub: 0.6,
+            end: 'bottom bottom',
+            scrub: 0.55,
             invalidateOnRefresh: true,
-            anticipatePin: 1,
           },
         });
 

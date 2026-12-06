@@ -1,49 +1,79 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import gsap from 'gsap';
 import {
-  PARTICLE_ENGINE_CODE,
-  PARTICLE_PHASE_LABELS,
-  PARTICLE_PHASE_LINE_HIGHLIGHT,
-  PARTICLE_SOURCE_IMAGE,
-  type ParticleLogLine,
-  type ParticlePhase,
+  ALL_BUILD_FILE_IDS,
+  BUILD_FILES,
+  BUILD_SEQUENCE,
+  type BuildFileId,
+  type BuildPhaseNumber,
 } from '../../data/buildStory';
-import {
-  detectDeviceProfile,
-  remapTargets,
-  renderParticlesToBuffer,
-  sampleImageToBuffers,
-  scatterBuffers,
-  type ParticleBuffers,
-} from './particleEngine';
 
 interface Token {
   text: string;
   kind: 'plain' | 'keyword' | 'control' | 'string' | 'number' | 'comment' | 'type' | 'fn' | 'punct';
 }
 
-const KEYWORDS = new Set(['const', 'let', 'function', 'if', 'for', 'new', 'true', 'false']);
-const CONTROL_WORDS = new Set(['if', 'for', 'return']);
+const KEYWORDS = new Set([
+  'import',
+  'from',
+  'export',
+  'const',
+  'let',
+  'async',
+  'await',
+  'function',
+  'return',
+  'if',
+  'new',
+  'try',
+  'catch',
+  'throw',
+  'true',
+  'false',
+]);
+
+const CONTROL_WORDS = new Set([
+  'import',
+  'from',
+  'export',
+  'return',
+  'if',
+  'await',
+  'try',
+  'catch',
+  'throw',
+]);
+
 const TYPE_WORDS = new Set([
-  'Float32Array',
-  'Uint32Array',
-  'window',
-  'canvas',
-  'ctx',
-  'offscreenCtx',
-  'Math',
-  'frameBuf',
-  'imageData',
+  'mongoose',
+  'bcrypt',
+  'jwt',
+  'Router',
+  'User',
+  'Sneaker',
+  'express',
+  'cors',
+  'Error',
+  'Number',
+  'String',
+  'process',
+  'console',
+  'res',
+  'req',
+  'next',
 ]);
 
 function tokenizeLine(line: string): Token[] {
   if (!line) return [{ text: ' ', kind: 'plain' }];
-  if (line.trimStart().startsWith('//')) {
+
+  const trimmed = line.trimStart();
+  if (trimmed.startsWith('//')) {
     return [{ text: line, kind: 'comment' }];
   }
 
   const tokens: Token[] = [];
   const pattern =
-    /('(?:\\.|[^'])*'|"(?:\\.|[^"])*"|\b\d+(?:\.\d+)?\b|\b[A-Za-z_][A-Za-z0-9_]*\b|[{}()[\].,:;=<>/!?+\-&|]+)/g;
+    /('(?:\\.|[^'])*'|"(?:\\.|[^"])*"|`(?:\\.|[^`])*`|\b\d+(?:\.\d+)?\b|\b[A-Za-z_][A-Za-z0-9_]*\b|[{}()[\].,:;=<>/!?+\-&|]+)/g;
 
   let lastIndex = 0;
   let match: RegExpExecArray | null;
@@ -52,9 +82,11 @@ function tokenizeLine(line: string): Token[] {
     if (match.index > lastIndex) {
       tokens.push({ text: line.slice(lastIndex, match.index), kind: 'plain' });
     }
+
     const value = match[0];
-    const ch = value[0];
-    if (ch === "'" || ch === '"') {
+    const firstChar = value[0];
+
+    if (firstChar === "'" || firstChar === '"' || firstChar === '`') {
       tokens.push({ text: value, kind: 'string' });
     } else if (/^\d/.test(value)) {
       tokens.push({ text: value, kind: 'number' });
@@ -73,12 +105,14 @@ function tokenizeLine(line: string): Token[] {
     } else {
       tokens.push({ text: value, kind: 'punct' });
     }
+
     lastIndex = pattern.lastIndex;
   }
 
   if (lastIndex < line.length) {
     tokens.push({ text: line.slice(lastIndex), kind: 'plain' });
   }
+
   return tokens;
 }
 
@@ -99,46 +133,36 @@ function usePrefersReducedMotion(): boolean {
   return reduced;
 }
 
+function buildCompletedContents(): Partial<Record<BuildFileId, string>> {
+  const result: Partial<Record<BuildFileId, string>> = {};
+  for (const id of ALL_BUILD_FILE_IDS) {
+    result[id] = BUILD_FILES[id].code;
+  }
+  return result;
+}
+
 export function BuildEditor() {
   const reducedMotion = usePrefersReducedMotion();
 
   const rootRef = useRef<HTMLDivElement>(null);
-  const canvasWrapRef = useRef<HTMLDivElement>(null);
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const terminalBodyRef = useRef<HTMLDivElement>(null);
+  const cursorRef = useRef<HTMLDivElement>(null);
+  const explorerRef = useRef<HTMLElement>(null);
+  const codeAreaRef = useRef<HTMLDivElement>(null);
+  const fileRowRefs = useRef<Partial<Record<BuildFileId, HTMLButtonElement | null>>>({});
 
   const hasStartedRef = useRef(false);
-  const phaseRef = useRef<ParticlePhase>('loading');
-  const buffersRef = useRef<ParticleBuffers | null>(null);
-  const imageDataRef = useRef<ImageData | null>(null);
-  const frameBufRef = useRef<Uint32Array | null>(null);
-  const bufSizeRef = useRef({ width: 0, height: 0, dpr: 1, particleSize: 2 });
-
-  const pointerRef = useRef({
-    x: 0,
-    y: 0,
-    active: false,
-    userControlling: false,
-  });
 
   const [isVisible, setIsVisible] = useState(false);
-  const [phase, setPhase] = useState<ParticlePhase>(reducedMotion ? 'complete' : 'loading');
-  const [particleCount, setParticleCount] = useState(0);
-  const [dprValue, setDprValue] = useState(1);
-  const [frameMs, setFrameMs] = useState('0.0');
-  const [logs, setLogs] = useState<ParticleLogLine[]>([]);
+  const [phase, setPhase] = useState<BuildPhaseNumber>(1);
+  const [phaseLabel, setPhaseLabel] = useState('Phase 1/5: Database Models');
+  const [revealedFiles, setRevealedFiles] = useState<BuildFileId[]>([]);
+  const [openTabs, setOpenTabs] = useState<BuildFileId[]>([]);
+  const [activeFile, setActiveFile] = useState<BuildFileId>('src/models/User.js');
+  const [fileContents, setFileContents] = useState<Partial<Record<BuildFileId, string>>>({});
+  const [typingFile, setTypingFile] = useState<BuildFileId | null>(null);
+  const [focusArea, setFocusArea] = useState<'explorer' | 'editor'>('editor');
+  const [isComplete, setIsComplete] = useState(false);
 
-  const codeLines = useMemo(() => PARTICLE_ENGINE_CODE.split('\n'), []);
-  const activeCodeLine = PARTICLE_PHASE_LINE_HIGHLIGHT[phase];
-
-  const appendLog = (kind: ParticleLogLine['kind'], text: string) => {
-    setLogs((prev) => [
-      ...prev,
-      { id: `log-${prev.length + 1}-${text.slice(0, 8)}`, kind, text },
-    ]);
-  };
-
-  // Trigger once when Stage 03 becomes active
   useEffect(() => {
     const el = rootRef.current;
     if (!el) return;
@@ -157,100 +181,33 @@ export function BuildEditor() {
     return () => observer.disconnect();
   }, []);
 
-  // Scroll terminal to latest line
   useEffect(() => {
-    const el = terminalBodyRef.current;
-    if (!el) return;
+    if (!reducedMotion) return;
+    hasStartedRef.current = true;
+    if (cursorRef.current) {
+      gsap.set(cursorRef.current, { opacity: 0 });
+    }
+  }, [reducedMotion]);
+
+  useEffect(() => {
+    const el = codeAreaRef.current;
+    if (!el || !typingFile) return;
     el.scrollTop = el.scrollHeight;
-  }, [logs]);
+  }, [fileContents, typingFile]);
 
-  // Size canvas & reallocate pixel buffer on resize / orientation change
   useEffect(() => {
-    const wrap = canvasWrapRef.current;
-    const canvas = canvasRef.current;
-    if (!wrap || !canvas) return;
-
-    const syncCanvasSize = () => {
-      const rect = wrap.getBoundingClientRect();
-      if (rect.width < 20 || rect.height < 20) return;
-
-      const profile = detectDeviceProfile();
-      const pixelW = Math.max(1, Math.round(rect.width * profile.dpr));
-      const pixelH = Math.max(1, Math.round(rect.height * profile.dpr));
-
-      if (
-        bufSizeRef.current.width === pixelW &&
-        bufSizeRef.current.height === pixelH
-      ) {
-        return;
-      }
-
-      canvas.width = pixelW;
-      canvas.height = pixelH;
-
-      const ctx = canvas.getContext('2d', { alpha: true });
-      if (!ctx) return;
-
-      const imageData = ctx.createImageData(pixelW, pixelH);
-      imageDataRef.current = imageData;
-      frameBufRef.current = new Uint32Array(imageData.data.buffer);
-      const particleSize = profile.isMobile
-        ? profile.dpr > 1
-          ? 2
-          : 2
-        : profile.dpr > 1
-          ? 3
-          : 2;
-
-      bufSizeRef.current = {
-        width: pixelW,
-        height: pixelH,
-        dpr: profile.dpr,
-        particleSize,
-      };
-      setDprValue(profile.dpr);
-
-      const buffers = buffersRef.current;
-      if (buffers) {
-        const snap =
-          phaseRef.current === 'sampling' || phaseRef.current === 'complete';
-        remapTargets(buffers, pixelW, pixelH, snap);
-        if (snap && frameBufRef.current) {
-          renderParticlesToBuffer(
-            frameBufRef.current,
-            pixelW,
-            pixelH,
-            buffers,
-            particleSize,
-          );
-          ctx.putImageData(imageData, 0, 0);
-        }
-      }
-    };
-
-    syncCanvasSize();
-    const ro = new ResizeObserver(syncCanvasSize);
-    ro.observe(wrap);
-    window.addEventListener('orientationchange', syncCanvasSize);
-
-    return () => {
-      ro.disconnect();
-      window.removeEventListener('orientationchange', syncCanvasSize);
-    };
-  }, []);
-
-  // Main deterministic finite particle reconstruction sequence
-  useEffect(() => {
-    if (!isVisible || hasStartedRef.current) return;
+    if (reducedMotion || !isVisible || hasStartedRef.current) return;
     hasStartedRef.current = true;
 
     let cancelled = false;
-    let rafId = 0;
-    let isPausedByHidden = document.hidden;
     const timers = new Set<number>();
 
     const wait = (ms: number) =>
       new Promise<void>((resolve) => {
+        if (ms <= 0) {
+          resolve();
+          return;
+        }
         const id = window.setTimeout(() => {
           timers.delete(id);
           resolve();
@@ -258,292 +215,164 @@ export function BuildEditor() {
         timers.add(id);
       });
 
-    const drawStaticFrame = () => {
-      const canvas = canvasRef.current;
-      const ctx = canvas?.getContext('2d', { alpha: true });
-      const buffers = buffersRef.current;
-      const frameBuf = frameBufRef.current;
-      const imageData = imageDataRef.current;
-      const { width, height, particleSize } = bufSizeRef.current;
-      if (!ctx || !buffers || !frameBuf || !imageData || width <= 0) return;
+    const moveCursorTo = (target: 'explorer' | 'editor', file?: BuildFileId) => {
+      const root = rootRef.current;
+      const cursor = cursorRef.current;
+      if (!root || !cursor) return;
 
-      renderParticlesToBuffer(frameBuf, width, height, buffers, particleSize);
-      ctx.putImageData(imageData, 0, 0);
+      const rootRect = root.getBoundingClientRect();
+      let destX = rootRect.width * 0.52;
+      let destY = rootRect.height * 0.42;
+
+      if (target === 'explorer') {
+        const row = file ? fileRowRefs.current[file] : explorerRef.current;
+        if (row) {
+          const r = row.getBoundingClientRect();
+          destX = r.left - rootRect.left + Math.min(r.width * 0.62, 110);
+          destY = r.top - rootRect.top + r.height * 0.55;
+        }
+      } else if (target === 'editor' && codeAreaRef.current) {
+        const r = codeAreaRef.current.getBoundingClientRect();
+        destX = r.left - rootRect.left + r.width * 0.44;
+        destY = r.top - rootRect.top + Math.min(r.height * 0.42, 160);
+      }
+
+      gsap.to(cursor, {
+        x: destX,
+        y: destY,
+        opacity: 1,
+        duration: 0.42,
+        ease: 'power2.inOut',
+      });
     };
 
-    const stopRaf = () => {
-      if (rafId) {
-        cancelAnimationFrame(rafId);
-        rafId = 0;
-      }
-    };
-
-    // Adaptive performance tracking
-    let avgFrameMs = 8;
-    let slowStreak = 0;
-    let metricCounter = 0;
-    let lastSimTime = performance.now();
-
-    const tick = (now: number) => {
-      if (cancelled || isPausedByHidden || phaseRef.current === 'complete') {
-        rafId = 0;
-        return;
+    const run = async () => {
+      const cursor = cursorRef.current;
+      const root = rootRef.current;
+      if (cursor && root) {
+        gsap.set(cursor, {
+          x: root.clientWidth * 0.46,
+          y: root.clientHeight * 0.48,
+          opacity: 0,
+        });
       }
 
-      const workStart = performance.now();
-      const dtScale = Math.min(2, Math.max(0.5, (now - lastSimTime) / 16.67));
-      lastSimTime = now;
+      for (const step of BUILD_SEQUENCE) {
+        if (cancelled) return;
 
-      const buffers = buffersRef.current;
-      const frameBuf = frameBufRef.current;
-      const imageData = imageDataRef.current;
-      const canvas = canvasRef.current;
-      const ctx = canvas?.getContext('2d', { alpha: true });
-      const { width, height, particleSize } = bufSizeRef.current;
-
-      if (buffers && frameBuf && imageData && ctx && width > 0) {
-        const count = buffers.activeCount;
-        const currentPhase = phaseRef.current;
-        const ptr = pointerRef.current;
-        const radius = Math.min(width, height) * 0.22;
-        const radiusSq = radius * radius;
-
-        // Subtle deterministic sweep during interactive phase if user is not touching
-        if (currentPhase === 'interactive' && !ptr.userControlling) {
-          const t = (now * 0.0022) % (Math.PI * 2);
-          ptr.x = width * (0.5 + 0.28 * Math.cos(t));
-          ptr.y = height * (0.5 + 0.16 * Math.sin(t * 2));
-          ptr.active = true;
-        }
-
-        const isAttracting = currentPhase === 'reconstructing';
-        const isScattering = currentPhase === 'scattering' || currentPhase === 'interactive';
-        const attractK = 0.085 * dtScale;
-        const damping = isAttracting ? 0.82 : 0.94;
-
-        for (let i = 0; i < count; i += 1) {
-          let vx = buffers.vx[i];
-          let vy = buffers.vy[i];
-          let x = buffers.px[i];
-          let y = buffers.py[i];
-
-          if (ptr.active && (currentPhase === 'interactive' || currentPhase === 'reconstructing')) {
-            const dx = x - ptr.x;
-            const dy = y - ptr.y;
-            const distSq = dx * dx + dy * dy;
-            if (distSq < radiusSq && distSq > 1) {
-              const dist = Math.sqrt(distSq);
-              const push = (1 - distSq / radiusSq) * 9.5 * dtScale;
-              vx += (dx / dist) * push;
-              vy += (dy / dist) * push;
-            }
-          }
-
-          if (isAttracting) {
-            vx = (vx + (buffers.tx[i] - x) * attractK) * damping;
-            vy = (vy + (buffers.ty[i] - y) * attractK) * damping;
-          } else if (isScattering) {
-            vx *= damping;
-            vy *= damping;
-            // Bounce softly off canvas bounds while scattered
-            if (x < 4 || x > width - 4) vx = -vx * 0.85;
-            if (y < 4 || y > height - 4) vy = -vy * 0.85;
-          }
-
-          x += vx * dtScale;
-          y += vy * dtScale;
-
-          buffers.vx[i] = vx;
-          buffers.vy[i] = vy;
-          buffers.px[i] = x;
-          buffers.py[i] = y;
-        }
-
-        renderParticlesToBuffer(frameBuf, width, height, buffers, particleSize);
-        ctx.putImageData(imageData, 0, 0);
-      }
-
-      const workMs = performance.now() - workStart;
-      avgFrameMs = avgFrameMs * 0.88 + workMs * 0.12;
-      metricCounter += 1;
-      if (metricCounter % 12 === 0) {
-        setFrameMs(avgFrameMs.toFixed(1));
-      }
-
-      // Adaptive downscale if device struggles (> 22ms JS/Canvas frame budget)
-      if (workMs > 22) {
-        slowStreak += 1;
-        if (slowStreak >= 10 && buffersRef.current) {
-          const profile = detectDeviceProfile();
-          const nextCount = Math.max(
-            profile.minParticles,
-            Math.floor(buffersRef.current.activeCount * 0.78),
+        if (step.type === 'phase') {
+          setPhase(step.phase);
+          setPhaseLabel(step.label);
+          await wait(step.pauseMs);
+        } else if (step.type === 'reveal-file') {
+          setRevealedFiles((prev) =>
+            prev.includes(step.file) ? prev : [...prev, step.file],
           );
-          if (nextCount < buffersRef.current.activeCount) {
-            buffersRef.current.activeCount = nextCount;
-            setParticleCount(nextCount);
-            appendLog('metric', `[perf] Adapted active particles -> ${nextCount}`);
+          await wait(step.pauseMs);
+        } else if (step.type === 'focus') {
+          setFocusArea(step.target);
+          moveCursorTo(step.target, step.file);
+          if (step.file) {
+            const targetFile = step.file;
+            setOpenTabs((prev) =>
+              prev.includes(targetFile) ? prev : [...prev, targetFile],
+            );
+            setActiveFile(targetFile);
+            setFileContents((prev) =>
+              prev[targetFile] !== undefined ? prev : { ...prev, [targetFile]: '' },
+            );
           }
-          slowStreak = 0;
+          await wait(step.pauseMs);
+        } else if (step.type === 'type-code') {
+          const fullCode = BUILD_FILES[step.file].code;
+          setTypingFile(step.file);
+          setActiveFile(step.file);
+
+          let index = 0;
+          while (index < fullCode.length && !cancelled) {
+            const chunk = fullCode[index] === '\n' ? 1 : 4;
+            index = Math.min(fullCode.length, index + chunk);
+            const slice = fullCode.slice(0, index);
+            setFileContents((prev) => ({ ...prev, [step.file]: slice }));
+            await wait(step.charIntervalMs);
+          }
+
+          setTypingFile(null);
+          await wait(step.pauseMs);
         }
-      } else {
-        slowStreak = 0;
       }
 
-      rafId = requestAnimationFrame(tick);
-    };
+      if (cancelled) return;
 
-    const handleVisibility = () => {
-      isPausedByHidden = document.hidden;
-      if (isPausedByHidden) {
-        stopRaf();
-      } else if (
-        !cancelled &&
-        phaseRef.current !== 'loading' &&
-        phaseRef.current !== 'sampling' &&
-        phaseRef.current !== 'complete' &&
-        !rafId
-      ) {
-        lastSimTime = performance.now();
-        rafId = requestAnimationFrame(tick);
+      setIsComplete(true);
+      setTypingFile(null);
+      setPhaseLabel('Build Complete · API Ready');
+      if (cursorRef.current) {
+        gsap.to(cursorRef.current, {
+          opacity: 0,
+          duration: 0.45,
+          ease: 'power2.out',
+        });
       }
     };
 
-    document.addEventListener('visibilitychange', handleVisibility);
-
-    const runSequence = async () => {
-      const profile = detectDeviceProfile();
-      setDprValue(profile.dpr);
-
-      if (!reducedMotion) {
-        appendLog('command', 'npm run sim:reconstruct');
-        appendLog('info', `[img] Loading sneaker-source.png (DPR ${profile.dpr}x)`);
-      }
-
-      const img = await new Promise<HTMLImageElement>((resolve, reject) => {
-        const image = new Image();
-        image.crossOrigin = 'anonymous';
-        image.onload = () => resolve(image);
-        image.onerror = () => reject(new Error('Image load failed'));
-        image.src = PARTICLE_SOURCE_IMAGE;
-      }).catch(() => null);
-
-      if (cancelled || !img) return;
-
-      const { width, height } = bufSizeRef.current;
-      const safeW = Math.max(300, width);
-      const safeH = Math.max(200, height);
-      const buffers = sampleImageToBuffers(img, safeW, safeH, profile.targetParticles);
-      buffersRef.current = buffers;
-      setParticleCount(buffers.activeCount);
-
-      if (reducedMotion) {
-        phaseRef.current = 'complete';
-        setPhase('complete');
-        remapTargets(buffers, safeW, safeH, true);
-        drawStaticFrame();
-        setLogs([
-          { id: 'rm-1', kind: 'command', text: 'npm run sim:reconstruct' },
-          {
-            id: 'rm-2',
-            kind: 'info',
-            text: `[sample] Extracted ${buffers.activeCount} target pixels`,
-          },
-          {
-            id: 'rm-3',
-            kind: 'success',
-            text: '✓ Reconstruction complete (reduced-motion static state)',
-          },
-        ]);
-        return;
-      }
-
-      // 2. Sampled preview
-      phaseRef.current = 'sampling';
-      setPhase('sampling');
-      drawStaticFrame();
-      appendLog(
-        'metric',
-        `[sample] Extracted ${buffers.activeCount} particles (${profile.isMobile ? 'mobile' : 'desktop'} budget)`,
-      );
-      await wait(850);
-      if (cancelled) return;
-
-      // 3. Scatter particles
-      phaseRef.current = 'scattering';
-      setPhase('scattering');
-      scatterBuffers(buffers, safeW, safeH);
-      appendLog('info', `[sim] Scattered ${buffers.activeCount} typed-array particles`);
-      lastSimTime = performance.now();
-      if (!isPausedByHidden) {
-        rafId = requestAnimationFrame(tick);
-      }
-      await wait(1150);
-      if (cancelled) return;
-
-      // 4. Interactive pointer force field
-      phaseRef.current = 'interactive';
-      setPhase('interactive');
-      appendLog('info', '[input] Pointer repulsion active (mouse / touch)');
-      await wait(2400);
-      if (cancelled) return;
-
-      // 5. Reconstruct image
-      pointerRef.current.active = false;
-      phaseRef.current = 'reconstructing';
-      setPhase('reconstructing');
-      appendLog('info', '[sim] Converging velocities to target positions...');
-      await wait(2300);
-      if (cancelled) return;
-
-      // 6. Hold completed image indefinitely & stop rAF
-      phaseRef.current = 'complete';
-      setPhase('complete');
-      stopRaf();
-      remapTargets(buffers, bufSizeRef.current.width || safeW, bufSizeRef.current.height || safeH, true);
-      drawStaticFrame();
-      appendLog('success', '✓ Reconstruction complete — rAF stopped, holding frame');
-    };
-
-    void runSequence();
+    void run();
 
     return () => {
       cancelled = true;
-      stopRaf();
-      document.removeEventListener('visibilitychange', handleVisibility);
       timers.forEach((id) => window.clearTimeout(id));
       timers.clear();
     };
   }, [isVisible, reducedMotion]);
 
-  const updatePointerCoords = (clientX: number, clientY: number, isActive: boolean) => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const rect = canvas.getBoundingClientRect();
-    const scaleX = canvas.width / Math.max(1, rect.width);
-    const scaleY = canvas.height / Math.max(1, rect.height);
-    pointerRef.current.x = (clientX - rect.left) * scaleX;
-    pointerRef.current.y = (clientY - rect.top) * scaleY;
-    pointerRef.current.active = isActive;
-    pointerRef.current.userControlling = isActive;
+  const effectivePhase = reducedMotion ? 5 : phase;
+  const effectivePhaseLabel = reducedMotion ? 'Build Complete · API Ready' : phaseLabel;
+  const effectiveRevealedFiles = reducedMotion ? ALL_BUILD_FILE_IDS : revealedFiles;
+  const effectiveOpenTabs = reducedMotion ? ALL_BUILD_FILE_IDS : openTabs;
+  const effectiveActiveFile = reducedMotion ? 'src/server.js' : activeFile;
+  const effectiveFileContents = useMemo(
+    () => (reducedMotion ? buildCompletedContents() : fileContents),
+    [reducedMotion, fileContents],
+  );
+  const effectiveTypingFile = reducedMotion ? null : typingFile;
+  const effectiveIsComplete = reducedMotion || isComplete;
+
+  const activeSpec = BUILD_FILES[effectiveActiveFile];
+  const activeCode = effectiveFileContents[effectiveActiveFile] ?? '';
+  const codeLines = useMemo(() => activeCode.split('\n'), [activeCode]);
+
+  const handleSelectFile = (fileId: BuildFileId) => {
+    if (!effectiveRevealedFiles.includes(fileId)) return;
+    setOpenTabs((prev) => (prev.includes(fileId) ? prev : [...prev, fileId]));
+    setActiveFile(fileId);
+    if (codeAreaRef.current) {
+      codeAreaRef.current.scrollTop = 0;
+    }
   };
+
+  const explorerItems: Array<{ id: BuildFileId; label: string }> = [
+    { id: 'src/models/User.js', label: 'models/User.js' },
+    { id: 'src/models/Sneaker.js', label: 'models/Sneaker.js' },
+    { id: 'src/middleware/auth.js', label: 'middleware/auth.js' },
+    { id: 'src/routes/auth.js', label: 'routes/auth.js' },
+    { id: 'src/routes/orders.js', label: 'routes/orders.js' },
+    { id: 'src/server.js', label: 'server.js' },
+  ];
 
   return (
     <div
       ref={rootRef}
-      className={`build-editor${phase === 'complete' ? ' is-complete' : ''}`}
-      aria-label="Particle image reconstruction engineering workspace"
+      className={`build-editor${effectiveIsComplete ? ' is-complete' : ''}`}
+      aria-label="Full-screen VS Code Node.js and Express build simulation"
     >
       {/* Top title bar */}
       <div className="build-titlebar">
-        <span className="build-titlebar__workspace">
-          particle-reconstruct — Visual Studio Code
-        </span>
-        <span className="build-titlebar__phase">{PARTICLE_PHASE_LABELS[phase]}</span>
+        <span className="build-titlebar__workspace">cloud-sneaker-api — Visual Studio Code</span>
+        <span className="build-titlebar__phase">{effectivePhaseLabel}</span>
       </div>
 
-      {/* Main Workbench: Left Code+Terminal, Right Particle Canvas */}
-      <div className="build-workbench build-workbench--particle">
+      {/* Main Workbench */}
+      <div className="build-workbench">
         {/* Activity Bar */}
         <aside className="build-activity-bar" aria-label="Activity bar">
           <div className="build-activity-icon is-active" title="Explorer">
@@ -552,34 +381,120 @@ export function BuildEditor() {
               <polyline points="14 2 14 8 20 8" />
             </svg>
           </div>
-          <div className="build-activity-icon" title="Canvas 2D Profiler">
+          <div className="build-activity-icon" title="Search">
             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.6">
-              <polygon points="7 5 19 12 7 19 7 5" />
+              <circle cx="11" cy="11" r="7" />
+              <line x1="20" y1="20" x2="16.5" y2="16.5" />
             </svg>
+          </div>
+          <div className="build-activity-icon" title="Source Control">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.6">
+              <circle cx="6" cy="6" r="2.5" />
+              <circle cx="18" cy="18" r="2.5" />
+              <circle cx="6" cy="18" r="2.5" />
+              <path d="M6 8.5v7M8.5 6H15a3 3 0 0 1 3 3v6.5" />
+            </svg>
+            {effectiveRevealedFiles.length > 0 && (
+              <span className="build-activity-badge">{effectiveRevealedFiles.length}</span>
+            )}
           </div>
         </aside>
 
-        {/* Code + Terminal Pane */}
-        <div className="build-code-pane">
-          <div className="build-tabs" role="tablist" aria-label="Open files">
-            <div role="tab" aria-selected="true" className="build-tab is-active">
-              <span className="build-tab__name">particleEngine.ts</span>
-            </div>
+        {/* File Explorer (sidebar on desktop, touchable horizontal strip on mobile) */}
+        <aside
+          ref={explorerRef}
+          className={`build-explorer${focusArea === 'explorer' ? ' is-focused' : ''}`}
+          aria-label="Explorer"
+        >
+          <div className="build-explorer__header">EXPLORER</div>
+          <div className="build-explorer__root">
+            <span className="build-chevron" aria-hidden="true">
+              ▾
+            </span>
+            <span>CLOUD-SNEAKER-API</span>
           </div>
 
-          <div className="build-code-area build-code-area--compact">
+          <div className="build-explorer__tree">
+            <div className="build-tree-folder">
+              <span className="build-chevron" aria-hidden="true">
+                ▾
+              </span>
+              <span>src</span>
+            </div>
+            {explorerItems
+              .filter((item) => effectiveRevealedFiles.includes(item.id))
+              .map((item) => (
+                <button
+                  key={item.id}
+                  ref={(el) => {
+                    fileRowRefs.current[item.id] = el;
+                  }}
+                  type="button"
+                  onClick={() => handleSelectFile(item.id)}
+                  className={`build-tree-file${effectiveActiveFile === item.id ? ' is-active' : ''}`}
+                >
+                  <span className="build-file-badge build-file-badge--js">JS</span>
+                  <span className="build-tree-file__name">{item.label}</span>
+                </button>
+              ))}
+          </div>
+        </aside>
+
+        {/* Code Editor Column */}
+        <div className="build-main-col">
+          <div className="build-tabs" role="tablist" aria-label="Open files">
+            {effectiveOpenTabs.map((tabId) => {
+              const spec = BUILD_FILES[tabId];
+              const isTabActive = effectiveActiveFile === tabId;
+              const isTabTyping = effectiveTypingFile === tabId;
+
+              return (
+                <button
+                  key={tabId}
+                  type="button"
+                  role="tab"
+                  aria-selected={isTabActive}
+                  onClick={() => handleSelectFile(tabId)}
+                  className={`build-tab${isTabActive ? ' is-active' : ''}`}
+                >
+                  <span className="build-tab__name">{spec.name}</span>
+                  {isTabTyping ? (
+                    <span className="build-tab__dot" aria-label="Unsaved changes" />
+                  ) : null}
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="build-breadcrumbs" aria-label="File path">
+            {activeSpec.breadcrumb.map((part, idx) => (
+              <span key={part} className="build-breadcrumb">
+                {idx > 0 && (
+                  <span className="build-breadcrumb__sep" aria-hidden="true">
+                    ›
+                  </span>
+                )}
+                <span>{part}</span>
+              </span>
+            ))}
+          </div>
+
+          <div
+            ref={codeAreaRef}
+            className={`build-code-area${focusArea === 'editor' ? ' is-focused' : ''}`}
+          >
             <div className="build-code-lines">
-              {codeLines.map((line, idx) => {
-                const lineNum = idx + 1;
-                const isHighlighted = lineNum === activeCodeLine;
+              {codeLines.map((line, index) => {
+                const isLastLine = index === codeLines.length - 1;
                 const tokens = tokenizeLine(line);
+
                 return (
                   <div
-                    key={lineNum}
-                    className={`build-code-row${isHighlighted ? ' is-active-line' : ''}`}
+                    key={index}
+                    className={`build-code-row${isLastLine && effectiveTypingFile === effectiveActiveFile ? ' is-active-line' : ''}`}
                   >
                     <span className="build-line-num" aria-hidden="true">
-                      {lineNum}
+                      {index + 1}
                     </span>
                     <code className="build-line-text">
                       {tokens.map((token, tokenIdx) => (
@@ -587,76 +502,14 @@ export function BuildEditor() {
                           {token.text}
                         </span>
                       ))}
+                      {isLastLine && !effectiveIsComplete && effectiveTypingFile === effectiveActiveFile && (
+                        <span className="build-caret" aria-hidden="true" />
+                      )}
                     </code>
                   </div>
                 );
               })}
             </div>
-          </div>
-
-          <section className="build-terminal build-terminal--compact" aria-label="Simulation output">
-            <div className="build-terminal__header">
-              <div className="build-terminal__tabs">
-                <span className="build-terminal__tab is-active">TERMINAL</span>
-              </div>
-              <span className="build-terminal__shell">canvas2d — worker</span>
-            </div>
-            <div ref={terminalBodyRef} className="build-terminal__body">
-              {logs.map((line) => (
-                <div key={line.id} className={`build-term-line build-term-line--${line.kind}`}>
-                  {line.kind === 'command' && (
-                    <span className="build-term-prompt">~/sim $ </span>
-                  )}
-                  <span>{line.text}</span>
-                </div>
-              ))}
-            </div>
-          </section>
-        </div>
-
-        {/* Primary Focus: Live Particle Reconstruction Canvas */}
-        <div ref={canvasWrapRef} className="build-canvas-stage">
-          <div className="build-canvas-hud">
-            <span className="build-canvas-pill">
-              {particleCount.toLocaleString()} particles
-            </span>
-            <span className="build-canvas-pill">DPR {dprValue}x</span>
-            <span className="build-canvas-pill">{frameMs} ms</span>
-          </div>
-
-          <canvas
-            ref={canvasRef}
-            className="build-particle-canvas"
-            onPointerDown={(e) => {
-              e.currentTarget.setPointerCapture(e.pointerId);
-              updatePointerCoords(e.clientX, e.clientY, true);
-            }}
-            onPointerMove={(e) => {
-              if (e.pointerType === 'mouse' || e.buttons > 0) {
-                updatePointerCoords(e.clientX, e.clientY, true);
-              }
-            }}
-            onPointerUp={(e) => {
-              if (e.currentTarget.hasPointerCapture(e.pointerId)) {
-                e.currentTarget.releasePointerCapture(e.pointerId);
-              }
-              pointerRef.current.userControlling = false;
-              pointerRef.current.active = false;
-            }}
-            onPointerCancel={() => {
-              pointerRef.current.userControlling = false;
-              pointerRef.current.active = false;
-            }}
-            onPointerLeave={() => {
-              pointerRef.current.userControlling = false;
-              pointerRef.current.active = false;
-            }}
-          />
-
-          <div className="build-canvas-hint">
-            {phase === 'complete'
-              ? 'Reconstruction complete · TypedArray Canvas 2D'
-              : 'Touch or drag across canvas to repel particles'}
           </div>
         </div>
       </div>
@@ -665,15 +518,30 @@ export function BuildEditor() {
       <footer className="build-statusbar">
         <div className="build-statusbar__left">
           <span className="build-status-item build-status-item--remote">main*</span>
-          <span className="build-status-item">
-            {particleCount.toLocaleString()} particles · DPR {dprValue}x
+          <span className="build-status-item">0 errors</span>
+          <span className="build-status-item build-status-item--phase">
+            Phase {effectivePhase}/5
           </span>
         </div>
         <div className="build-statusbar__right">
-          <span className="build-status-item">{PARTICLE_PHASE_LABELS[phase]}</span>
-          <span className="build-status-item">Canvas 2D</span>
+          <span className="build-status-item">JavaScript</span>
+          <span className="build-status-item">UTF-8</span>
+          <span className="build-status-item">LF</span>
         </div>
       </footer>
+
+      {/* Simulated Cursor (hides permanently on completion) */}
+      <div ref={cursorRef} className="build-cursor" aria-hidden="true">
+        <svg viewBox="0 0 20 24" width="18" height="22" fill="none">
+          <path
+            d="M3 2L17 12.5L10.2 13.6L13.4 20.5L10.7 21.8L7.5 14.9L3 18.8V2Z"
+            fill="#ffffff"
+            stroke="#18181b"
+            strokeWidth="1.4"
+            strokeLinejoin="round"
+          />
+        </svg>
+      </div>
     </div>
   );
 }

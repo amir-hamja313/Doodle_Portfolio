@@ -1246,12 +1246,34 @@
 /* =========================================================
    Stage 03: Build — Full-Screen VS Code-Inspired Editor
    ========================================================= */
+.workflow-stage--build .crt-screen {
+  height: 100dvh;
+  min-height: 100dvh;
+}
+
+.workflow-stage--build .crt-content {
+  flex: 1;
+  min-height: 0;
+}
+
+.workflow-stage--build .crt-stage-note {
+  position: static;
+  flex-shrink: 0;
+  max-width: 100%;
+  padding: 0.65rem var(--gutter) clamp(0.75rem, 2dvh, 1.1rem);
+  background-color: #181818;
+  border-top: 1px solid #2b2b2b;
+  font-size: clamp(0.78rem, 1.05vw, 0.88rem);
+  line-height: 1.45;
+  color: var(--about-ink-muted);
+}
+
 .build-editor {
   position: relative;
   flex: 1;
   width: 100%;
-  height: 100dvh;
-  min-height: 100dvh;
+  height: 100%;
+  min-height: 0;
   padding-top: var(--workflow-content-top);
   display: flex;
   flex-direction: column;
@@ -1404,14 +1426,14 @@
   align-items: center;
   gap: 0.45rem;
   width: 100%;
-  padding: 0.24rem 0.7rem 0.24rem 1.75rem;
+  padding: 0.28rem 0.7rem 0.28rem 1.75rem;
   border: 0;
   background: transparent;
   text-align: left;
   font-family: inherit;
   font-size: 0.75rem;
   color: #9da5b4;
-  cursor: default;
+  cursor: pointer;
 }
 
 .build-tree-file--root {
@@ -1476,11 +1498,14 @@
   align-items: center;
   gap: 0.45rem;
   padding: 0 0.9rem;
+  border: 0;
   border-right: 1px solid #2b2b2b;
   background-color: #181818;
+  font-family: inherit;
   font-size: 0.76rem;
   color: #8b949e;
   white-space: nowrap;
+  cursor: pointer;
 }
 
 .build-tab.is-active {
@@ -1525,6 +1550,7 @@
   min-height: 0;
   overflow-y: auto;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   padding: 0.65rem 0;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
   font-size: clamp(0.75rem, 0.92vw, 0.84rem);
@@ -1747,13 +1773,14 @@
 
 @media (max-width: 820px) {
   .build-editor {
-    height: 100dvh;
-    min-height: 100dvh;
+    height: 100%;
+    min-height: 0;
+    flex: 1;
   }
 
   .build-workbench {
     grid-template-columns: 1fr;
-    grid-template-rows: auto minmax(12rem, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
   }
 
   .build-activity-bar {
@@ -1761,18 +1788,59 @@
   }
 
   .build-explorer {
-    max-height: 7.5rem;
+    max-height: none;
     border-right: 0;
     border-bottom: 1px solid #2b2b2b;
+    overflow: visible;
+  }
+
+  .build-explorer__header,
+  .build-explorer__root,
+  .build-tree-folder {
+    display: none;
+  }
+
+  .build-explorer__tree {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.42rem 0.65rem;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .build-explorer__tree::-webkit-scrollbar {
+    display: none;
+  }
+
+  .build-tree-file {
+    width: auto;
+    flex-shrink: 0;
+    padding: 0.32rem 0.6rem;
+    border-radius: 5px;
+    background-color: rgba(255, 255, 255, 0.04);
+    font-size: 0.74rem;
+  }
+
+  .build-tree-file.is-active {
+    background-color: rgba(109, 74, 255, 0.24);
+  }
+
+  .build-tab {
+    padding: 0.42rem 0.75rem;
+    font-size: 0.74rem;
   }
 
   .build-code-area {
     overflow-x: auto;
-    font-size: 0.74rem;
+    font-size: 0.8rem;
+    line-height: 1.62;
   }
 
-  .build-terminal {
-    height: 9rem;
+  .build-line-num {
+    width: 2rem;
+    padding-right: 0.65rem;
   }
 
   .build-statusbar__right .build-status-item:not(:first-child) {

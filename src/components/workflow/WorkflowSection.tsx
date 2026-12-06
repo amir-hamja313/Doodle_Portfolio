@@ -252,6 +252,7 @@ export function WorkflowSection() {
                 stageNumber="03"
                 stageLabel="BUILD"
                 className="crt-screen--dark"
+                stageDescription="From design to backend—building the Node.js & Express API, JWT authentication, Mongoose models, and order logic that power the sneaker storefront."
               >
                 <BuildEditor />
               </CrtScreen>

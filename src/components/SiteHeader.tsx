@@ -104,6 +104,7 @@ export function SiteHeader() {
         ? 0
         : (ScrollTrigger.getById('about-identity-seq')?.end ?? href);
 
+    gsap.killTweensOf(window);
     gsap.to(window, {
       duration: 1.05,
       scrollTo: { y: target, autoKill: true },

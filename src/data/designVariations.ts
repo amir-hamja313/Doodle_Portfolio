@@ -1,141 +1,146 @@
-export type SelectedLayerId =
+export type SneakerLayerId =
   | 'frame'
-  | 'form'
-  | 'heading'
-  | 'components'
-  | null;
+  | 'header'
+  | 'background'
+  | 'clouds'
+  | 'typography'
+  | 'sneaker'
+  | 'controls';
 
-export interface LoginVariation {
-  id: 'A' | 'B' | 'C';
+export interface SneakerLayerMeta {
+  id: SneakerLayerId;
   name: string;
-  frameWidth: number;
-  frameHeight: number;
-  frameBg: string;
-  frameRadius: number;
-  hasSplitPanel: boolean;
-  splitPanelBg: string;
-  formX: number;
-  formY: number;
-  formWidth: number;
-  formAlign: 'center' | 'left';
-  formGap: number;
-  headingText: string;
-  headingSize: number;
-  headingWeight: number;
-  headingColor: string;
-  inputHeight: number;
-  inputRadius: number;
-  inputBorder: string;
-  buttonBg: string;
-  buttonColor: string;
-  buttonRadius: number;
-  buttonHeight: number;
+  kind: string;
 }
 
-export const INITIAL_LOGIN_STATE: LoginVariation = {
-  id: 'A',
-  name: 'Initial Wireframe',
-  frameWidth: 380,
-  frameHeight: 300,
-  frameBg: '#F3F4F6',
-  frameRadius: 6,
-  hasSplitPanel: false,
-  splitPanelBg: '#EDE9FE',
-  formX: 0,
-  formY: 0,
-  formWidth: 230,
-  formAlign: 'center',
-  formGap: 10,
-  headingText: 'Sign in',
-  headingSize: 18,
-  headingWeight: 500,
-  headingColor: '#374151',
-  inputHeight: 30,
-  inputRadius: 4,
-  inputBorder: '#D1D5DB',
-  buttonBg: '#3B82F6',
-  buttonColor: '#FFFFFF',
-  buttonRadius: 4,
-  buttonHeight: 32,
+export interface SneakerInspectorState {
+  label: string;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  rotation: string;
+  fontSize: string;
+  fontWeight: string;
+  radius: number;
+  opacity: string;
+  fill: string;
+  fillLabel: string;
+}
+
+export const SNEAKER_LAYERS: SneakerLayerMeta[] = [
+  { id: 'controls', name: 'CTA & Play Arc', kind: 'Comp' },
+  { id: 'sneaker', name: 'Sneaker PNG', kind: 'Img' },
+  { id: 'typography', name: 'CLOUD + Labels', kind: 'Text' },
+  { id: 'clouds', name: 'Cloud Pack PNG', kind: 'Img' },
+  { id: 'background', name: 'Orange Sunset', kind: 'Fill' },
+  { id: 'header', name: 'Top Navigation', kind: 'Auto' },
+  { id: 'frame', name: 'Landing Frame', kind: 'Frame' },
+];
+
+export const INSPECTOR_BY_LAYER: Record<SneakerLayerId, SneakerInspectorState> = {
+  frame: {
+    label: 'Landing Frame',
+    x: 0,
+    y: 0,
+    w: 1440,
+    h: 900,
+    rotation: '0°',
+    fontSize: '—',
+    fontWeight: '—',
+    radius: 24,
+    opacity: '100%',
+    fill: '#1B110D',
+    fillLabel: '#1B110D',
+  },
+  header: {
+    label: 'Top Navigation',
+    x: 0,
+    y: 0,
+    w: 1440,
+    h: 72,
+    rotation: '0°',
+    fontSize: '12px',
+    fontWeight: '600',
+    radius: 0,
+    opacity: '100%',
+    fill: '#FAF4EE',
+    fillLabel: '#FAF4EE',
+  },
+  background: {
+    label: 'Orange Sunset',
+    x: 0,
+    y: 72,
+    w: 1440,
+    h: 828,
+    rotation: '0°',
+    fontSize: '—',
+    fontWeight: '—',
+    radius: 24,
+    opacity: '100%',
+    fill: 'linear-gradient(180deg, #5C1903, #EA641B)',
+    fillLabel: '#5C1903 → #EA641B',
+  },
+  clouds: {
+    label: 'Cloud Pack PNG',
+    x: 0,
+    y: 118,
+    w: 1440,
+    h: 782,
+    rotation: '0°',
+    fontSize: '—',
+    fontWeight: '—',
+    radius: 0,
+    opacity: '94%',
+    fill: '#F97316',
+    fillLabel: 'Sunset Cloud PNG',
+  },
+  typography: {
+    label: 'CLOUD + Labels',
+    x: 210,
+    y: 235,
+    w: 1020,
+    h: 310,
+    rotation: '0°',
+    fontSize: '210px',
+    fontWeight: '700',
+    radius: 0,
+    opacity: '100%',
+    fill: '#FFF3E6',
+    fillLabel: '#FFFDF9 → #FFC89B',
+  },
+  sneaker: {
+    label: 'Sneaker PNG',
+    x: 385,
+    y: 310,
+    w: 640,
+    h: 410,
+    rotation: '-6°',
+    fontSize: '—',
+    fontWeight: '—',
+    radius: 0,
+    opacity: '100%',
+    fill: '#EA641B',
+    fillLabel: 'Athletic Sneaker PNG',
+  },
+  controls: {
+    label: 'CTA & Play Arc',
+    x: 1048,
+    y: 505,
+    w: 176,
+    h: 48,
+    rotation: '0°',
+    fontSize: '14px',
+    fontWeight: '600',
+    radius: 999,
+    opacity: '100%',
+    fill: '#141414',
+    fillLabel: '#141414',
+  },
 };
 
-export const DESIGN_VARIATIONS: LoginVariation[] = [
-  {
-    id: 'A',
-    name: 'Centred Minimal',
-    frameWidth: 400,
-    frameHeight: 310,
-    frameBg: '#FAF9F6',
-    frameRadius: 12,
-    hasSplitPanel: false,
-    splitPanelBg: '#EDE9FE',
-    formX: 0,
-    formY: 0,
-    formWidth: 256,
-    formAlign: 'center',
-    formGap: 13,
-    headingText: 'Welcome back',
-    headingSize: 24,
-    headingWeight: 700,
-    headingColor: '#171717',
-    inputHeight: 36,
-    inputRadius: 8,
-    inputBorder: '#D6D3CD',
-    buttonBg: '#171717',
-    buttonColor: '#FAF9F6',
-    buttonRadius: 8,
-    buttonHeight: 38,
-  },
-  {
-    id: 'B',
-    name: 'Split-Screen Studio',
-    frameWidth: 440,
-    frameHeight: 316,
-    frameBg: '#FFFFFF',
-    frameRadius: 14,
-    hasSplitPanel: true,
-    splitPanelBg: '#EDE9FE',
-    formX: -78,
-    formY: 0,
-    formWidth: 212,
-    formAlign: 'left',
-    formGap: 12,
-    headingText: 'Sign in',
-    headingSize: 25,
-    headingWeight: 700,
-    headingColor: '#171717',
-    inputHeight: 35,
-    inputRadius: 9,
-    inputBorder: '#DDD6FE',
-    buttonBg: '#6D4AFF',
-    buttonColor: '#FFFFFF',
-    buttonRadius: 9,
-    buttonHeight: 37,
-  },
-  {
-    id: 'C',
-    name: 'Editorial Left',
-    frameWidth: 410,
-    frameHeight: 312,
-    frameBg: '#F4F7F5',
-    frameRadius: 10,
-    hasSplitPanel: false,
-    splitPanelBg: '#B8DCCB',
-    formX: -48,
-    formY: 2,
-    formWidth: 252,
-    formAlign: 'left',
-    formGap: 12,
-    headingText: 'Workspace login',
-    headingSize: 27,
-    headingWeight: 700,
-    headingColor: '#111827',
-    inputHeight: 36,
-    inputRadius: 6,
-    inputBorder: '#9CA3AF',
-    buttonBg: '#0F766E',
-    buttonColor: '#FFFFFF',
-    buttonRadius: 6,
-    buttonHeight: 38,
-  },
-];
+export const SNEAKER_ASSETS = {
+  sneakerSrc: '/assets/Orange%20and%20Cream%20Athletic%20Sneaker.png',
+  cloudsSrc: '/assets/Orange-Gold%20Sunset%20Cloud%20Pack.png',
+  referenceSrc: '/assets/Orange%20Cloud%20Sneaker%20Showcase%20_Raference.png',
+} as const;
